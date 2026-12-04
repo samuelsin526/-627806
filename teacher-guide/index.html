@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173a59">
+<title>新手班主任实战操作指南｜V5.0 完整版</title>
+<style>
+:root{
+  --navy:#173a59;--navy2:#254e70;--blue:#eaf1f6;--blue2:#dbe8f1;
+  --cream:#f6f0e3;--cream2:#fbf8f0;--paper:#fff;--orange:#c96d2d;
+  --orange-bg:#fff0e4;--gold:#d4a84e;--ink:#19344c;--text:#354b5d;
+  --muted:#718397;--line:#dce5ec;--green:#477c6b;--green-bg:#edf5f1;
+  --shadow:0 14px 40px rgba(22,49,72,.07)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f7fa;color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{height:66px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.5vw,58px);gap:16px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;font-size:18px;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.brand small{display:block;font-size:9px;letter-spacing:1.6px;color:#8092a3;font-weight:700;margin-top:3px}
+.nav{display:flex;align-items:center;gap:7px}
+.nav button,.top-actions button{border:1px solid transparent;background:transparent;color:#63778a;border-radius:9px;padding:9px 13px;font-size:13px}
+.nav button.active{background:#e8eff5;color:var(--navy);font-weight:800}
+.nav button:hover,.top-actions button:hover{background:#f1f5f8}
+.top-actions{display:flex;gap:8px;align-items:center}
+.top-actions .primary{background:var(--navy);color:white;border-color:var(--navy);font-weight:700}
+main{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3.2vw,48px) 52px}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:30px 34px;margin:0 0 20px;background:linear-gradient(112deg,#173a59 0%,#315c78 52%,#d8c7a1 100%);color:#fff;box-shadow:0 16px 34px rgba(23,58,89,.13);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:130px;top:-210px;box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);pointer-events:none}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#f2d38c;text-transform:uppercase}
+.hero h1{font-size:27px;line-height:1.35;margin:8px 0 10px;color:#fff}
+.hero p{max-width:850px;margin:0;color:#e7eef3;font-size:14px;line-height:1.85}
+.hero .hint{margin-top:14px;font-size:12px;color:#f5dfad}
+.stats{display:flex;gap:22px;position:relative;z-index:1}
+.stat{min-width:62px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.2;color:#fff}
+.stat span{font-size:11px;color:#f2eadb}
+.progress-wrap{margin-top:16px;max-width:460px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:#e5edf3;margin-bottom:6px}
+.progress{height:6px;border-radius:20px;background:rgba(255,255,255,.22);overflow:hidden}
+.progress i{display:block;height:100%;width:100%;background:#efc46f;border-radius:20px}
+.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.search{flex:1;min-width:230px;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px 12px 40px;color:var(--ink);outline:none}
+.search:before{content:"⌕";position:absolute;left:14px;top:5px;font-size:25px;color:#8a9aaa}
+.search input:focus,select:focus{border-color:#89a9c2;box-shadow:0 0 0 3px rgba(85,132,166,.12)}
+.toolbar select{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:12px 13px;min-width:145px}
+.toolbar .clear{border:1px solid var(--line);background:#fff;color:#63778a;border-radius:10px;padding:11px 14px}
+.workspace{display:grid;grid-template-columns:286px minmax(0,1fr);gap:17px;align-items:start}
+.sidebar{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 22px rgba(20,50,75,.035)}
+.side-caption{font-size:11px;color:#8192a2;padding:5px 7px 11px;display:flex;justify-content:space-between}
+.group{margin-bottom:10px}
+.group-head{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#edf2f6;border:0;border-radius:9px;padding:10px 10px;color:var(--navy);font-size:13px;font-weight:800}
+.group-head .chev{font-size:12px;color:#8192a2;transition:transform .2s}
+.group-head[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.group-items{padding:4px 0 0}
+.q-link{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:9px 8px;color:#40586c;font-size:12px;line-height:1.55}
+.q-link:hover{background:#f5f8fa}
+.q-link.active{background:#e8f0f6;color:var(--navy);font-weight:800;box-shadow:inset 3px 0 #5d8db0}
+.qid{flex:0 0 31px;display:inline-flex;justify-content:center;align-items:center;min-height:20px;border-radius:5px;background:var(--orange-bg);color:var(--orange);font-size:9px;font-weight:900;letter-spacing:-.2px;margin-top:1px}
+.q-link.active .qid{background:#f8dfc8;color:#a94f1c}
+.qname{flex:1}
+.reader{min-width:0;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
+.article-head{padding:26px clamp(22px,3vw,40px) 22px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,#fafdff 0%,#f2f7fa 70%,#fbf6eb 100%)}
+.article-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#6c8295;font-size:11px;font-weight:700}
+.article-id{display:inline-flex;align-items:center;padding:4px 7px;border-radius:5px;background:var(--orange-bg);color:var(--orange);font-size:10px;font-weight:900}
+.module-pill{padding:4px 8px;background:#e8eff4;border-radius:20px;color:#59738a}
+.article-head h2{font-size:27px;line-height:1.5;color:var(--navy);margin:12px 0 5px}
+.lead{font-size:15px;line-height:1.8;color:#587086;margin:0;max-width:920px;font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions button{border:1px solid #d8e3eb;background:#fff;color:#34536e;border-radius:8px;padding:8px 12px;font-size:12px}
+.actions button:hover{background:#edf3f7}
+.actions .fav.on{background:#fff2dc;border-color:#eed59a;color:#94641e}
+.article-body{padding:30px clamp(22px,4vw,54px) 42px;max-width:1100px;margin:auto;font-size:15px;line-height:1.95;color:#344d61}
+.article-body h2{font-size:20px;line-height:1.5;color:var(--navy);margin:30px 0 11px;font-weight:850}
+.article-body h2:first-child{margin-top:0}
+.article-body h2:before{content:"";display:inline-block;width:5px;height:18px;background:#6e9ab9;border-radius:5px;margin-right:10px;vertical-align:middle}
+.article-body h3{font-size:17px;color:#294b68;margin:23px 0 8px}
+.article-body p{margin:0 0 14px}
+.article-body b,.article-body strong{color:#183d5c;font-weight:850}
+.article-body strong{text-decoration:underline;text-decoration-color:#e2b65d;text-decoration-thickness:2px;text-underline-offset:4px}
+.article-body ul,.article-body ol{padding-left:1.55em;margin:8px 0 18px}
+.article-body li{padding-left:3px;margin:6px 0}
+.article-body table{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0 20px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+.article-body th{background:#eaf1f6;color:var(--navy);font-weight:800;text-align:left}
+.article-body th,.article-body td{padding:11px 12px;border-bottom:1px solid #e8edf1;vertical-align:top}
+.article-body tr:last-child td{border-bottom:0}
+.article-body td{background:#fff}
+.article-body aside,.article-body .checkpanel{margin:22px 0;background:#fbf3df;border-left:4px solid var(--gold);padding:16px 19px;border-radius:0 10px 10px 0;color:#6d562e}
+.article-body aside p,.article-body .checkpanel p{margin:7px 0 0}
+.article-body .dialog{background:#edf4f8;border-left:4px solid #6d93af;padding:15px 18px;margin:15px 0;border-radius:0 10px 10px 0;color:#294d68}
+.article-body .dialog p:last-child{margin-bottom:0}
+.article-body .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0 20px}
+.article-body .cards>div{border:1px solid #e0e8ed;border-radius:10px;padding:14px 16px;background:#f7f9fa}
+.article-body .cards>div:nth-child(even){background:#fbf6e9;border-color:#eee4cd}
+.article-body .cards p{font-size:14px;line-height:1.8;margin:7px 0 0}
+.article-body .timeline{margin:18px 0;border-left:2px solid #e2bd73;padding-left:22px}
+.article-body .timeline>div{position:relative;padding:0 0 14px}
+.article-body .timeline>div:before{content:"";position:absolute;left:-29px;top:7px;width:11px;height:11px;border-radius:50%;background:#d9a64b;border:3px solid #fff}
+.article-body .timeline p{margin:4px 0 0}
+.article-body .flowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.article-body .flowline span{background:#eaf1f6;border:1px solid #dce6ee;color:#294d68;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:700}
+.article-body .flowline i{color:#cb8a3b;font-style:normal}
+.article-foot{border-top:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fcfdfe}
+.article-foot button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;color:#34536e}
+.article-foot .next{background:var(--navy);color:#fff;border-color:var(--navy)}
+.empty{padding:50px 20px;text-align:center;color:#8798a8}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:30px clamp(22px,4vw,50px);line-height:1.9}
+.panel.active{display:block}
+.panel h2{color:var(--navy);margin:0 0 12px}
+.panel .toolbox-card{margin-top:20px;padding:20px;border-radius:12px;background:linear-gradient(120deg,#edf3f7,#fbf5e7);border:1px solid #e0e7ec;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.panel .toolbox-card a{display:inline-block;padding:10px 15px;background:var(--navy);color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px}
+.panel .note{color:#718397;font-size:13px}
+.footer-note{text-align:center;color:#98a5b0;font-size:11px;padding:24px 0 0}
+@media(max-width:900px){
+ .topbar{padding:0 14px}.nav{gap:0}.nav button{padding:8px 9px;font-size:12px}.top-actions button:not(.primary){display:none}
+ .hero{grid-template-columns:1fr;padding:25px}.stats{justify-content:flex-start}
+ .workspace{grid-template-columns:235px minmax(0,1fr)}
+ .article-head h2{font-size:23px}
+}
+@media(max-width:650px){
+ .topbar{height:auto;min-height:62px;flex-wrap:wrap;padding:10px 13px}.brand{font-size:15px}.nav{order:3;width:100%;justify-content:center}
+ .top-actions{margin-left:auto}.top-actions button{padding:7px 9px}
+ main{padding:15px 10px 35px}.hero{border-radius:13px;padding:21px 18px}.hero h1{font-size:22px}.hero p{font-size:13px}
+ .stats{gap:18px}.stat b{font-size:23px}
+ .toolbar select{flex:1;min-width:0}.workspace{display:flex;flex-direction:column}
+ .sidebar{position:static;width:100%;max-height:270px}
+ .reader{width:100%}.article-head{padding:20px 18px}.article-head h2{font-size:21px}
+ .article-body{padding:22px 18px;font-size:14px}.article-body h2{font-size:18px}
+ .article-body .cards{grid-template-columns:1fr}
+ .article-foot{padding:12px 14px}
+}
+@media print{
+ .topbar,.hero,.toolbar,.sidebar,.actions,.article-foot,.panel{display:none!important}
+ body{background:#fff}.workspace{display:block}.reader{border:0;box-shadow:none}.article-head{background:#fff;padding:10px 0}.article-body{padding:10px 0;max-width:none}
+}
+
+.article-body .urgent{margin:18px 0;padding:15px 18px;background:#fff0e8;border-left:4px solid var(--orange);border-radius:0 10px 10px 0;color:#7c4a2a}
+.article-body .urgent p{margin:7px 0 0}
+.article-body .contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.article-body .contrast>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#f4f8fb}
+.article-body .contrast>div:nth-child(even){background:#fbf5e7;border-color:#eee2c7}
+.article-body .contrast p:last-child{margin-bottom:0}
+.article-body .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.article-body blockquote{margin:16px 0;padding:14px 18px;background:#edf4f8;border-left:4px solid #6d93af;border-radius:0 10px 10px 0;color:#294d68}
+.article-body .small-note{font-size:13px;color:#718397}
+@media(max-width:650px){.article-body .contrast{grid-template-columns:1fr}.article-body .cards.three{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">班</span><span>新手班主任实战操作指南<small>TEACHER PLAYBOOK · V5.0 COMPLETE</small></span></div>
+  <nav>
+    <button class="active" data-tab="reading">问题阅读</button>
+    <button data-tab="toolbox">实用工具箱</button>
+    <button data-tab="guide">阅读说明</button>
+  </nav>
+  <div class="top-actions">
+    <button onclick="window.print()">打印当前内容</button>
+    <button class="primary" id="startBtn">开始阅读</button>
+  </div>
+</header>
+<main>
+<section class="hero" id="hero">
+  <div>
+    <div class="eyebrow">从接手一个班，到真正带好一个班</div>
+    <h1>带班不只是管纪律，更是理解人和关系。</h1>
+    <p>围绕入职准备、接班开学、班级运行、棘手学生、教学提质、家校沟通、安全边界与职业成长，100个真实工作问题逐一拆解。不是统一模板，而是按问题选择判断、流程、话术、表格和复盘方式。</p>
+    <div class="hint">建议阅读方式　先看情境与判断，再按步骤执行；遇到安全、心理、欺凌、惩戒等事项，按学校正式流程升级处理。</div>
+    <div class="progress-wrap"><div class="progress-label"><span>内容重构进度</span><span>100 / 100 问</span></div><div class="progress"><i></i></div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>100</b><span>完整文章</span></div>
+    <div class="stat"><b>9</b><span>主题模块</span></div>
+    <div class="stat"><b>100</b><span>完整问题总数</span></div>
+  </div>
+</section>
+
+<section class="toolbar" id="toolbar">
+  <div class="search"><input type="search" id="search" placeholder="搜索问题、场景或关键词，例如：接班、家长、纪律"></div>
+  <select id="moduleFilter"><option value="">全部模块</option></select>
+  <select id="viewFilter"><option value="all">全部100问</option><option value="fav">只看收藏</option></select>
+  <button class="clear" id="clearBtn">清空筛选</button>
+</section>
+
+<section class="workspace" id="readingView">
+  <aside class="sidebar">
+    <div class="side-caption"><span>按管理模块浏览</span><span id="resultCount">40篇</span></div>
+    <div id="list"></div>
+  </aside>
+  <article class="reader" id="reader">
+    <div id="articleContent"></div>
+  </article>
+</section>
+
+<section class="panel" id="toolboxPanel">
+  <h2>班主任实用工具箱</h2>
+  <p>把容易遗漏、需要反复使用的工作事项固定下来。工具箱提供交接清单、开学观察表、学生支持记录、班级日常检查、家长沟通记录等可编辑模板，下载后按学校实际制度修改使用。</p>
+  <p class="note">工具模板不是为了多做表格，而是帮助你把重要信息、关键动作和后续跟进留下来。涉及学生个人信息的文件请按学校要求妥善保管，不要上传到公开网盘或在无关群聊传播。</p>
+  <div class="toolbox-card">
+    <div><b>班主任实用工具箱 · Word版</b><div class="note">可编辑文档 · 下载后自行修改、打印和使用</div></div>
+    <a href="#" onclick="downloadToolbox();return false;">下载 Word 工具箱</a>
+  </div>
+</section>
+
+<section class="panel" id="guidePanel">
+  <h2>怎么使用这份指南</h2>
+  <p><b>先找问题，不必从头读到尾。</b>左侧按模块分类，搜索框可以输入具体场景或关键词，点击问题后右侧显示完整内容。</p>
+  <p><b>先判断，再行动。</b>同样是学生顶嘴，可能是合理质疑、情绪反应，也可能是持续干扰；不要只记住一句话术，要先判断场景和风险。</p>
+  <p><b>把建议放回学校制度中执行。</b>涉及学生安全、惩戒、心理支持、家校争议等事项，优先遵循学校正式制度和现行规定。指南提供的是工作思路，不替代学校程序和专业支持。</p>
+  <p><b>收藏值得反复看的内容。</b>点击文章顶部的收藏按钮，可在本机浏览器保存收藏状态；收藏仅保存在当前浏览器中。</p>
+  <p><b>阶段说明。</b>当前为100问完整版本，按九个主题模块组织。建议结合本校制度、学段特点和学生实际灵活使用；涉及安全、心理、欺凌及教育惩戒的事项，优先遵循学校正式流程。</p>
+</section>
+<div class="footer-note">新手班主任实战操作指南 · V5.0 完整版 · Q001–Q100 · 9个主题模块</div>
+</main>
+<script>
+const TOOLBOX_DOCX_BASE64 = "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";
+const QUESTIONS = [
+ {
+  "id": "Q001",
+  "module": "01 入职准备与角色转换",
+  "title": "入职前一个暑假，应该准备什么？",
+  "lead": "暑假不是用来把一个学期提前过完的",
+  "body": "<p>新老师最容易把准备工作做成收集资料：网盘里存了一百份课件，真正开学时却不知道学校几点查早读、教案用什么格式、班里学生能不能跟上。比较稳妥的做法是先备一至两周的课，为开学后根据真实学情调整留出空间。<\/p><h2>开学前有三笔账<\/h2><p>第一笔是制度账：报到、培训、作息、考核、应急联系人，找正式文件而不是听转述。第二笔是教学账：通读课标和教材，把前两周的目标、板书、练习、可能出现的错误都走一遍。第三笔是关系账：分别准备向同事、学生、家长介绍自己的方式。对学生讲学习要求，对家长讲沟通机制，对同事讲负责事项，没必要每次都讲自己的简历。<\/p><h2>一次试课比十份课件有用<\/h2><p>找一节课按实际时间试讲，课件翻到哪一页、何时板书、学生答不上来怎么办，都提前演练。开学后拿学生的实际作业重新调整第二周教案。准备的目标不是证明自己勤奋，而是减少第一个月的被动。 <\/p><h2>准备优先级<\/h2><table><thead><tr><th>情境 / 判断<\/th><th>处理方向<\/th><\/tr><\/thead><tbody><tr><td>必须提前完成<\/td><td>报到与制度确认、课标教材通读、前两周教学设计。<\/td><\/tr><tr><td>可以等接班后完成<\/td><td>具体座位、分组、学生个案计划。<\/td><\/tr><tr><td>无需提前囤积<\/td><td>整学期逐字稿和未经核实的班级资料。<\/td><\/tr><\/tbody><\/table><h2>把准备工作分成“必须确认”和“可以后置”<\/h2><p>岗前培训先记下培训安排、学校制度、考核口径和应急联系人，照片只是辅助，真正要保存的是可查找的正式文件。备课先通读课程标准和教材，再准备前一至两周的教案；逐字稿可以帮助新教师理清过渡语，但不必把整学期逐字稿提前写完。课件要熟悉到知道下一页是什么，同时设计板书，避免整节课变成翻页播放。<\/p><p>另外，分别准备三段简短介绍：面对领导同事讲清学科、职责和请教意愿；面对学生讲清课程、学习方式和课堂要求；面对家长讲清教育理念、沟通渠道和合作方式。三段介绍不是三份简历，不必堆砌头衔。<\/p><aside><b>一个容易忽略的准备<\/b><p>提前熟悉扩音器、翻页笔、U盘、办公用品和学校常用平台。若需要工作微信与私人生活分开，先确认学校允许的沟通方式和信息安全要求。<\/p><\/aside>"
+ },
+ {
+  "id": "Q002",
+  "module": "01 入职准备与角色转换",
+  "title": "第一次见领导和同事，怎么介绍自己？",
+  "lead": "新人的第一印象，靠可靠而不是热情过头",
+  "body": "<p>学校里的关系是长期协作关系，第一次见面不必把自己包装成全能型人才。面向三类对象的自我介绍应当有所区分：领导和同事关注你承担什么工作，学生关注课堂怎么运行，家长关注孩子是否能得到专业支持。<\/p><h2>介绍之后，比介绍本身重要的事<\/h2><p>知道年级组谁管排课、谁管德育、谁负责安全；请教师傅哪类问题可以直接询问。比如办公室有人说“有什么事尽管找我”，感谢就好，不意味着他有义务随叫随到。第一次请教把问题整理好，听完建议落实并反馈，别人才能知道你的沟通是有价值的。<\/p><h2>别给自己挖两个坑<\/h2><p>不要说“我什么都不会”，也不要说“需要什么我全包”。前者让同事不敢交付，后者让不合理的期待变成默认分工。可以说：“我负责×学科，学校流程还在熟悉，遇到需要协同的事项我会先把情况整理清楚。” 随后用一次次按时交付兑现这个印象。<\/p><h2>不同对象的开场重点<\/h2><div class=\"cards\"><div><p>面对同事，重点是职责与协作<\/p><\/div><div><p>面对学生，重点是课堂目标与表达规则<\/p><\/div><div><p>面对家长，重点是反馈方式与共同期待。<\/p><\/div><div><p>介绍不必千篇一律，更不需要把新人身份隐藏起来。<\/p><\/div><\/div><h2>三种场合，介绍重点不同<\/h2><div class=\"cards\"><div><b>领导与同事<\/b><p>“我是新来的××学科老师，之前主要学习/实践过……接下来会先把教学和班级工作做好，也希望多向大家请教。”重点是职责、合作和学习态度。<\/p><\/div><div><b>学生<\/b><p>“我是你们的×老师，这学期负责××。我会把课讲清楚，也会对课堂要求认真执行；你们遇到困难可以来找我。”重点是学习和规则。<\/p><\/div><div><b>家长<\/b><p>“我负责×年级×班的××教学/班主任工作，平时通过学校认可的渠道沟通。涉及个别学生的情况，我会单独联系。”重点是专业、流程和边界。<\/p><\/div><\/div><p>不要一上来就讲自己多优秀，也不必反复强调“我没经验，请多包涵”。谦逊可以有，但不能把自己放在需要家长认可、同事拯救的位置。第一次见面最重要的是让对方知道你是谁、负责什么、怎样合作。<\/p>"
+ },
+ {
+  "id": "Q003",
+  "module": "01 入职准备与角色转换",
+  "title": "第一节课怎么自我介绍并立规矩？",
+  "lead": "年轻老师最容易误以为，第一节课要让学生怕自己。其实学生更想知道的是：这个老师的要求到底算不算数？",
+  "body": "<h2>第一印象不只看你凶不凶<\/h2><p>假设你走进教室，刚说完“不许随便讲话”，后排就有人接了一句玩笑。你笑着接梗，前排又有同学起哄。你没有制止，只想把准备好的自我介绍讲完。此时班级已经在学习一件事：老师说的规则，是要求，还是气氛到了随口一说？<\/p><p>新教师的威信，往往不是被一次严重违纪打掉的，而是从许多不起眼的小例外开始消耗的。第一堂课不必刻意摆出不好惹的样子，真正值得练的是<strong>从提出要求，到看见执行，再到必要时纠偏<\/strong>的完整过程。<\/p>\n<h2>一堂40分钟的开学课，可以这样安排<\/h2><div class=\"timeline\"><div><b>0—5分钟<\/b><p>介绍姓名、学科、办公室位置和求助方式。简要讲清希望学生在课堂上获得什么。不要把大半节课用来介绍自己的经历。<\/p><\/div><div><b>5—12分钟<\/b><p>讲三个关键行为：听指令、轮流发言、按要求完成任务。给反例和正例，问学生“老师正在讲题时，你有不同想法怎么办？”<\/p><\/div><div><b>12—25分钟<\/b><p>直接进入一个难度适中的学习任务。边教学边落实规则。首次打断时短句提醒，恢复后继续教学；反复出现的情况留到课后单独处理。<\/p><\/div><div><b>25—40分钟<\/b><p>检查任务完成情况，请学生复述流程，反馈哪些动作做得好，留下下一次课的准备要求。<\/p><\/div><\/div>\n<h2>学生突然插嘴，怎么把话接回来？<\/h2><div class=\"dialog\"><p><b>学生：<\/b>老师，这有什么好讲的，我早会了！<\/p><p><b>老师：<\/b>会了很好。先让其他同学听完，等练习时你可以展示你的方法。<\/p><p><b>如果他继续：<\/b>我刚才说明过发言规则，现在先按流程上课，课后我们单独说。<\/p><\/div><p>第一句把能力和规则分开，第二句停止拉扯。没有必要在全班面前证明这名学生其实不会。规则恢复以后就继续教学，让学生知道遵守规则可以自然回到课堂，不需要一直为刚才的错误付代价。<\/p><aside><b>给新老师的提醒<\/b><p>笑容并不损害威信，随意改变标准才会。也不建议靠突然罚站、把学生赶出教室等手段制造神秘感。稳定、清楚、可持续的要求，比一节课的压迫感更重要。<\/p><\/aside><h2>第一节课的40分钟，可以这样安排<\/h2><ol><li><b>前5分钟：<\/b>简短介绍姓名、学科和基本沟通方式，避免过度展示个人经历。<\/li><li><b>接下来10分钟：<\/b>说明这门学科要解决什么问题、课程怎样开展、学生需要怎样参与。<\/li><li><b>再用10分钟：<\/b>讲清两三项最重要的课堂动作，例如发言方式、任务开始后的要求、遇到不会的问题怎样求助。<\/li><li><b>中后段：<\/b>让学生完成一个小任务，观察他们怎样听指令、怎样合作、哪些环节容易混乱。<\/li><li><b>最后5分钟：<\/b>回顾要求，收集学生一个疑问或期待。<\/li><\/ol><p>规则要配动作，不要只写“认真听讲”。例如“讨论结束听到停止信号后，放下笔、转向讲台、停止交谈”。教师先示范，再让学生练一次。学生第一次没做到，先提醒和重练，不必用威吓建立所谓神秘感。<\/p><aside><b>立威不等于摆冷脸<\/b><p>真正能留下来的威信来自规则清楚、判断公平、说到做到。过度神秘、故意让学生害怕，短期可能安静，长期却不利于求助和信任。<\/p><\/aside>"
+ },
+ {
+  "id": "Q004",
+  "module": "01 入职准备与角色转换",
+  "title": "怎样从学生思维转成教师思维？",
+  "lead": "学生时代习惯用正确答案和努力程度评价自己，带班之后却要面对没有标准答案的人和事。",
+  "body": "<h2>从完成作业，到承担结果<\/h2><p>学生思维是：任务交上去，等别人告诉我好不好。班主任的处境不同：一个家长的问题可能没有一次沟通就能解决的办法，一名学生的成绩也不可能完全由你控制。你必须做判断，又必须承认判断的边界。<\/p><p>新教师常有三种隐形期待：努力就该有回报、讲道理对方就该理解、领导交代的事一定有明确答案。它们不是坏品质，但放到学校这个组织里，会让你把外界的不确定性都变成自己的责任。<\/p>\n<table><thead><tr><th>原来的习惯<\/th><th>新的工作方式<\/th><\/tr><\/thead><tbody><tr><td>等领导逐步指示<\/td><td>确认目标与权限，提出初步方案，关键问题再请示。<\/td><\/tr><tr><td>被家长质疑就反复解释<\/td><td>识别对方担心什么，说明事实与下一步，必要时由学校协同。<\/td><\/tr><tr><td>一个学生没改变，就认为自己失败<\/td><td>检查支持是否到位、风险是否报告、下一步是否可行，不用单一结果评价全部工作。<\/td><\/tr><\/tbody><\/table>\n<h2>把责任拆成三层<\/h2><p><strong>第一层是自己的职责：<\/strong>备课、观察、管理、及时处理与沟通，这些不能以结果不可控为借口省略。<strong>第二层是共同责任：<\/strong>家长作息支持、任课老师学科教学、学校资源协调，不能由班主任一人替代。<strong>第三层是客观限制：<\/strong>学生基础、成长速度、家庭环境等，不是你可以直接决定的。<\/p><p>举个假设场景：一个孩子连续两周不交作业。你已经三次提醒。如果下一步只是第四次提醒，然后继续自责，工作其实没有推进。更成熟的动作是核实不会做还是不愿做、观察家庭作息、与科任老师对齐难度，再确定一周的支持计划。<\/p><aside><b>一个值得长期练习的习惯<\/b><p>每天结束时问自己：今天有没有漏掉必须处理的风险？有没有推动一个能够控制的动作？有没有把本不属于自己的决定揽过来？这三个问题，比“今天有没有让每个学生满意”更能帮助你成长。<\/p><\/aside><h2>新身份最难转变的，不是知识，而是责任位置<\/h2><p>作为学生时，你主要对自己的学习负责；作为教师，你要对教学设计、课堂秩序、学生安全、沟通协作和专业边界负责。遇到问题不能只问“我有没有完成任务”，还要问“学生有没有真正学会”“这个安排是否公平”“我是否需要向学校报告”。<\/p><p>同时要接受两个现实：不是所有学生都会喜欢你；学生出现问题也不必然说明你这个老师失败。把注意力放在可观察、可调整的工作上：课堂是否更清晰、学生是否更敢提问、风险是否及时上报、家校沟通是否更准确。不要把“改变每一个学生”当成个人绩效指标。<\/p><div class=\"dialog\"><p>对自己可以这样提醒：“我负责提供清楚的教学、稳定的规则和必要的支持，但我不能替学生、家长和学校承担所有责任。遇到超出权限的事，及时求助是专业，不是无能。”<\/p><\/div>"
+ },
+ {
+  "id": "Q005",
+  "module": "01 入职准备与角色转换",
+  "title": "刚入职就被安排当班主任，怎么权衡？",
+  "lead": "当班主任是成长机会，也是一份真实的工作量",
+  "body": "<p>班主任经历能够带来课堂管理、人际协作和专业积累，也会增加兼任多班教学时的工作负担。这两个判断并不矛盾：机会是否值得接受，要看有没有能力和资源把它消化掉。别因为别人说新人就该吃苦，便忽略自己的实际情况。<\/p><h2>接受之前问清四件事<\/h2><p>班是什么情况、每周课时多少、能否安排有经验的搭班老师、复杂事件向谁报告。若接到的是有较多未结事项的班，需要额外的交接和初期支持，而不是一句“年轻人肯定有办法”。有客观困难应及时说明，任命和调整按学校程序协商。<\/p><h2>如果已经接了<\/h2><p>先确定一个月的最低可行目标：安全出勤不漏、常规开始稳定、前两周课程不失控。把暂时不紧急的班级美化、活动创新往后放。成长不是同时扛十件事，而是在有限资源下做出优先级判断；必要时以实际工作量申请支持。<\/p><h2>和年级组谈支持<\/h2><div class=\"dialog\"><p>“我可以接下这个班，想提前确认交接时间，以及学生安全和家校纠纷分别找哪位老师。前两周如果能请搭班老师帮我看一次班会，我会更有把握。” 把抽象的“希望多关照”变成明确支持请求。<\/p><\/div><h2>接受之前，别只问“我能不能扛”<\/h2><p>可以向学校了解班级当前情况、课时量、搭班或导师支持、家校沟通机制、重大事件报告路径，以及班主任日常事务由谁协助。新教师担任班主任确实可能更快积累课堂管理、家校沟通和组织协调经验，也可能让备课与专业成长时间被挤压。两方面都要算进去。<\/p><p>如果身体、家庭或教学任务有客观限制，应如实沟通，由学校按岗位安排和程序协商，不需要用编造理由或情绪对抗处理。已经接任的，前一个月先设最低可行目标：安全出勤不漏、班级高频流程稳定、教学准备不失控。活动创新、环境美化和复杂制度可以分阶段推进。<\/p><div class=\"dialog\"><p>“我愿意承担，也希望先把支持条件确认清楚。能否安排一次交接，并明确学生安全事件、家校争议和特殊学生支持分别向谁请示？前两周如果有经验老师协助我观察一次班会，会更利于尽快进入状态。”<\/p><\/div>"
+ },
+ {
+  "id": "Q006",
+  "module": "01 入职准备与角色转换",
+  "title": "怎样和带教师傅相处，才能真正学到东西？",
+  "lead": "请教师傅，不是把难题重新交给别人",
+  "body": "<p>同样问“这个学生怎么管”，一个新人只描述自己有多委屈，另一个新人能说出学生在什么课发生什么行为、已经试过哪些措施。后者更容易获得有效建议，因为师傅不必替他重新查事实。两本书都强调先思考再请教。<\/p><h2>把请教变成一次小复盘<\/h2><p>听课时除了记教学环节，还要观察师傅如何从讲授切到练习、冷场时等多久、学生插话时如何让课堂继续。课后挑一个环节追问原因，而不是复制整套教案。复杂事件先按规定报告，不要为了等师傅的意见延误。<\/p><h2>关系是靠反馈建立的<\/h2><p>试过建议后，带着结果回来：“上次您建议我把口令缩成一句，我试了三次，集合快了，但转入讨论时还是乱。” 这既体现尊重，也让对方能继续给更精准的意见。感谢不等于送礼，更不要把个人关系变成获取资源的交换条件。<\/p><aside><b>请教的质量自查<\/b><p>一次有效请教后，你应该能说清楚：师傅为什么这样做、适用什么班级、有什么前提、我准备试哪一部分。倘若只得到一句“严一点”，可以追问到具体情境：“当学生第二次打断时，您通常怎样收回课堂？”<\/p><\/aside><h2>向师傅请教，要把问题缩小到一节课<\/h2><p>比起问“这节课怎么上”，更有效的是带着自己的设计去问：“我准备先用一个生活情境导入，再做小组练习，但担心学生会把讨论带偏。您觉得哪一步最需要调整？”听课时记录课堂管理、提问、追问、时间分配和学生反应；课后不要只问“讲得怎么样”，而是请师傅指出一个做得好的地方和一个优先改进点。<\/p><p>听课后要有实践：选一个方法在自己的班级试用，记录学生是否有变化，再把结果反馈给师傅。师徒关系是专业学习，不是把备课、材料或临时事务都交给对方。请教时注意时间，师傅忙碌时先约好；得到帮助后及时致谢，也在力所能及范围内提供协作。<\/p>"
+ },
+ {
+  "id": "Q007",
+  "module": "01 入职准备与角色转换",
+  "title": "入职初期怎么处理同事关系和办公室人情？",
+  "lead": "办公室里，最稳妥的立足点是工作信用",
+  "body": "<p>新人别急着站队，也别把私人情绪带进办公室。原因在于：你对学校的了解还不完整，过早表态容易把自己绑定到别人的矛盾里。但保持分寸不是把所有同事都视为潜在敌人。<\/p><h2>三种典型情境<\/h2><p>同事吐槽某领导：可以听，不急着附和，更不要转述。别人请你帮忙做活动方案：先问你负责哪部分、哪天交，不要从“帮我看看”变成独自完成。合作成果署名不清：先核对原始材料，再私下确认分工，必要时向负责人客观澄清。<\/p><h2>保持友善，不出售边界<\/h2><p>遇到人家帮了你，及时感谢、回馈工作协作；遇到不能承接的请求，说清现有任务和可提供的部分。你不必在办公室表现得很会来事，长期可预期的合作比一时热络更有价值。<\/p><h2>接别人递来的任务时<\/h2><div class=\"dialog\"><p>对方：“这个方案你比较擅长，帮我弄一下吧。” 你：“我可以帮你理一下框架，正文你来完成，我们周四一起过一遍。” 既没有当场拒绝合作，也避免了任务责任在一句客套话中悄悄转移。<\/p><\/div><h2>学校人际关系，先建立“可靠”再谈“合群”<\/h2><p>入职初期主动问候、按时参加教研、答应的事按时交付，比急着进入某个小圈子更重要。对领导和同事之间的不同意见，不急着站队；别人评价第三方时，不附和、不转述、不替别人下结论。遇到敏感问题，可以说“我刚来还不了解，先把自己的工作做好”。<\/p><p>也不必为了显得热情而过度分享私人生活。工作关系可以友好，但保留适当边界。需要协作时说清楚自己能承担的部分；遇到超出职责或时间安排的任务，先确认优先级。不要用“年轻就多干点”或“老教师都不帮忙”概括同事，具体事情具体沟通。<\/p><aside><b>人情世故的底层逻辑<\/b><p>礼貌、感谢、守时、保密、不过度承诺，都是长期信用。真正的情商不是看谁脸色，而是既让合作继续，也不让自己陷入无边界的消耗。<\/p><\/aside>"
+ },
+ {
+  "id": "Q008",
+  "module": "01 入职准备与角色转换",
+  "title": "领导临时安排任务，怎么接、怎么汇报？",
+  "lead": "要区分工作机会、组织需要和没有明确分工的额外负担。答应得快，并不等于做事靠谱。",
+  "body": "<p>刚进学校，年轻老师往往最难拒绝的不是任务，而是任务附带的期待：领导说看好你，同事说你能力强，自己又担心拒绝会显得不积极。于是课件、活动材料、统计表一件件接下来，最后真正需要打磨的课堂却没时间准备。<\/p><h2>先分清这是哪一种任务<\/h2><div class=\"cards\"><div><b>本职任务<\/b><p>先保证质量。即使琐碎，也不能因为没有发展价值就推掉。<\/p><\/div><div><b>成长型任务<\/b><p>公开课、教研、真正有分工的项目等，可能值得投入。先确认成果归属、支持资源和时间。<\/p><\/div><div><b>临时协助<\/b><p>可以帮忙，但把交付范围和时间说清楚，不让协助自然变成全责。<\/p><\/div><div><b>任务冲突<\/b><p>两项必须完成的任务抢同一段时间时，请有权限的人确认先后，而不是私下赌运气。<\/p><\/div><\/div>\n<h2>一个很常见的办公室场景<\/h2><p>年级组临时请你做活动方案，明天要交；你明早又有一节需要准备的公开课。直接说“好的，我尽量”看起来积极，但在对方理解里，你可能已经承诺两件事都能完成。直到晚上才说做不完，反而容易被认为缺少计划。<\/p><div class=\"dialog\"><p><b>接任务：<\/b>这个活动我可以负责方案初稿。我明早还有公开课准备，今天能先交框架，完整稿最早明天下午。若明早必须用，能否安排一位老师负责资料整理？<\/p><p><b>确认：<\/b>那我今天先完成活动流程和分工，素材由X老师整理，我明天下午合并提交。<\/p><\/div>\n<h2>人情味在哪里？<\/h2><p>不要一听额外任务就怀疑别人占便宜。学校有真实的临时需要，也有互相帮助的传统。关键是<strong>愿意帮忙，但不让承诺含糊<\/strong>。对方帮你协调资源时，及时反馈结果；共同完成工作，清楚体现贡献。这样既不会处处算计，也不容易长期被默认为“什么都能接的人”。<\/p><aside><b>别急着把口头鼓励当成资源<\/b><p>评优、职称等事项有正式条件和程序。可以认真对待机会，但不要以尚未确认的承诺为理由持续透支本职工作与健康。<\/p><\/aside><h2>临时任务先问清五件事<\/h2><ol><li>最终交付物是什么：数据表、方案、现场执行还是汇报？<\/li><li>截止时间和中间检查点是什么？<\/li><li>由谁确认质量，采用什么标准？<\/li><li>需要哪些资源、权限或其他部门配合？<\/li><li>与现有教学、班主任任务冲突时，哪项优先？<\/li><\/ol><p>任务接下后，用简短信息复述一次，避免双方理解不一致。进度出现风险时，提前报告“目前完成到哪、卡点是什么、需要什么支持、预计何时交付”，不要到最后一天才解释。<\/p><div class=\"dialog\"><p>“我可以负责整理数据和形成初稿。今天还有两项教学任务需要完成，想确认这份材料是否优先于周五的教研汇报？如果优先，我会相应调整时间。”<\/p><\/div>"
+ },
+ {
+  "id": "Q009",
+  "module": "01 入职准备与角色转换",
+  "title": "怎样正确看待教师职业的真实工作量？",
+  "lead": "教师真正累的，往往不是那几节课",
+  "body": "<p>教师工作并不只有课堂教学，还包括：批改、家校沟通、活动和考核等工作不断打断原来的计划。对新人来说，更隐蔽的负担是每件事都需要第一次摸索，因此同样的任务耗时可能比熟练老师更长。<\/p><h2>把一周真实记录下来<\/h2><p>不是只统计上课时间，而是把备课、班级管理、沟通、行政和临时中断分别记一周。假设你每天被家长普通消息打断十多次，解决方式是集中答复和清楚的紧急渠道，不是不断提高打字速度。若备课总被活动占用，要与负责人确认优先级。<\/p><h2>不要把长期超负荷当作个人成长必经之路<\/h2><p>有些忙来自能力还不熟，有些忙来自重复流程，有些忙则是客观分工不合理。三者解决方式分别是学习、标准化、协商资源。区分这三类，你才不会一遇到疲惫就怀疑自己不适合做老师。<\/p><h2>区分三类忙碌<\/h2><div class=\"cards\"><div><p>第一次做：积累可复用的方法。<\/p><\/div><div><p>重复做：明确流程与模板。<\/p><\/div><div><p>长期超出负荷：把工作量、冲突和影响带给负责人协商。<\/p><\/div><div><p>不要用同一种“再努力一点”处理三种完全不同的问题。<\/p><\/div><\/div><h2>把隐形工时摊开看，才知道哪里能优化<\/h2><p>除了课堂，教师还要备课、批改、订正、教研、值班、培训、统计材料、家校沟通和活动组织；班主任还会增加考勤、卫生、安全、班会、个案跟进和家长沟通。新教师最容易低估这些零碎任务，结果把备课时间切得过碎。<\/p><p>建议连续一周简单记录时间花在哪里，区分固定任务、周期任务、突发任务和重复沟通。重复出现的问题优先做成清晰流程或模板；真正需要专业判断的学生问题留出连续处理时间。不要用“我能熬夜”作为工作安排的默认资源，也不要把每一条非紧急消息都当成即时任务。<\/p>"
+ },
+ {
+  "id": "Q010",
+  "module": "01 入职准备与角色转换",
+  "title": "班主任工作怎么排优先级？",
+  "lead": "什么时候该放下手里的事，什么时候不必马上回复？",
+  "body": "<p>多项任务同时出现时，应优先识别安全风险，但不能把教学与成绩人为对立。安全风险需要即时响应，日常秩序服务学习，教学质量才是学生长期发展的基础。<\/p><h2>今天有四件事同时发生<\/h2><p>学生去厕所很久未归、家长询问座位、公开课PPT没做完、卫生检查扣了分。先核实学生去向并启动必要报告；其次恢复课堂和常规；座位咨询约定回复时间；PPT和卫生安排明确时限。不能因为家长消息不断弹出，就把学生失联这种真正紧急的事挤掉。<\/p><h2>给自己一张判断卡<\/h2><p>立即处理：伤害、失联、欺凌或自伤等风险。当天处理：会继续扩大或影响正常运行的问题。约定时间：普通咨询、材料和一般协调。可以授权：明确标准的服务性任务。真正成熟的时间管理不是把待办清零，而是让重要的事不会因琐碎而失守。<\/p><h2>判断顺序<\/h2><div class=\"flowline\"><span>即时人身风险<\/span><i>→<\/i><span>保障必要监管与教学<\/span><i>→<\/i><span>当天处理会扩大的事项<\/span><i>→<\/i><span>普通事务预约回复<\/span><\/div><p>注意有些风险需要多人并行处理，不必机械地等上一项结束。<\/p><h2>优先级不是“谁催得急就先做谁”<\/h2><p><b>第一优先：<\/b>学生去向不明、受伤、疑似欺凌、自伤风险、突发安全隐患等，立即按学校应急机制核实安全并报告。<\/p><p><b>第二优先：<\/b>影响当天教学和班级运行的事项，如出勤、课堂秩序、放学交接、必须当天完成的学生支持。<\/p><p><b>第三优先：<\/b>教学备课、作业反馈、任课教师协同和阶段性学习分析。<\/p><p><b>第四优先：<\/b>普通咨询、常规统计、活动美化和非紧急材料，可集中处理或排期。这个顺序不是死规定，关键是把安全风险与普通事务分开。遇到多个紧急事项时，及时请同事和学校分担，不要单人硬扛。<\/p>"
+ },
+ {
+  "id": "Q011",
+  "module": "02 接班诊断与开学启动",
+  "title": "接班前要向上一任班主任了解哪些信息？",
+  "lead": "前任交给你的，应该是事实和未结事项，而不是学生标签",
+  "body": "<p>如果前任说某学生“很难管”，这个信息值得关注，但不能直接成为新学期的判决。要追问：在哪些场景？持续多久？哪些方法试过？家长和学校目前知道多少？你要继承的是工作连续性，而不是他人的情绪。<\/p><h2>交接会议怎么开<\/h2><p>先核对名册、出勤、联系人和任课教师，再过一遍班级现行规则、座位、班委、常规检查。重点问最近一个月仍未结的事件和约定：有没有需要保护的学生、正在协调的家校分歧、尚未反馈的报修。风险信息按学校要求交接，不公开扩散。<\/p><h2>接过来以后先验证<\/h2><p>把记录分成已确认、观察判断、待核实三栏。例如“午休连续三次走动”是事实，“故意与老师作对”是推测。第一周和任课教师交叉观察，确认风险事项责任人和日期。前任的经验是线索，不是你放弃独立判断的理由。<\/p><h2>交接中要追问的细节<\/h2><div class=\"dialog\"><p>前任：“这个家长有意见。” 追问：意见具体是什么？学校有没有收到正式反馈？是否承诺了某个回复时间？目前谁负责？ 你接班后第一件事可能不是重谈所有问题，而是兑现一个已经存在的承诺。<\/p><\/div><h2>交接时，别只接“学生名单”和“问题标签”<\/h2><p>至少核对六类信息：班级人数与任课安排；学校和年级组的常规流程；班规、班委、值日、作业收交机制；未结的家校约定和学生冲突；需要持续支持的学习、健康或安全事项；近期考试、活动和重要时间节点。要求前任把“已经确认的事实”和“个人判断”分开说。<\/p><p>例如“某学生难管”不是可执行信息，应追问：具体在哪些场景出现什么行为？已经尝试过什么？是否有持续风险？谁参与过支持？新班主任接手后先复核，不把前任的评价直接变成自己的结论。<\/p><aside><b>交接资料的保管<\/b><p>涉及学生身份、家庭、健康和心理的信息，只通过学校认可的渠道接收和保管，按最小必要原则使用，不在普通群聊或私人设备中随意传播。<\/p><\/aside>"
+ },
+ {
+  "id": "Q012",
+  "module": "02 接班诊断与开学启动",
+  "title": "接手一个基础薄弱、纪律较乱的班，先做什么？",
+  "lead": "老师想迅速扭转风气，学生想知道新的管理方式会不会持续。两边期待的时间尺度往往不同。",
+  "body": "<p>接班前听了不少评价：这班没人听课、几个学生很难管、任课老师都头疼。新班主任很容易带着这些结论进入教室，恨不得第一天就重排座位、撤换干部、修改班规。但班级问题常常不是一个原因造成的，动作越多，越难判断什么真正有效。<\/p><h2>先诊断：乱的是哪一层？<\/h2><table><thead><tr><th>观察信号<\/th><th>优先解决<\/th><\/tr><\/thead><tbody><tr><td>课间追逐、冲突、学生去向不明<\/td><td>安全管理和报告机制，立即处理。<\/td><\/tr><tr><td>上课铃响仍无准备、作业无人收<\/td><td>流程和职责不清，先训练动作。<\/td><\/tr><tr><td>少数学生起哄，其他人跟风<\/td><td>课堂反馈与同伴影响，分开处理个别行为和群体氛围。<\/td><\/tr><tr><td>课堂安静但大面积听不懂<\/td><td>学情与教学问题，不能靠更严的纪律解决。<\/td><\/tr><\/tbody><\/table><h2>前两周，不妨只做三件事<\/h2><p><b>先守安全。<\/b>交接时核实高风险学生支持、未结事件、应急联系链和校内值守。不要等熟悉学生之后才看安全制度。<\/p><p><b>让班级体验一次顺畅。<\/b>选一个高频环节，比如进班准备，把物品、时间、动作和检查方法讲清楚，带着学生练一遍。学生第一次感受到“原来我们也可以做到”，比你说一百次争当优秀班级更有用。<\/p><p><b>争取任课老师的共同参与。<\/b>问的是“哪个环节最影响你上课，发生在什么情况下”，而非“这个班是不是特别差”。选一个共性问题统一提醒口径，不要求各科课堂风格完全一样。<\/p><h2>换一种方式开班会<\/h2><div class=\"dialog\">“我听到一些关于我们班的评价，但我更希望自己来了解大家。接下来我们先把上课准备和课间安全做好。两周以后，不看口号，看我们具体有哪些变化。”<\/div><p>让学生知道过去的口碑不是他们永久的身份。进步不一定立刻体现在成绩上；先看课堂开始是否更顺、危险行为是否减少、愿意参与的人是否增加。<\/p><aside><b>别掉进证明自己的陷阱<\/b><p>接手困难班并不是一场与前任的比赛。若资源不足、存在复杂学生支持问题，应及时向学校提出协同需求，而不是用无限加班换取表面上的“我能扛”。<\/p><\/aside><h2>先做一张“两周诊断图”，再决定整顿顺序<\/h2><p>每天观察早读、课堂、课间、午休、作业收交和放学六个时段。记录问题发生的时间、地点、参与人数、影响程度和重复频率。再把问题分为安全风险、流程缺失、少数学生带动、学习基础薄弱、同伴关系紧张五类。纪律混乱和学习听不懂不是同一类问题，不能都用加大批评解决。<\/p><p>第一周只抓一至两个高频动作，例如“上课铃响后两分钟内准备好学习用品”“走廊不追逐”。第二周观察执行是否稳定，再处理更复杂的问题。对任课教师要问具体场景，不问“这个班是不是很差”；对学生要说明过去的评价不代表他们未来的身份。<\/p><div class=\"dialog\"><p>“我不会第一天就把所有事情推倒重来。我们先把最影响安全和学习的两件事做好，两周后看事实和变化，再决定下一步。”<\/p><\/div>"
+ },
+ {
+  "id": "Q013",
+  "module": "02 接班诊断与开学启动",
+  "title": "开学前班级空间和物资怎么准备？",
+  "lead": "教室布局也是一种管理方式",
+  "body": "<p>学生交作业时总是堵在讲台，值日生找不到扫把，班长喊半天也不知道通知贴在哪。表面是纪律问题，实际可能是空间设计和物品流程不清。新班主任先让环境帮自己解决一部分重复提醒。<\/p><h2>按动线检查而不是按美观布置<\/h2><p>进门先看通道、桌椅、门窗和容易碰撞的位置，隐患报修并采取必要隔离；再看作业收交区是否会拥堵、清洁工具是否取用方便、通知栏能否一眼找到最新信息。把常用物品位置固定，学生离开前能恢复原状。<\/p><h2>学生参与有一个前提<\/h2><p>让学生负责可安全承担的布置、归位和检查工作，但高处、电器、危险设施由成人处理。教室不用一开始就布置得像展示间；一周后观察是否少了找物、拥堵和无效走动，才知道布局是否真的有用。<\/p><h2>教室动线试走<\/h2><div class=\"flowline\"><span>从学生视角试走一次：进门放书包<\/span><i>→<\/i><span>交作业<\/span><i>→<\/i><span>找座位<\/span><i>→<\/i><span>拿学习用品<\/span><\/div><p>再试走一次放学路线。在哪个点容易拥堵或找不到物品，就先解决哪个点。<\/p><h2>教室布置先考虑“每天怎么用”<\/h2><p>先检查桌椅、门窗、电器、通道和消防疏散是否安全；再固定作业收交区、通知栏、失物招领角、清洁工具位置和学生作品展示区。物品有固定位置，学生才容易养成归位习惯。清洁任务要写明区域和标准，不只写“保持干净”。<\/p><p>不要把学生成绩、家庭情况、健康提醒或个案记录公开张贴。学生作品展示要考虑学生意愿，不以展示排名羞辱暂时落后的学生。教室美化应服务于教学和归属感，不需要开学前一次性完成所有装饰。<\/p>"
+ },
+ {
+  "id": "Q014",
+  "module": "02 接班诊断与开学启动",
+  "title": "第一周怎样快速了解全班学生？",
+  "lead": "第一周别急着认识所有学生的性格，先认识他们的行为",
+  "body": "<p>老师常常会最先记住两个极端：活跃的学生和经常违纪的学生。那些不出声、也不制造麻烦的学生反而容易被遗漏。面对厌学或行为变化，不能只凭一个场景判断。<\/p><h2>同一个学生放到不同场景看<\/h2><p>课堂不举手，课间却能组织活动，说明他可能有表达能力，只是不愿在课堂承担答错的风险。劳动积极、作业拖延，也不能简单概括为不负责。把观察写成“在×场景做了×事”，再问学生和任课教师是否有其他解释。<\/p><h2>一张轻量观察表就够<\/h2><p>每天选几名尚未了解的学生，记录一项优势、一项需要进一步了解的事和一个后续动作。第一周结束，不追求每个人都有完整画像，只要求没人完全被忽略，有风险的情况及时升级。画像是为了提供帮助，不是为班级做永久性分类。<\/p><h2>观察证据示例<\/h2><div class=\"contrast\"><div><p>原记录：小林内向、不积极。改为：两节课未主动举手，小组讨论时主动记录了三条意见，课后愿意解释自己的思路。下一步尝试先给书写时间再邀请其分享。第二种记录才有具体教育价值。<\/p><\/div><\/div><h2>观察学生，不只看他在课堂上举不举手<\/h2><div class=\"cards\"><div><b>课堂<\/b><p>能否独立开始任务、是否需要重复指令、表达时是否容易抢话。<\/p><\/div><div><b>课间<\/b><p>与谁互动、是否经常独处、冲突出现后能否求助或退出。<\/p><\/div><div><b>劳动与活动<\/b><p>是否细致、愿不愿意承担岗位、能否完成分工。<\/p><\/div><div><b>同伴合作<\/b><p>能否倾听、是否总被忽略、是否容易被他人支配。<\/p><\/div><\/div><p>每条观察尽量写行为，不写人格判断。“小组活动中主动整理材料”比“很懂事”更有用；“两次在同伴拒绝后仍继续拿取物品”比“霸道”更准确。第一周的画像只是暂时假设，后续要根据更多场景修正。<\/p>"
+ },
+ {
+  "id": "Q015",
+  "module": "02 接班诊断与开学启动",
+  "title": "第一次班会应该讲什么？",
+  "lead": "第一次班会不是给学生上一次服从课",
+  "body": "<p>新班主任如果上来讲几十分钟“必须怎样”，学生记住的可能只有你很紧张或很严厉，而不知道第二天进教室到底要做什么。开学初应立少量规则，并在日常中反复练习；更重要的是把承诺变成可以练习的动作。<\/p><h2>一场30分钟班会的示例<\/h2><p>前5分钟介绍自己并听学生说希望班级有什么样的环境；接下来10分钟讲安全、尊重、学习三条底线；10分钟实际演练进班准备、发言和遇到冲突时的报告方法；最后5分钟确认谁协助、下次怎样反馈。时间仅作示例，根据学段调整。<\/p><h2>第一次班会的实际提问<\/h2><div class=\"dialog\"><p>“假如你认真听课，旁边同学一直讲话，你希望老师怎样处理？如果你自己有问题想说，应该怎么办？” 让学生先从受影响者与表达者的角度理解规则，再共同练习。<\/p><\/div><h2>把学生的声音留在规则里<\/h2><p>问“如果有人一直插话，其他同学怎样提醒才不会变成争吵？” 比直接让全班承诺永不插话更有教育意义。学生可以提出规则细节，但不能投票取消安全底线。一周后再回看执行困难，让第一次班会成为班级共同工作的起点。<\/p><h2>第一次班会，目标不是一次讲完所有班规<\/h2><p>建议按“认识彼此—明确班级目标—确认两三项高频规则—让学生表达”组织。开场先说清你负责什么、学生遇到问题可以找谁；再让学生写下“我希望班级有什么样的学习氛围”和“我最担心什么”；从答案中选出最需要共同解决的事项。<\/p><p>班会结束前让学生复述两项规则，或用一张便签写下自己准备做的一个动作。第一次班会不要变成四十分钟单向训话，也不要在尚不了解学生时公开点名“重点学生”。后续根据真实情况逐步补充规则。<\/p>"
+ },
+ {
+  "id": "Q016",
+  "module": "02 接班诊断与开学启动",
+  "title": "班规怎么制定，才不会变成墙上的口号？",
+  "lead": "班规不执行，往往不是因为学生记不住",
+  "body": "<p>规则太多、老师自己无法坚持、不同情形处理没有标准，都会让学生逐渐学会忽略班规。规则应当少而明确、说到做到；但“说到做到”的前提是措施本身合规、合理，不能为了面子坚持错误的决定。<\/p><h2>规则如何变成行为<\/h2><p>“认真听讲”很难检查，改成“别人发言时先听完，需要补充时示意”。“保持卫生”改成“离开座位前把垃圾带走”。每条都说明为什么、何时提醒、重复发生时如何按学校规定处理。先核对校规，再共同讨论可执行细节。<\/p><h2>执行的一致性，不是处理方式永远一样<\/h2><p>成绩好的学生插话同样需要提醒；有特殊支持需求的学生可按实际情况提供适当调整。标准一致与支持因人而异并不冲突。两周后删掉没人理解或无法执行的条款；班规的价值在于稳定运行，而不是数量看上去很完整。<\/p><h2>规则变得可执行的检验<\/h2><div class=\"contrast\"><div><p>含糊要求：上课要有纪律。行为标准：他人发言时不打断，需补充时举手示意。处理：首次短句提醒，重复发生课后了解与跟进。这个顺序让学生知道标准，也让教师可以持续兑现。<\/p><\/div><\/div><h2>一条班规，至少要写清四件事<\/h2><p>适用场景是什么？学生要做出什么具体动作？怎样算完成？未做到时如何提醒、补救或按学校制度处理？例如“课间注意安全”太空泛，可以改成“楼梯靠右行、不推挤、不追逐；发现同学摔倒先停下并报告老师”。<\/p><p>开学初先抓卫生、纪律、学习三个高频领域即可，不要一次制定几十条。规则最好让学生参与讨论，但不能把安全底线交给投票决定。每次调整都要说明原因，避免今天一个标准、明天另一个标准。<\/p>"
+ },
+ {
+  "id": "Q017",
+  "module": "02 接班诊断与开学启动",
+  "title": "如何把学校制度转成班级日常流程？",
+  "lead": "学校的制度是边界，班级流程是翻译",
+  "body": "<p>学校要求往往分布在教务、德育、总务、安全等不同部门。很多新人吃亏不是不努力，而是不知道谁在什么时间检查什么事项。班主任不是另建一套法律，而是把正式要求翻译成学生和自己能执行的行为。<\/p><h2>用一张流程卡连接制度与日常<\/h2><p>例如请假：学生或监护人通过学校规定渠道提出申请，班主任核对审批状态，考勤异常按规定反馈，返校后确认学习衔接。集合：什么时间到哪里、谁清点、出现缺员找谁。把这些放到日程节点，不依赖临时群消息。<\/p><h2>学校要求变化怎么办<\/h2><p>先确认最新版本和负责人，再更新班级流程；不能凭以前的经验继续执行，也不要让学生在两套口径之间选择。复杂处分、收费、离校等事项必须保留正式授权。流程简化的是重复劳动，不是删减学生权益保护环节。<\/p><aside><b>流程最小单位<\/b><p>触发条件：未收到学生请假信息。执行人：班主任或学校指定人员。动作：核对审批与去向。异常：按安全流程报告。输出：考勤记录及后续处理。每个日常流程都可用这种结构核查，但无需为每件小事额外造表。<\/p><\/aside><h2>把制度翻译成学生每天能执行的动作<\/h2><table><thead><tr><th>学校要求<\/th><th>班级流程需要说明<\/th><\/tr><\/thead><tbody><tr><td>考勤与请假<\/td><td>谁负责报到、请假通过什么渠道、缺席由谁核实。<\/td><\/tr><tr><td>课间安全<\/td><td>哪些区域不追逐、上下楼如何行走、受伤找谁。<\/td><\/tr><tr><td>作业管理<\/td><td>何时交、交到哪里、缺交怎样反馈与补交。<\/td><\/tr><tr><td>放学交接<\/td><td>集合地点、人数核对、特殊接送如何确认。<\/td><\/tr><\/tbody><\/table><p>班主任要先自己弄清制度，再教给学生和家长。不要把口头转述当正式规定；涉及审批、处分或安全事件时，必须按学校正式流程执行。<\/p>"
+ },
+ {
+  "id": "Q018",
+  "module": "02 接班诊断与开学启动",
+  "title": "座位怎么排，才能兼顾公平和实际需要？",
+  "lead": "排座位不是资源分配游戏，而是公平的一次公开检验",
+  "body": "<p>学生不满意座位、家长要求前排时，核心矛盾是个人偏好与全班公平。谁闹得厉害就给谁换，会教会全班一个坏规则：正常表达不如施压有效。但健康与实际学习需求也不能被机械轮换压过去。<\/p><h2>先定原则，再谈个别情况<\/h2><p>安排时先保障视听、行动等实际需要，兼顾身高、课堂环境和合理互助，明确轮换周期。普通偏好登记到下一轮；看不清、受骚扰等问题及时核实调整，不必等轮换。把具体理由私下沟通，保护健康隐私。<\/p><h2>三种换座诉求<\/h2><div class=\"cards\"><div><p>看不清黑板：核实实际需要，及时支持。<\/p><\/div><div><p>只想和好友同桌：按轮换规则处理。<\/p><\/div><div><p>遭到邻座持续骚扰：先保护并报告，不能以轮换公平为由拖延。<\/p><\/div><\/div><h2>一位学生哭着要求换座<\/h2><p>可以说：“我会听你为什么不舒服，但不是哭了就一定换。你先告诉我具体困难。” 如果发现同桌持续骚扰，应立即保护学生；如果只是想跟朋友坐，可以解释规则并提供下次表达机会。公正不在于永不变动，而在于同样的需求能得到同样认真处理。<\/p><h2>新接班先观察，再做正式排座<\/h2><p>新班主任可以留出约两周观察期：先了解身高、视听需求、课堂参与和同伴互动，再决定座位。日常微调优先解决明确干扰，避免因为一次讲话就频繁大规模调整。可建立固定轮换周期，让每个学生都有机会坐到不同区域。<\/p><p>安排时优先考虑真实学习与健康需求；同伴冲突或持续干扰可以作为调整因素，但不要把后排变成“问题学生区”，也不要按成绩公开分层。家长提出要求时先问清具体原因，合理需求及时支持，普通偏好按统一规则处理。<\/p><div class=\"dialog\"><p>“我先记录孩子看黑板和同伴互动的具体情况。座位会按班级统一轮换；如果确有视力或听力等学习需要，我们会根据学校流程优先安排合理支持。”<\/p><\/div>"
+ },
+ {
+  "id": "Q019",
+  "module": "02 接班诊断与开学启动",
+  "title": "学生信息档案应该记录什么？",
+  "lead": "学生档案不是一份越详细越好的调查表",
+  "body": "<p>信息越多不代表越了解学生，家庭经济、健康和心理等信息如果不加区分地放在共享表格里，还会增加泄露和标签化风险。记录与识别特殊情况的目的应当是支持，而不是为每个学生建立一份负面档案。<\/p><h2>三种信息分开保存<\/h2><p>基础运行信息：按学校要求收集名册、紧急联系人和必要的接送安排。教育观察：具体行为、学习困难、兴趣、有效方法。敏感支持信息：只记录履职所需部分，限制访问，按制度保存。对未经核实的他人评价不要直接写入结论。<\/p><h2>用变化说明档案是否有价值<\/h2><p>“数学差、不自觉”无法指导下一步；“本周三次分数运算漏步骤，提供示范后能独立完成两题，下周复练”才有用。每次新增信息问一句：它能帮助我作出什么决定？如果不能，也并非正式要求，就没有必要继续收集。<\/p><aside><b>记录权限的例子<\/b><p>一般课代表能看到作业收交所需信息，却不需要看到同学的心理支持记录；任课教师可按学校授权获得必要的课堂支持建议，也不必知道全部家庭细节。权限应与实际职责对应。<\/p><\/aside><h2>档案只记录“支持学生所必需”的信息<\/h2><p>可记录学校要求的基本联络信息、学习优势与困难、具体观察行为、已采取的支持、家校沟通约定和复查时间。身份证号、完整家庭住址、家长工作单位、详细健康信息等，不应为了“以后可能有用”就汇总在普通班级表格里；确有必要的敏感信息应使用学校指定系统，限制访问权限。<\/p><p>每次准备新增字段时先问：这条信息用于什么教育或安全目的？谁需要看到？保存多久？如果无法回答，就不应随意收集。档案不是给学生贴标签的“黑名单”，而是帮助不同教师延续支持的工作记录。<\/p>"
+ },
+ {
+  "id": "Q020",
+  "module": "03 班级秩序与日常控班",
+  "title": "班级纪律已经松散，怎样分阶段整顿？",
+  "lead": "当学生已经习惯老师的提醒可以被忽略时，你需要修复的不是嗓门，而是规则在班级里的可信度。",
+  "body": "<h2>先看清：你是不是在训练学生忽略你？<\/h2><p>一个班主任走到门口，听见教室吵闹，大声喊了一句“安静！”班里立刻安静下来。老师一走，声音又起来。第二天、第三天都一样。看起来每次管理都有效，但实际发生的是：学生只学会了识别老师是否在场，没有学会什么情况下需要保持安静。<\/p><p>另一种情况：第一次讲话你提醒，第二次你威胁，第三次因为教学赶进度而不了了之。学生从中得到的信息是，你的要求要看心情和时间。<strong>秩序松散不一定源于规则少，可能源于规则曾经被反复宣布，却没有被稳定执行。<\/strong><\/p>\n<h2>纪律问题有三种不同的病因<\/h2><table><thead><tr><th>表现<\/th><th>背后的机制<\/th><th>处理重点<\/th><\/tr><\/thead><tbody><tr><td>全班不知道什么时候能讨论<\/td><td>流程模糊<\/td><td>重新示范、练习课堂程序<\/td><\/tr><tr><td>一两个人带头，其他人起哄<\/td><td>同伴注意力放大<\/td><td>先让课堂恢复，课后个别跟进，增加积极参与机会<\/td><\/tr><tr><td>老师在时安静，离开就乱<\/td><td>依赖成人即时监督<\/td><td>清楚任务、值守安排、反馈机制<\/td><\/tr><\/tbody><\/table>\n<h2>重新建立规则，用三个阶段而非一次发火<\/h2><div class=\"timeline\"><div><b>第1—3天｜重新校准<\/b><p>只选两项高频问题，例如铃响后还没准备好、老师讲解时随意插话。把标准明确到具体动作，带学生演练一次。每次发生都用相同简短提醒，不临时加码。<\/p><\/div><div><b>第4—10天｜处理重复行为<\/b><p>普通提醒后立即回到教学。反复影响课堂的学生课后谈话：指出哪次行为、听他解释、明确下一节课的替代动作。需要进一步处置的，依校规与年级组协作。不要一边讲课一边和一个学生辩论五分钟。<\/p><\/div><div><b>第11—21天｜减少对班主任的依赖<\/b><p>让班干部协助发布任务和报告异常，不负责处罚。明确成人值守安排。每周记录课堂中断次数、准备时间、学生参与情况，判断是否继续训练或调整。<\/p><\/div><\/div>\n<h2>最容易被忽略的一点：成绩好不是破例的理由<\/h2><p>如果同样的插话，成绩好的学生被当成活跃，基础薄弱的学生被当成故意捣乱，后者会开始怀疑老师究竟在维护规则还是维护自己的喜好。公平不等于每个人接受完全相同的支持；它意味着同一行为标准有清晰理由，差异化安排基于实际需要，而不是关系亲疏。<\/p>\n<div class=\"dialog\"><b>重新约定班规时：<\/b><p>“之前有些要求，我讲得不够清楚，执行也不够一致。从今天开始，我们先把两个动作做好。我不会因为一次没做好就否定谁，也不会因为谁和我关系好就取消规则。做到了，我们继续正常上课。”<\/p><\/div><aside><b>真正的进展是什么？<\/b><p>不是学生见你就不敢出声，而是课堂能够正常开展，学生知道遇到问题如何表达，班主任不需要用反复喊叫维持每一分钟的秩序。<\/p><\/aside><h2>整顿纪律，先抓一个能被学生看见的变化<\/h2><p>可以把纪律重建分成四步：先找出问题最集中的时段；再挑一至两个高频行为；把规则讲成动作并现场练习；连续两周用一致的方式反馈。比如先把早读流程练顺：进班、交作业、值日、进入朗读任务，各环节的顺序和责任人明确。<\/p><p>班干部在教师不在时不宜靠大声喊叫与同学争辩，可以负责记录明显影响秩序的情况，班主任回来后核实处理。对于偶发的小声交流和持续扰乱课堂要区别对待。整顿不是全班一起受罚，也不是突然提高音量，而是让学生知道规则如何执行、改正后如何回到正常学习。<\/p><aside><b>判断整顿是否有效<\/b><p>看课堂开始是否更快、教师提醒次数是否下降、危险行为是否减少、学生是否知道遇到问题找谁。不要只看教室里是否“安静得没有声音”。<\/p><\/aside>"
+ },
+ {
+  "id": "Q021",
+  "module": "03 班级秩序与日常控班",
+  "title": "班级出现小团体，排斥同学或互相传话，怎么办？",
+  "lead": "别急着拆散朋友圈。需要处理的是群体中发生的伤害、胁迫与不当行为，而不是学生有朋友这件事。",
+  "body": "<h2>先区分：朋友关系还是有害的群体影响？<\/h2><p>几个人一起吃饭、聊天、放学，并不意味着他们有问题。但如果出现“你敢告诉老师我们就不理你”、要求同学交出物品、反复传言或威胁他人，事情就不只是交友选择了。遇到疑似欺凌、校外人员威胁等风险，应马上按校内程序报告并保护相关学生。<\/p><p>值得注意的是：一个有影响力的学生身边，成员动机不一定相同。有的人喜欢被看见，有的人是因为朋友都参加，也有人其实不愿意却害怕被排斥。如果你把所有参与者统一训一顿，很可能让他们因为共同被批评而更加抱团。<\/p><h2>用行为而不是身份画出关系图<\/h2><div class=\"cards\"><div><b>发起者<\/b><p>谁提出或组织了具体有害行为？是否涉及威胁、胁迫？重点是制止行为和正式核查。<\/p><\/div><div><b>主动参与者<\/b><p>他具体做了什么？为什么选择加入？帮助其承担自身责任，不以“都是别人叫我做的”草草结束。<\/p><\/div><div><b>被裹挟者<\/b><p>是否害怕拒绝？有没有安全退出和求助的途径？私下提供支持，不要求公开站队。<\/p><\/div><div><b>受影响者和旁观者<\/b><p>是否持续害怕、被排斥或担忧报复？保护隐私，建立安全报告路径。<\/p><\/div><\/div>\n<h2>怎么谈，才不是挑拨离间？<\/h2><div class=\"dialog\"><p>“我不是来问你和谁做朋友的。我想知道昨天午休发生的事：你当时做了什么？有人要求你做你不愿意做的事情吗？如果你以后不想参加，有没有担心的后果？”<\/p><\/div><p>分别听取事实，再按照不同责任和需求处理。不要告诉A“B把你供出来了”，也不要向学生编造同学对他的评价。短期的分裂也许能让班级安静，但会增加互不信任和报复风险。<\/p><h2>处理以后，学生还要在同一个班相处<\/h2><p>把课堂合作任务、活动岗位和新的交往机会提供给全班，而不是仅仅用岗位换取有影响力学生的服从。肯定一个人的组织能力，并不代表免除其应承担的责任。两件事可以同时成立。<\/p><aside><b>后续两周的观察<\/b><p>伤害有没有停止？受影响学生是否敢正常参加活动？是否出现隐蔽报复？不要因为小团体不再公开聚集，就宣布问题已经解决。<\/p><\/aside><h2>先画清行为关系，不要先给学生分“好人坏人”<\/h2><p>在班级管理中，小团体里既有核心发起者，也有跟随者和被裹挟者。班主任要分别了解：谁提出了威胁或排斥行为？谁主动参与？谁只是害怕被孤立？谁受到了持续影响？分别谈话时，不能用编造同学评价、安排学生演“被迫揭发”或故意制造内部猜疑的方式瓦解群体。短期看似有效，长期可能引发报复和不信任。<\/p><p>对有号召力但行为越界的学生，可以肯定其组织能力，同时明确停止威胁、强迫或带头违纪的要求；待风险受控后，再提供有边界的正当岗位。受影响学生要有安全求助渠道，不能要求他公开站队或当众揭发。<\/p><aside><b>何时必须升级<\/b><p>出现校外人员威胁、强迫交物、持续恐吓、身体伤害或疑似欺凌时，立即按学校程序报告，不把它当成普通“小团体管理技巧”。<\/p><\/aside>"
+ },
+ {
+  "id": "Q022",
+  "module": "03 班级秩序与日常控班",
+  "title": "班风不正，学生互相起哄、看热闹，怎么处理？",
+  "lead": "让沉默的大多数有参与空间，比反复训斥少数人更重要",
+  "body": "<p>从早读和作业常规入手，邀请积极学生参与，逐步形成集体归属感，往往比反复训话更有效。背后的机制是：班风不是班主任单向输出的口号，而是学生看到同伴做什么会得到回应。起哄总能赢得笑声，认真反而被嘲笑，班风自然会向前者倾斜。<\/p><h2>改变同伴反馈的方向<\/h2><p>当有人故意打断课堂，不让全班长时间围观老师与他争论；转回任务，及时肯定愿意倾听、主动回答和帮助同伴的人。设计人人可参与的展示或合作任务，别只依靠成绩最好的几个人。让正向行为有可见的结果。<\/p><h2>从一件成功的小事积累<\/h2><p>比如一周内早读准备明显加快，及时说明是哪些行为起作用，让学生共同回顾变化。可以用班级纪念、共同成果增强归属感，但不强迫拍照或把学生分为正反阵营。班风真正改善的信号，是没有老师在讲台上强调时，学生也愿意维护他人学习的权利。<\/p><h2>两种反馈的区别<\/h2><div class=\"contrast\"><div><p>无效反馈：“你们终于有点像样了。” 有效反馈：“今天讨论时，大家能先听完同学的意见再补充，五个小组都在规定时间交了结果。” 后者告诉学生如何重复成功，而不是依赖老师当天的心情。<\/p><\/div><\/div><h2>班风不是喊出来的，是日常反馈塑造出来的<\/h2><p>案例中有几个可借鉴的动作：把早读和作业收交变成固定流程；让宣传岗位参与班级文化建设；邀请任课教师留下鼓励；在班级表现明显改善时形成共同记忆。关键不在于制造“正能量压倒谁”，而是让认真、互助、守规则的行为得到稳定关注。<\/p><p>可以每周选择一个班级行为主题，例如“主动求助”“不传闲话”“按时开始任务”。公开表扬要具体，不把某个学生当成“坏风气代表”。如果班级出现排斥和欺凌，必须单独核查和保护，不能仅靠让积极学生带节奏来解决。<\/p>"
+ },
+ {
+  "id": "Q023",
+  "module": "03 班级秩序与日常控班",
+  "title": "学生写纸条辱骂、攻击同学，怎么处理？",
+  "lead": "一张攻击同学的纸条，先别把它变成全班的新闻",
+  "body": "<p>纸条上可能有辱骂、传言，甚至威胁。处理纸条事件时，要保存必要材料并清楚表明边界。先保留材料有价值，但直接认定作者或不听解释，会把教育问题变成不公平的公开审判。<\/p><h2>先保护，再核实<\/h2><p>不要在班里念纸条或让同学猜作者。先找受到影响的学生，了解有没有反复出现、是否害怕、是否担心报复；有威胁或疑似欺凌及时上报。分别核实相关人员的说法，区分事实、推测及传播范围。<\/p><h2>“我只是开玩笑”如何回应<\/h2><p>“我会听你解释，但这个表达已经造成了影响。我们需要停止传播，并看看怎样避免继续伤害。” 具体改进可能是停止传话、澄清不实信息或通过适当方式修复关系，不强迫受影响学生原谅。事后观察是否有人继续起哄或报复。纸条被收走不意味着事情已经结束。<\/p><aside><b>后续复查<\/b><p>处理完纸条后，不妨在之后几天私下确认受影响学生是否还被议论、是否愿意正常参加活动。若有人将纸条拍照继续转发，这属于新风险，不能因为原事件已谈话就不再处理。<\/p><\/aside><h2>纸条事件，先看内容与传播范围<\/h2><p>普通抱怨、粗俗玩笑、针对性辱骂、散布隐私、威胁恐吓，性质不同。先保存原始纸条或相关材料，避免在班级群、朋友圈二次传播；了解谁收到、是否拍照转发、是否有持续针对同一学生。受影响学生需要知道老师会保护其隐私并跟进。<\/p><p>行为人谈话时，要求其解释事实和影响，不必先逼迫其承认某个标签。初次、情节较轻且无持续伤害的，可以通过明确边界、修复关系和后续观察处理；若涉及威胁、持续羞辱或欺凌线索，按学校程序上报。不要为了“立威”当众公布姓名或让全班围观。<\/p>"
+ },
+ {
+  "id": "Q024",
+  "module": "03 班级秩序与日常控班",
+  "title": "学生天天告状，老师怎么判断和回应？",
+  "lead": "不是每一次告状都需要老师裁决，也不是每一次都能让学生自己解决",
+  "body": "<p>让双方获得表达机会，并规范求助内容，这可以减少班主任被零碎矛盾占满的情况。但不能给求助设置每日次数上限：学生可能正在遭遇持续伤害，恰恰需要反复报告。<\/p><h2>用三类问题分流<\/h2><p>有人受伤、威胁、持续欺负：立即受理并按需升级。财物或规则争议：老师核实事实后处理。普通借物、座位小分歧：教学生先表达自己的需要，再尝试协商，解决不了仍可来找老师。<\/p><h2>把报告教成一种能力<\/h2><div class=\"dialog\"><p>学生：“他一直烦我。” 老师：“你先告诉我他做了什么，有没有让你害怕？你试过怎样回应？如果你现在不安全，我会立即处理。” 先判断风险，再决定是介入还是指导协商。<\/p><\/div><h2>教学生把故事说清楚<\/h2><p>“他说我坏话”可以追问什么时候、说了什么、谁在场、你希望发生什么改变。普通争议让双方各有表达机会，但疑似欺凌不能要求受害者当面对质。这样做的长期收益是学生学会表达和判断，老师也能把注意力放在真正需要介入的事上。<\/p><h2>把“告状”分成三种，不要一刀切<\/h2><div class=\"cards\"><div><b>安全报告<\/b><p>受伤、威胁、欺凌、危险行为，立即接收和处理，不能限制次数。<\/p><\/div><div><b>需要老师判断的冲突<\/b><p>双方各自陈述，必要时让相关学生和证人依次表达。<\/p><\/div><div><b>可以先学习自行解决的小摩擦<\/b><p>教学生用“发生了什么—我有什么感受—我希望怎样”表达，再约定何时需要求助。<\/p><\/div><\/div><p>可以采用“一人一分钟”的方法，可用于普通冲突，避免多人抢话；但不能把“每天只能告状一次”或“书面申诉写不好就不受理”当作普遍规则。低龄学生表达能力有限，老师应帮助其说清楚，而不是抬高求助门槛。<\/p>"
+ },
+ {
+  "id": "Q025",
+  "module": "03 班级秩序与日常控班",
+  "title": "午休总是吵闹，怎样建立可执行的午休秩序？",
+  "lead": "午休吵不是一个纪律问题，而是几个流程问题叠在一起",
+  "body": "<p>午休管理既要明确责任分工，也要有后续教育。如果午休开始五分钟仍有人在找书、聊天、喝水，班主任一进门就喊安静，很可能只解决了眼前声量，没解决准备流程。<\/p><h2>把午休分成三个时间段<\/h2><p>开始前，给学生整理物品、如厕和饮水的合理时间；开始时，用固定提示进入安静状态，说明允许的安静活动和需要报告的情况；过程中由成人按规定值守，班干部只协助提示或反馈。结束时再按统一方式收拾。<\/p><h2>连续观察几个中午<\/h2><p>如果噪声集中在刚开始，调整过渡流程；集中在固定小组，私下了解；如果学生有不适或睡眠需要，给相应支持。不要求人人必须睡着，不用剥夺休息或集体惩罚换取短暂安静。午休真正稳定的标准，是大多数学生能休息，异常有安全的求助渠道。<\/p><h2>午休的观察表<\/h2><div class=\"cards\"><div><p>开始阶段：准备物品是否齐全。<\/p><\/div><div><p>休息阶段：噪声集中在哪里，是否有真实求助。<\/p><\/div><div><p>结束阶段：是否能有序回到学习。<\/p><\/div><div><p>三个观察点对应三个不同改进方向，比记录谁最吵更有用。<\/p><\/div><\/div><h2>午休管理分成开始、维持、结束三个阶段<\/h2><ol><li><b>开始前：<\/b>提前完成喝水、如厕和物品整理，公布午休开始信号与安静要求。<\/li><li><b>维持中：<\/b>安排值班学生做提醒和情况记录，不让学生干部与同学争吵或自行处罚；班主任按学校要求巡视。<\/li><li><b>结束后：<\/b>简短反馈本周执行情况，肯定守规则的学生，核查反复出现的问题。<\/li><\/ol><p>可以设置纪律委员并在周五总结，这个组织思路可保留；但不建议使用“指出下一个讲话者才能坐下”、剥夺活动资格、延长学生休息时间等方式。午休本身是休息需要，管理目标是安静、安全、可持续，而不是让学生互相惩罚。<\/p>"
+ },
+ {
+  "id": "Q026",
+  "module": "03 班级秩序与日常控班",
+  "title": "自习课如何管理，避免老师不在就乱？",
+  "lead": "老师把管理压力交给学生，学生干部又没有相应的成人职责与权限，结果很可能从课堂秩序问题演变为同伴冲突。",
+  "body": "<h2>一个很典型的恶性循环<\/h2><div class=\"flowline\"><span>个别人讲话<\/span><i>→<\/i><span>干部大声制止<\/span><i>→<\/i><span>学生争辩谁也讲话<\/span><i>→<\/i><span>多人加入，秩序更差<\/span><\/div><p>班干部越负责，越容易被推到冲突中心。班主任如果只说“你是班长，必须管住他们”，实际上是要求一个学生承担超出其能力和权限的责任。更糟的是，其他学生可能开始把干部的记录理解成告密或私人恩怨。<\/p><h2>把自习改成一个可运行的流程<\/h2><table><thead><tr><th>时点<\/th><th>学生负责<\/th><th>教师负责<\/th><\/tr><\/thead><tbody><tr><td>自习开始<\/td><td>看任务、准备材料、开始学习<\/td><td>说明任务与难度、成人值守安排<\/td><\/tr><tr><td>常规小问题<\/td><td>按约定低声提醒一次，避免争执<\/td><td>提供求助方式、观察任务是否可完成<\/td><\/tr><tr><td>反复干扰<\/td><td>班干部仅客观反馈时间和行为<\/td><td>核实、谈话、决定后续措施<\/td><\/tr><tr><td>危险或明显冲突<\/td><td>远离风险，立即找值守成人<\/td><td>及时到场、制止风险、必要时报告<\/td><\/tr><\/tbody><\/table>\n<h2>开一次五分钟的班委小会<\/h2><div class=\"dialog\">“你们的工作不是让所有同学听你的话。自习开始时提醒大家看任务，有持续干扰就告诉值班老师。别人不接受提醒，不要跟他争论，也不用承诺处罚。遇到打闹、受伤或有人离开等安全问题，立即找老师。”<\/div><p>同时对全班说明：安静自习不等于不允许求助，有些任务可以按规定讨论，有些任务需要独立完成。班长不决定同学是否违纪，也不判断处理轻重。<\/p><h2>试行一周，怎么知道有用？<\/h2><p>看自习开始后是否更快进入任务、干部是否减少与同学争执、学生是否知道求助方式，以及教师回到课堂后能否根据事实继续跟进。若学生普遍没有事情可做或任务太难，应调整教学安排，而不是增加记录数量。<\/p><aside><b>边界<\/b><p>自习安排须符合学校值守要求，不能以班委在场代替必要的成人监督。不要用抓下一个说话者才能坐下、公开播放录像或全组连坐等方式让同伴互相施压。<\/p><\/aside><h2>老师不在时，班级需要流程，不需要“学生警察”<\/h2><p>一个常见循环是：班干部不断喊“别说话”，被提醒的学生反驳，旁边同学加入，最后自习课变成干部与同学的争论。可以把职责改为：班长负责启动任务、提醒流程和记录明显影响秩序的情况；其他干部不重复喊话；班主任回来后核实并处理。<\/p><p>黑板或屏幕提前写清任务、完成标准、求助方式和提交位置。学生遇到问题先标记、先做下一题，或按约定向老师求助。老师回班后优先处理持续干扰和安全问题，不把一次轻声交流与故意扰乱混为一谈。不要拍摄学生视频公开播放、连坐罚抄或延迟全班下课。<\/p>"
+ },
+ {
+  "id": "Q027",
+  "module": "03 班级秩序与日常控班",
+  "title": "学生课堂故意捣乱，怎样稳住课堂又不升级冲突？",
+  "lead": "课堂捣乱最怕老师把全班变成观众",
+  "body": "<p>师生对抗升级时，继续施压往往只能加深对立。假设你正讲一道题，学生故意接梗，同学开始笑。若你停下来辩论他到底尊不尊重你，课堂的中心已经从教学变成了他。<\/p><h2>把处理分为课堂内外<\/h2><p>课堂内先用靠近、简短提示、明确任务等低干扰方法；必要时说明：“这个行为影响了大家，课后我会和你谈。” 随即回到教学。课后了解是听不懂、想吸引同伴、对规则有异议还是其他困难，并落实改进约定。<\/p><h2>处理完，给他正常回归的机会<\/h2><p>下一堂课学生愿意正常回答问题，就按普通学生一样反馈，不需要故意冷落。公平的教育后果要兑现，但不因一次冲突长期惩罚他的身份。若行为持续或涉及安全风险，及时由学校协同。教师赢得主动权的标志不是学生当场认输，而是课堂能继续，问题也有后续处理。<\/p><h2>课后谈话示例<\/h2><div class=\"dialog\"><p>“刚才你接了三次话，其他同学开始笑，我们的讲解被打断。是题目没听懂，还是想说其他内容？下一次如果有疑问，先举手；我也会留一个提问时间。” 这段话既明确影响，也给行为替代方案。<\/p><\/div><h2>课堂被打断时，先把注意力还给全班<\/h2><p>一个学生接话、同学发笑时，教师可以暂停讲解、用约定手势或简短提醒恢复课堂，再继续教学。不要立刻追问“你是不是不尊重老师”，否则全班的注意力会从学习转向师生对抗。<\/p><p>若同一学生反复打断，课后单独谈：具体哪一次行为、影响了什么、下次可以怎样表达。对合理质疑要解释依据，教师判断有误时也要修正。学生在课堂上得到一个可执行的替代动作，比听一段长训话更有帮助。<\/p>"
+ },
+ {
+  "id": "Q028",
+  "module": "03 班级秩序与日常控班",
+  "title": "学生顶嘴、抬杠、带节奏，怎样应对？",
+  "lead": "课堂上的争论有时已经不再围绕问题本身，而是在争夺注意力和面子。老师的目标不是赢一场辩论，而是让教学恢复。",
+  "body": "<h2>同样一句“凭什么”，可能是三件事<\/h2><div class=\"cards three\"><div><b>合理质疑<\/b><p>学生对规则或答案有疑问。简短解释，必要时核实后纠正自己。<\/p><\/div><div><b>情绪反应<\/b><p>学生感觉不公平或被误解。先承认需要了解他的意见，再约定谈话时间。<\/p><\/div><div><b>持续干扰<\/b><p>反复打断、侮辱或起哄。清楚制止，恢复课堂，按制度跟进。<\/p><\/div><\/div><p>如果三种情况都用“你怎么敢顶嘴”处理，班级会慢慢形成一种认识：老师不接受不同意见。如果都放任不管，其他学生的学习权利又会受到影响。分辨行为功能，比判断学生是不是“服你”更有价值。<\/p><h2>三轮对话推演<\/h2><div class=\"dialog\"><p><b>场景一：<\/b>你提醒后排学生不要讲话，他马上指着旁边同学：“他也说了，为什么只说我？”<\/p><p><b>不必这样回：<\/b>我就说你，怎么了？<\/p><p><b>可以这样回：<\/b>你说的情况我会了解，我现在看到的是你在讲话。大家先回到任务，课后我分别了解。<\/p><\/div><div class=\"dialog\"><p><b>场景二：<\/b>学生继续说：“你就是针对我！”<\/p><p><b>老师：<\/b>如果你认为处理不公平，我愿意听具体理由。现在先停止打断，课后给你时间说明。<\/p><\/div><div class=\"dialog\"><p><b>场景三：<\/b>课后学生仍然不服。<\/p><p><b>老师：<\/b>我们先核对刚才发生的事。你觉得哪一步不公平？如果我判断错了，我会纠正；如果确实影响课堂，我们也要讨论下一次怎么做。<\/p><\/div>\n<h2>为什么说完之后要真的回到课堂？<\/h2><p>如果老师嘴上说课后再谈，却继续与学生交锋，学生会学到这句话没有作用。恢复教学本身就是执行规则。课后也要真的找到学生，不要把延期处理变成不了了之。反复发生的干扰，需要记录和协作，而不是每天重复同一句警告。<\/p><aside><b>有分寸的权威<\/b><p>允许学生提出不同意见，和允许学生随时打断课堂，是两回事。你可以承认自己有判断失误，同时维护表达规则；这并不意味着失去威信。<\/p><\/aside><h2>“凭什么”背后，至少有三种不同问题<\/h2><p>第一种是合理质疑：学生认为规则或事实不准确，教师要说明依据，必要时核查。第二种是情绪反应：学生觉得被误解或丢面子，先让他把事实说完，再约定课后沟通。第三种是持续带节奏：反复打断课堂、煽动同学起哄，需要明确课堂边界并记录具体行为。<\/p><div class=\"dialog\"><p>“你可以提出不同意见，我会听。但现在先让课堂继续，课后我们把事实和规则逐项说清楚。你不需要靠提高音量才能被听见。”<\/p><\/div><p>不要与学生比嘴皮子，也不要以“不给狡辩机会”为由拒绝其陈述。教师不必在课堂上完成所有争议裁决，但应给学生合理表达和申诉的渠道。<\/p>"
+ },
+ {
+  "id": "Q029",
+  "module": "03 班级秩序与日常控班",
+  "title": "学生当众辱骂老师，第一反应应该是什么？",
+  "lead": "被学生辱骂时，你首先要保住的是自己的判断力",
+  "body": "<p>学生一句侮辱性语言，能把老师从讲课状态瞬间推到受攻击状态。不要陷入对骂，也不要让一时情绪决定后续处置。承认自己受到冒犯并不等于立即报复。<\/p><h2>现场一句话足够<\/h2><p>“这句话不可以用来攻击任何人。我们先恢复课堂，之后按学校流程处理。” 记录原话与发生场景，不添油加醋；如出现威胁或人身危险，立即寻求支援。课后分别了解学生的解释和在场人员观察，必要时让年级或德育参与。<\/p><h2>不要让后续教育成为第二场冲突<\/h2><p>如果学生说自己因为被误解才生气，可以核实原来的问题，教师若有表达失当也可以纠正，但辱骂他人的边界仍然成立。一次谈话后可以恢复正常师生互动，不需要学生公开表态效忠。该报告时报告，该支持时支持，这比把所有精力用于挽回面子更稳妥。<\/p><h2>不要在事件中加入新的争议<\/h2><div class=\"contrast\"><div><p>记录：“10:15，在×课上，学生说了×，我当场提醒并课后报告。” 不写：“此人品德恶劣，恶意挑战我。” 前者可供核实，后者可能扩大争议。若确有安全危险，先求援而非坚持自己完成谈话。<\/p><\/div><\/div><h2>当众辱骂，现场只做必要的三件事<\/h2><ol><li>简短制止：“这句话不合适，先停止。下课后按学校流程处理。”<\/li><li>恢复课堂，让其他学生继续学习；如果现场有安全风险，立即寻求同事支援。<\/li><li>课后记录原话、时间、场景、在场人员和后续行动，向年级组或相关部门报告。<\/li><\/ol><p>后续谈话要了解学生当时发生了什么，明确辱骂行为的边界和修复方式。不要逼迫学生在全班读检讨，也不要用羞辱换取“威严”。反复发生或情节严重时，按学校程序联系监护人并协同处理。<\/p>"
+ },
+ {
+  "id": "Q030",
+  "module": "03 班级秩序与日常控班",
+  "title": "班级脏话成风，怎么从个别纠正变成集体改善？",
+  "lead": "脏话流行时，真正流行的是一种同伴认同",
+  "body": "<p>学生使用粗俗语言未必每次都有攻击意图，有些是网络模仿，有些是为了显得合群。但对身体、家庭或身份的针对性侮辱，伤害不会因为说话者觉得好笑而消失。老师需要区分语言习惯与伤害行为。<\/p><h2>全班规范与个体处理分开<\/h2><p>班会上用不指名的例子，讨论玩笑是否以他人难堪为代价、怎样表达不满。为常见冲突练习替代句，例如“我不喜欢你拿这件事开玩笑”。发现针对性羞辱立即制止，持续骚扰则报告并保护受影响学生。<\/p><h2>老师本身就是标准的一部分<\/h2><p>如果老师平时用贬损词批评学生，却要求学生文明，规则就难以服众。日常短句提醒比一次长训话更容易坚持；观察攻击性用语有没有减少，学生是否能在冲突中使用替代语言。不要把学生的家庭或性格当成语言问题的结论。<\/p><aside><b>班会练习<\/b><p>把“我开玩笑的”换成两个判断：对方有没有同意？如果对方说不舒服，能不能立即停止？再让学生练习一句合适回应：“我不喜欢这个玩笑，请停止。” 不需要复述任何真实辱骂内容。<\/p><\/aside><h2>整顿语言风气，先定义哪些表达伤害了人<\/h2><p>可用班会讨论三类语言：随口模仿的粗俗词、冲突时用来表达愤怒的脏话、针对同学身体、家庭、身份或隐私的侮辱。第三类伤害更明确，必须及时制止和保护受影响学生。班级共同约定“不用侮辱性称呼、不传播隐私、不拿同学的弱点取笑”。<\/p><p>一些训话稿有鲜明表达风格，但数字化羞辱、公开排名、强制抄写或用“语言低级”给学生贴标签并不适合照搬。可以让学生练习替代表达：“我不同意”“我现在很生气，需要停一下”“这句话让我不舒服”。每周观察冲突表达是否减少，而不是只看班会时学生是否齐声保证。<\/p>"
+ },
+ {
+  "id": "Q031",
+  "module": "03 班级秩序与日常控班",
+  "title": "排路队、集合和放学秩序差，怎么训练？",
+  "lead": "排队做不好，先检查队伍有没有被教过怎么走",
+  "body": "<p>路队训练应当是重复练习，而不是一次要求。学生从教室出来后要找位置、等同伴、转弯和下楼，任何一个环节没有说清楚，都可能让老师只能不断喊。<\/p><h2>拆解一次完整的移动<\/h2><p>确认学校集合路线、成人带队责任和清点方法；在非紧急时段示范集合口令、固定站位、转弯时保持间距、到达后怎样解散。给学生练习的机会，出现拥堵时停下重做关键动作，而不是增加危险的体能惩罚。<\/p><h2>检验不是“看起来很齐”<\/h2><p>看集合是否按时、有没有推挤、人数是否核对、特殊学生是否有人支持。班干部可以协助报数，不能独自承担带队安全。队伍出问题，先检查标准和路线是不是合理，再谈个别行为。管理追求的是安全和可重复，而不是以整齐作为唯一成绩。<\/p><aside><b>一次队列复盘<\/b><p>若队伍在楼梯口变乱，不妨重新查看是否同时安排多个班通行、站位是否会造成拥挤。必要时协调年级调整通行，而不是把空间问题转化为学生个人处罚。<\/p><\/aside><h2>排队不是一句“快点整齐”，而是一串动作<\/h2><p>把队列拆成整理物品、到指定位置、按身高或既定顺序站位、保持间距、转弯上下楼、到达地点清点人数。教师先示范“合格是什么样”，再让学生练习。可以整体训练共性问题、个别提醒具体问题，这个判断值得保留；但不能用扣休息、延迟放学或让学生互相惩罚来替代训练。<\/p><p>每次只纠正一两个动作，练到稳定后再加下一项。队伍中出现个别学生聊天，先靠近提醒并安排合适位置；若存在推搡、奔跑等安全风险，立即叫停并按安全流程处理。<\/p>"
+ },
+ {
+  "id": "Q032",
+  "module": "03 班级秩序与日常控班",
+  "title": "上课频繁请假上厕所，怎么兼顾安全？",
+  "lead": "如厕管理要处理的是去向与安全，不是控制生理需求",
+  "body": "<p>如厕请求可能出现跟风，学生离开课堂后也可能长时间未归。真正的矛盾在于：既不能随意阻止正常如厕，也不能对学生离开课堂后的去向毫不知情。<\/p><h2>三种情况，三种处理<\/h2><p>偶尔请求：按学校规定允许并记录必要信息。频繁请求：私下问近期是否身体不舒服、课堂是否存在困难，联系家长或校医支持。离开后异常未归：立即按学校流程核实去向和安全，不把它先当成纪律问题。<\/p><h2>安全预警<\/h2><div class=\"flowline\"><span>学生离开后异常未归<\/span><i>→<\/i><span>立即核对去向并通知相关成人<\/span><i>→<\/i><span>按学校预案寻找和报告<\/span><i>→<\/i><span>确认安全后记录原因与后续支持<\/span><\/div><p>不能把学生是否“值得信任”作为是否启动查找的条件。<\/p><h2>不要把登记变成处罚<\/h2><p>简明记录离开和返回时间即可，不在全班询问身体隐私，不要求学生为了证明真实需要而忍耐。假如同一时段多名学生都想离开，检查课程安排和课间时间是否合理。真正有用的流程能同时保障健康、教学和安全。<\/p><h2>频繁请假，先查规律，不要先下结论<\/h2><p>记录请假发生的时段、持续时间和是否集中在某些课程；私下了解是否有身体不适、药物、焦虑、经期或其他个人原因。对于真实的如厕和健康需要，不能一概拒绝。若学生频繁离开课堂且去向不明，按学校流程核实安全，并与监护人沟通。<\/p><p>可以建立简洁的离开课堂登记：时间、去向、返回时间；不公开学生的健康原因，也不把登记当成惩罚。若发现持续性身体或心理困扰，应建议家长寻求专业评估并联系校内支持人员。<\/p>"
+ },
+ {
+  "id": "Q033",
+  "module": "03 班级秩序与日常控班",
+  "title": "走廊追逐、课间打闹频发，如何减少风险？",
+  "lead": "课间追逐不能只靠一张“禁止奔跑”的标语",
+  "body": "<p>走廊转角、楼梯口和教室门边容易发生碰撞。管理不能只追究某个孩子跑得太快，也要检查空间设计、活动安排和巡查是否存在缺口。<\/p><h2>先画一张风险地图<\/h2><p>观察一周，记录危险行为集中地点和时段，确认是否有可替代的活动空间。对拥挤转角、湿滑地面等隐患及时报修或反馈，明确成人巡查责任。班会用实际场景演练如何慢行、避让和求助。<\/p><h2>区分风险和正常活动<\/h2><p>不能为了好管理而取消正常课间活动。对持续危险行为先停止、了解诱因并跟进；发生伤害则先救助、报告、通知监护人。后续看高风险区域是否减少追逐、学生是否知道在哪里安全活动，而不只是看有没有扣分。<\/p><h2>隐患闭环<\/h2><div class=\"flowline\"><span>发现转角拥挤<\/span><i>→<\/i><span>临时提醒避让并报告<\/span><i>→<\/i><span>由负责部门确认整改<\/span><i>→<\/i><span>复查是否改善<\/span><\/div><p>安全留痕应服务于实际整改，而不是为每次巡查拍照打卡。<\/p><h2>课间追逐，先找出“危险发生在哪里”<\/h2><p>走廊、楼梯口、教室门边和转角处空间窄、人流密集，追逐推搡更容易发生碰撞。现场看到追跑立即用清楚口令叫停，检查是否有人受伤，再记录时间、地点、参与者和当时环境。每周可以选一个安全重点讲透，例如“下楼梯靠右、转角减速、不推挤”。<\/p><p>疏堵结合：协调学校提供安全活动空间，鼓励操场活动、阅读、棋类或其他课间项目。不要把安全管理简化成“全班写检讨”或以取消休息作为惩罚。反复发生时要核查是否有同伴起哄、空间拥堵或值守空档。<\/p>"
+ },
+ {
+  "id": "Q034",
+  "module": "03 班级秩序与日常控班",
+  "title": "班干部和课代表不执行任务，怎么处理？",
+  "lead": "学生担任班干部是学习责任的机会，不是班主任对学生的私人奖赏。岗位可以调整，人格不需要被否定。",
+  "body": "<p>一个成绩不错的课代表，经常忘记收作业，老师提醒时还说“我自己也要学习”。班主任可能觉得他不尊重自己。但这里至少有三种可能：职责安排确实不合理、他不会组织同学、或者他不愿再担任这个岗位。不同原因需要不同处理。<\/p><h2>先问清三件事<\/h2><p><b>他知不知道自己该做什么？<\/b>“负责收作业”太抽象。具体是几点收、交给谁、缺交如何记录？如果标准从未说明，不能把流程问题全算在学生头上。<\/p><p><b>他做不做得到？<\/b>如果每天课间都在收本子、登记、催交，自己的休息和学习受到影响，应重新分配任务。两个同学轮值，也许比一个优秀学生包办更有效。<\/p><p><b>他是否愿意继续承担？<\/b>学生可以合理提出困难或辞任。若他利用岗位排斥同学、歪曲记录或多次无故不履职，则需要核实事实后公平调整。<\/p><h2>一次岗位反馈谈话<\/h2><div class=\"dialog\"><p>“上周有三次数学练习册没有在约定时间交到办公室。我想先听听你遇到什么困难。我们可以增加一个轮值同学，也可以重新分工。你愿意先试一周吗？”<\/p><p>如果调整无效：“这个岗位目前可能不太适合你的时间安排。我们会换一种分工方式，你原来做得好的部分我也看到了。之后有其他合适岗位，你仍然可以参加。”<\/p><\/div><h2>撤换以后，别制造新的问题<\/h2><p>不必在全班宣布他因“不听话”被撤职。可以说明新一轮岗位调整与安排；如果学生有疑问，解释统一的试岗和轮换规则。对家长也以任务表现和调整理由沟通，而不是评价孩子品质。<\/p><aside><b>班主任的管理心得<\/b><p>不要把班委培养成只能听指令的学生。一个敢说任务有困难、能提出更好方案的班干部，也可能比只会服从的人更值得培养。让他们做事、反馈、学习，而不是代替老师处罚同学。<\/p><\/aside><h2>课代表不执行任务，先核对岗位本身<\/h2><p>任务是否讲清楚？收作业量是否过大？是否和他自己的学习时间冲突？是否需要任课教师或班主任提供支持？先把职责写成具体动作，例如“每天早读前按组收齐并登记缺交”，而不是“协助老师管理”。第一次出现问题，私下提醒并确认困难；持续不执行，再按公开规则调整岗位。<\/p><p>撤换岗位不等于否定学生。可以说：“这个岗位需要稳定完成任务，你最近暂时顾不上，我们先调整一段时间；等你准备好，可以再报名。”不要因为成绩好就无限迁就，也不要因为一次失误当众撤职。<\/p>"
+ },
+ {
+  "id": "Q035",
+  "module": "03 班级秩序与日常控班",
+  "title": "班干部怎么选、怎么培养，而不是只挑成绩好的？",
+  "lead": "选一个能干的班长，不如建立一套不依赖班长的运行机制",
+  "body": "<p>班干部选拔不能只看成绩，分组管理也不能忽视任务分工。关键是岗位匹配与备份思维：不能因为学生成绩高，就默认他有时间、意愿和能力组织同伴。<\/p><h2>把选人变成试岗<\/h2><p>先列岗位要完成的真实事项，例如课代表核对收交记录，卫生委员协调工具和轮值。自荐、推荐、试岗结合，让学生知道职责与退出方式。老师先示范一次，再陪做一次，最后观察独立执行。<\/p><h2>班委也需要保护<\/h2><p>不要让班长在自习时与违纪学生当众争执，不让干部调查欺凌、处罚或搜查同学。遇到困难直接反馈老师。每两周看任务是否完成、工作量是否过重、同伴关系是否受到影响。轮岗让更多学生练习责任，而非把干部变成特权阶层。<\/p><h2>试岗反馈示例<\/h2><div class=\"dialog\"><p>“这周你把作业收交记录得很清楚，但有同学没交时你直接批评了他。下周你只需把事实反馈给老师，由我处理。” 肯定贡献并明确权限，比一句“你要更负责”有效。<\/p><\/div><h2>先试岗，再正式分工<\/h2><p>可以让学生自愿报名、自荐，试用约一个月，再结合学生和班主任意见调整。可以保留这个思路，但评价维度不要只有成绩：责任心、沟通、执行、守信、是否尊重同伴同样重要。让不同性格和成绩层次的学生都有参与机会，岗位也可以设置小助手、活动协助、图书管理等多种类型。<\/p><p>班干部不是处罚者，不负责搜查、审问、公开点名或替教师作纪律决定。班主任需要示范怎么提醒、怎么记录、何时报告；每周用几分钟听干部反馈工作量和困难，避免让少数孩子长期承担额外负担。<\/p>"
+ },
+ {
+  "id": "Q036",
+  "module": "03 班级秩序与日常控班",
+  "title": "分组制管班怎么做，才不会变成组间互相惩罚？",
+  "lead": "小组管理的核心不是让学生彼此施压，而是让任务有人接",
+  "body": "<p>分组管理可以通过岗位分工和习惯训练建立秩序。但如果一人犯错，全组被扣分或罚抄，组内很容易把教育责任变成相互指责。小组必须为自己能够控制的行动负责。<\/p><h2>怎样分、怎样评价<\/h2><p>根据学习互助、参与特点和同伴关系灵活分组，不公开标记层次；设置协调、记录、材料、汇报等岗位并轮换。评价的是按时交接、合作质量、共同成果，而不是谁给小组拖了后腿。个人违规则由老师单独处理。<\/p><h2>用一个周任务试运行<\/h2><p>例如小组完成一次阅读分享，每人承担一个具体角色，提交时检查是否人人有贡献；没有完成先问任务是否清楚、分工是否公平。小组竞争可以有趣，但不能以排名给学生定价值。每周调整，让合作产生学习收益，而不是产生新的矛盾。<\/p><aside><b>小组任务示例<\/b><p>读书分享可以评价资料准备、每个人是否表达、是否认真听同伴、是否完成共同总结。若个别学生没有履责，先了解困难并调整任务，不把全组已完成的努力一笔勾销。<\/p><\/aside><h2>54人班级的蛇形分组，可以借鉴，但不要公开排名<\/h2><p>例如54人班级可以分9组、每组6人，采用蛇形分配：按学习情况排序后正向、反向交替分配，使各组能力结构相对均衡。这个方法可用于平衡组内支持，但分组依据和学生成绩不应公开展示，也不能把“后进生”当成固定身份。可以综合考虑学习基础、性格、性别比例、同伴关系和学生意愿后再微调。<\/p><p>岗位可设置学习协助、大组事务和轮流作业收交。学习组长负责提醒和互助，不代替教师批改和评价；作业组长轮流承担，避免固定几名干部长期疲劳。组间积分只用于鼓励合作，不用一个人的错误惩罚整组。<\/p>"
+ },
+ {
+  "id": "Q037",
+  "module": "03 班级秩序与日常控班",
+  "title": "卫生和值日怎么抓，才能责任清楚又不扯皮？",
+  "lead": "卫生扣分后，别先追着值日生骂",
+  "body": "<p>如果每周都是同一片区域不达标，最可能的问题未必是值日生懒，而是大家对标准不一样、工具不够或检查太晚。先明确检查时间、区域和合格标准，再把卫生检查固定为日常动作。<\/p><h2>把标准做给学生看<\/h2><p>按实际要求明确地面、桌面、垃圾桶、工具归位的样子，安排一次示范。轮值表包含缺席时的替补人，检查时间留出整改余量。发现问题指出位置：“门后还有纸屑”，比“你们组不负责”更容易改。<\/p><h2>每周修复一个反复发生的漏洞<\/h2><p>如果垃圾桶总在放学前满溢，可能要调整清理频次；如果某组值日总超时，检查分工是否公平。劳动是共同生活教育，不该成为羞辱性处罚。标准清晰、工具充足、流程顺畅后，老师才有理由要求稳定执行。<\/p><aside><b>把检查做在整改前<\/b><p>例如学校16:30检查，班级按实际作息安排一个更早的自查节点。值日组明确归位与清理标准；缺席时有替补。时间仅是示例，应按本校实际调整。<\/p><\/aside><h2>卫生任务要写到“谁、何时、做到什么程度”<\/h2><p>可以准备三份值日表：教室张贴、劳动委员使用、班主任留存；每组轮值一周，并把扫地、拖地、倒垃圾、排桌椅、擦黑板讲台、走廊等任务写清楚。开学第一个月教师亲自示范和检查，比只贴一张表有效得多。<\/p><p>每天早读前用约5分钟检查地面无纸屑、课桌内外整洁、书本摆放有序；白天要求学生随手清理，劳动委员负责提醒和记录。任务量要公平，不把卫生劳动作为羞辱或惩罚某个学生的工具；身体状况和特殊需要也应合理考虑。<\/p>"
+ },
+ {
+  "id": "Q038",
+  "module": "03 班级秩序与日常控班",
+  "title": "班级活动怎样组织，既有参与感又不把老师累垮？",
+  "lead": "班级活动的成功，不等于班主任一个人忙到最后",
+  "body": "<p>班级活动需要让学生参与并形成集体体验。活动的教育价值在于学生练习协作和承担，而不是班主任把所有环节都包办，再让学生完成表演。<\/p><h2>从目标倒推分工<\/h2><p>一次主题班会可以由学生提出问题、整理材料、主持和记录，老师负责审核内容、安全与时间。集体活动先确认审批、预算、场地、人员和应急安排，再分配可承担的事务。摄影和宣传要遵守学校隐私规定。<\/p><h2>收尾决定下一次是否更轻松<\/h2><p>活动结束给学生十分钟说说哪项配合有效、哪里有遗漏、下次谁可以接手。若每次都由最能干的两个学生承担，就应重新分工。班主任要保留安全和组织责任，但不必代替学生练习每一种能力。<\/p><h2>活动分工<\/h2><div class=\"cards\"><div><p>教师：审批、安全、内容把关与异常处理。<\/p><\/div><div><p>学生：策划、主持、材料和总结等适龄任务。<\/p><\/div><div><p>家长：经学校允许的协助事项。<\/p><\/div><div><p>每方都知道负责什么，也知道哪些不能擅自决定。<\/p><\/div><\/div><h2>一次活动，至少给学生三种参与方式<\/h2><p>歌唱或朗诵活动可以由学生选择曲目、领诵、设计简单舞台动作；运动会可让运动员之外的学生负责检录、摄影、撰稿、器材和秩序；活动后由学生班委做一次简短复盘。核心是“人人有事做”，重点是让不同能力的学生找到真实角色，而不是所有人都必须上台表演。<\/p><p>活动前确认学校审批、场地、安全、预算和家长参与方式；涉及采购和费用时按学校规定公开透明。活动结束后用班会回顾：谁做了什么、遇到什么问题、下次怎样更顺。不要为了“出彩”把老师变成唯一总导演。<\/p>"
+ },
+ {
+  "id": "Q039",
+  "module": "03 班级秩序与日常控班",
+  "title": "怎样在班级树立榜样，激发学生内驱力？",
+  "lead": "表扬不是让学生喜欢老师，而是让学生知道什么行为值得重复",
+  "body": "<p>有效表扬应当具体、及时、真诚，并让不同类型的学生都有机会得到肯定。真正有效的表扬不是一句“你真棒”，而是学生能听懂自己做对了什么，别人也能学到方法。<\/p><h2>把结果表扬换成过程证据<\/h2><p>“这次你订正后又独立做对了类似题”比“你终于有点进步”更有指导性。对乐于帮助同学、认真值日、敢于提问的人同样关注，不把所有荣誉集中到高分学生。对于不愿公开被关注的学生，私下肯定更合适。<\/p><h2>激励也要避免反作用<\/h2><p>不要用“你们都应该像他一样”将榜样变成对其他人的否定，更不要故意制造同伴敌意。观察学生是否能复制具体做法、是否愿意继续尝试。榜样真正有价值的地方，在于普通学生也看得见通往进步的路径。<\/p><aside><b>别把表扬做成隐性排名<\/b><p>某名学生不愿在全班被点名，可以私下告诉他具体进步；另一名学生喜欢展示作品，可以在取得适当同意后提供展示机会。认可方式因人而异，认可标准仍应公平。<\/p><\/aside><h2>把榜样从“成绩第一”扩展成三种可学习的行为<\/h2><p>可以重点看见三类学生：态度认真但成绩暂时一般、进步幅度明显、成绩优秀且有好方法。可以分别设立态度、进步、方法与合作等主题，表扬时说清具体行为，例如“这周连续三次主动订正错题”，而不是泛泛说“你真棒”。<\/p><p>公开表扬前考虑学生是否愿意被点名；不愿意公开的，可以私下反馈。避免把学生做成隐性排名表，也不要用一个人的进步暗示其他人“你怎么不如他”。榜样的价值是让别人看见路径，而不是让别人感到被比较。<\/p>"
+ },
+ {
+  "id": "Q040",
+  "module": "03 班级秩序与日常控班",
+  "title": "怎样建立班级日常反馈机制，避免问题拖到期末？",
+  "lead": "等到期末才发现问题，说明日常反馈已经失灵",
+  "body": "<p>具体表扬、固定周动作与习惯养成都需要持续观察，而不是等到期末才总评。日常反馈的价值在于让学生和老师尽早知道哪里出了偏差，减少反复救火。<\/p><h2>建立轻量的三层反馈<\/h2><p>每天核对出勤、安全和关键常规，异常立即处理；每周找任课教师确认作业、课堂参与和共性困难，班委只提供服务性观察；每月回顾两三个重点目标是否有变化。无需把每个学生每天的所有表现量化排名。<\/p><h2>用反馈改动作，不只是写总结<\/h2><p>比如作业收交连续两周不稳定，先看是否集中在某学科或时间段，再调整流程或教学支持。把改法告诉学生，一周后检查效果。对班级共性进步公开反馈，个体困难私下跟进。记录的价值是帮助下一次决策，不是生成更多检查材料。<\/p><aside><b>周反馈会议可以只问三个问题<\/b><p>这周什么变得更顺？什么问题重复出现？下周试一个什么改变？把讨论控制在短时间内，记录负责人和复查日期。遇到高风险事项则不能等周会。<\/p><\/aside><h2>用固定节奏减少临时救火<\/h2><div class=\"timeline\"><div><b>每天早读前约5分钟<\/b><p>检查卫生和课桌：地面、桌面、桌内、书本摆放。<\/p><\/div><div><b>每周一约10分钟<\/b><p>明确本周学习任务和一个具体安全重点，不说空泛的“注意安全”。<\/p><\/div><div><b>每周至少三名学生深谈<\/b><p>先了解家庭或课堂反馈，再与学生单独沟通，最后约定一个可执行的小动作。<\/p><\/div><div><b>每周五<\/b><p>回顾本周表现、具体表扬和下周改进点。<\/p><\/div><\/div><p>还可以尝试21天习惯养成法：不要同时抓十几项，先选守时、朗读、按时完成作业等少数基础习惯，用小组记录和阶段反馈帮助学生坚持。积分和奖励应适度，不以扣分羞辱学生，也不让小组成员互相施压。<\/p>"
+ },
+ {
+  "id": "Q041",
+  "module": "04 棘手学生问题处置",
+  "title": "学生在校打架，第一时间怎么处理？",
+  "lead": "现场救助、校内报告和家长知情是优先事项；责任判断、教育处理和关系修复属于后续阶段。",
+  "body": "<div class=\"urgent\"><b>现场仍有危险或有人受伤？<\/b><p>立即寻求成人支援、制止持续伤害、按学校应急预案救助；需要紧急医疗或警方帮助时及时联系。不要等查清责任才救人。<\/p><\/div><h2>分阶段处理，别把四件事混在一起<\/h2><div class=\"timeline\"><div><b>现场｜安全与救助<\/b><p>让其他学生远离冲突，呼叫同事协助，将相关学生安全分开。由校医或急救人员评估，必要时及时送医。不要冒险进行不具备能力的处置。<\/p><\/div><div><b>尽快｜学校报告与监护人通知<\/b><p>同步报告学校负责人，分别联系双方监护人。说清已知事实、已采取措施、当前情况和下一次反馈方式。伤情未明就明确告知仍需评估。<\/p><\/div><div><b>风险稳定后｜事实核查<\/b><p>分别听取当事人、目击者说法，记录时间地点和可观察事实，按权限申请保存相关监控。区分自我保护、参与冲突、持续欺凌等不同情形，不因双方都受伤就默认责任相同。<\/p><\/div><div><b>后续｜教育与预防<\/b><p>依据学校程序决定处理措施。帮助学生学习非暴力求助、情绪表达和退出冲突的方法；关注是否有报复、持续威胁及返班后的安全需要。<\/p><\/div><\/div>\n<h2>第一个电话应该怎么打？<\/h2><div class=\"dialog\"><p>“您好，今天课间孩子与另一位同学发生了肢体冲突。目前我已经请学校相关老师协助，并安排伤情评估。具体原因我们正在核实，现在先把已确认的情况告诉您。接下来我会按学校流程继续反馈。”<\/p><\/div><p>发生涉及学生安全的事件，应及时按学校要求告知监护人。但主动通知不是为了抢占说法，而是让监护人及时知道并参与必要决策。避免说“肯定没有大碍”“只是孩子之间玩笑”或“对方全责”，这些都可能超出当前能够确认的事实。<\/p><h2>双方家长都很愤怒，怎么办？<\/h2><p>不擅自把两个家庭拉进同一群聊，也不要求他们现场对质。由学校协调适当的沟通方式，班主任负责提供观察记录和已做工作。若涉及赔偿、处分或争议责任，不私下作出承诺。<\/p><aside><b>事故处理不是以道歉为结束<\/b><p>需要确认伤情照护、学校报告、家长沟通、后续保护和教育支持都有人负责；尤其疑似欺凌的情况，不能用双方握手替代正式核查。<\/p><\/aside><h2>打架现场，先救助，不先判谁对谁错<\/h2><p>第一步让持续冲突停止并把学生分开，确保其他学生离开围观区域；有受伤、头部撞击、呼吸异常或伤情不明时，立即联系校医或急救支持，不能只靠“看起来没事”判断。同步通知学校负责人，按流程联系监护人。<\/p><p>现场稳定后分别听取当事人和目击者说法，记录原话和可观察行为，不让双方在情绪高涨时当场对质。是否存在长期欺凌、先前威胁或自我保护，要通过事实核查判断。不能因双方都动手就默认责任相同，也不要以“握手和好”代替后续安全保护。<\/p>"
+ },
+ {
+  "id": "Q042",
+  "module": "04 棘手学生问题处置",
+  "title": "普通同学摩擦和校园欺凌，怎样区分？",
+  "lead": "不要等学生被反复欺负，才开始判断是不是欺凌",
+  "body": "<p>区分普通摩擦和欺凌时，关键是让学生认识行为的影响，而不是把任何冲突都按一个标准处理。普通摩擦可能双方都有表达与退出的能力；欺凌线索往往伴随针对性伤害、力量差异、恐惧或难以脱离。严重的单次事件同样不能轻视。<\/p><h2>先问四个问题<\/h2><p>具体做了什么？是否有反复针对或威胁？学生能不能拒绝或离开？是否存在身体、心理、财物或网络伤害？分别了解情况，保存必要事实，及时按学校流程报告疑似欺凌。不要要求害怕报复的学生自己去和对方谈。<\/p><h2>分流示例<\/h2><div class=\"cards\"><div><p>普通争执：安全、双方可表达、无持续威胁，适当指导协商。<\/p><\/div><div><p>疑似欺凌：反复针对、恐惧、力量差异或严重伤害，优先保护并上报。<\/p><\/div><div><p>尚不能判断：保留事实，先确保安全，交学校研判。<\/p><\/div><\/div><h2>一个情境对照<\/h2><p>两名学生为借球发生争执，双方都能说明诉求，可在安全前提下调解。一个学生持续被多人嘲笑、索要物品且不敢告知老师，应先保护、报告和调查，不安排双方当场握手。判断不清时宁可请学校专业人员参与，不能以“孩子间的小事”替代正式研判。<\/p><h2>班会可以教会学生识别五类伤害行为<\/h2><p>常见的欺凌表现包括：身体攻击；持续辱骂、嘲弄或侮辱性绰号；抢夺、强拿或故意毁坏财物；恶意排斥、恐吓、威胁或孤立；捏造事实、散布谣言或恶意传播隐私。向学生解释时要说明：不需要自己先判断是否“够严重”才可以求助。<\/p><p>普通争执可以在安全前提下学习表达和协商；疑似欺凌则先保护受影响学生、报告学校并按程序调查。不要让学生通过现场演示受害行为来证明“这不算欺凌”，也不要为了营造班级团结而要求受害者原谅或重新做朋友。<\/p>"
+ },
+ {
+  "id": "Q043",
+  "module": "04 棘手学生问题处置",
+  "title": "学生物品失窃，怎么处理才不冤枉人？",
+  "lead": "失物事件最危险的一步，是从“东西不见了”直接跳到“有人偷了”",
+  "body": "<p>处理失物事件时，首先要核实物品和相关情况。班主任容易受到失主和家长要求尽快给结果的压力，但没有证据时公开指认会给其他孩子带来长期影响。你能承担的是合理的核查和及时反馈，而不是保证找回物品。<\/p><h2>按事实缩小范围<\/h2><p>先确认物品最后一次出现的位置、时间、特征，是否可能被错放或误拿；在保护隐私的前提下提醒相关人员查看自己的物品。必要时由学校授权人员查看监控或按正式渠道调查，贵重物品或疑似违法事项报告学校。<\/p><h2>不要组织全班互相怀疑<\/h2><p>“如果是谁误拿了，可以私下交还，老师会先核实情况。” 这句话与“今天找不到小偷谁都不能走”完全不同。不能擅自搜身、翻包或公开嫌疑名单。未找到也应告知失主目前核实到哪一步、后续由谁负责；没有结果不等于可以凭直觉结案。<\/p><h2>反馈给失主<\/h2><div class=\"dialog\"><p>“我们已经核对了你说的地点，也向学校申请了进一步核查。目前还没有确认物品去向。我会在今天放学前告诉你已知进展。” 交代实际进度，不承诺一个自己无法控制的结果。<\/p><\/div><h2>丢失物品，建立“失物招领”比全班搜查更有效<\/h2><p>先让学生回忆最后一次看到物品的时间、地点和使用过程，再沿着教室、操场、食堂、厕所、走廊等路线找线索。建立固定失物招领角，每周安排几分钟认领；水杯、外套和文具可以做适当标记，家长尽量避免让孩子带贵重物品到校。<\/p><p>如果怀疑被他人拿走，不在全班面前点名或要求翻书包。教师没有搜身搜包的权力；如有明确线索，按学校程序交由有权限人员处理。找不到时如实说明已采取的查找动作，不承诺一定找回。<\/p>"
+ },
+ {
+  "id": "Q044",
+  "module": "04 棘手学生问题处置",
+  "title": "学生逃课或点名不到，怎么处理？",
+  "lead": "点名少了一个人，先查去向，再讨论纪律",
+  "body": "<p>逃课或点名不到应当天核实，不能拖延。更关键的是，学生去向不明不是普通缺勤统计，而是一个可能迅速升级的安全问题。不能默认他一定在厕所或已回家，也不能让同学独自外出寻找。<\/p><h2>立即行动的顺序<\/h2><p>核对请假、点名记录及任课教师信息；同步通知年级、值班人员或学校安全部门，按失联预案核查校内外去向并联系监护人。存在现实危险时按学校应急程序联系警方等外部支持。班主任须保持其他学生的成人监管。<\/p><h2>首次告知监护人<\/h2><div class=\"dialog\"><p>“目前孩子的去向还没有确认，学校正在按失联流程核查。请您同时确认是否与孩子联系过，我会持续更新已核实的信息。” 不先定性逃课，也不要等到找到学生才报告。<\/p><\/div><h2>找到以后不要急着训话<\/h2><p>了解为何离开：逃避困难、同伴威胁、身体不适或家庭因素可能需要完全不同的处理。向学校和家长更新已确认信息，确定返校支持和学习衔接。追究违规不能代替对安全原因的调查；事件应有明确的结束确认和后续观察。<\/p><h2>点名不到人，先确认学生安全和去向<\/h2><ol><li>再次核对点名记录、请假信息和是否临时调整活动。<\/li><li>立即向值班教师、年级组或学校指定岗位报告，按校内流程核查最后出现地点。<\/li><li>联系监护人确认是否已离校、是否有接送安排；不要擅自让同学单独外出寻找。<\/li><li>确认学生安全后，再了解离开原因和是否存在逃课、同伴冲突、情绪困扰等问题。<\/li><\/ol><p>若学生去向不明或存在现实危险，不要等到下课再处理。返校后谈话重点是安全和原因，不把学生直接定性为“故意对抗”。<\/p>"
+ },
+ {
+  "id": "Q045",
+  "module": "04 棘手学生问题处置",
+  "title": "学生厌学，怎么先判断原因而不是简单批评？",
+  "lead": "当学生面对的是不同性质的困难时，“你要努力”这种统一答案几乎不提供任何新资源。",
+  "body": "<h2>先别用“厌学”解释“厌学”<\/h2><p>同样是上课趴桌子，有的孩子根本听不懂，有的担心被叫起来回答，有的只在某一科出现，有的最近睡眠或情绪出了问题。如果直接下结论说他没有上进心，接下来的教育就会变成反复强调努力，学生却没有获得解决困难的工具。<\/p><table><thead><tr><th>观察到的情形<\/th><th>试探性判断（待核实）<\/th><th>可以先试<\/th><\/tr><\/thead><tbody><tr><td>一到新知识就放弃，基础题也不会<\/td><td>知识断层<\/td><td>找最早的薄弱点，提供示范与短任务<\/td><\/tr><tr><td>会做但不敢答，经常说“反正我不行”<\/td><td>受挫或害怕出错<\/td><td>给低压力尝试机会，反馈具体进步<\/td><\/tr><tr><td>只在某一课或某个座位附近明显<\/td><td>课堂情境或关系影响<\/td><td>了解触发场景，联合科任老师调整<\/td><\/tr><tr><td>突然全面退缩、拒学、情绪明显变化<\/td><td>可能存在更复杂支持需要<\/td><td>及时校内协作、排查安全风险，必要时转介<\/td><\/tr><\/tbody><\/table>\n<h2>第一次谈话不需要讲完整的人生道理<\/h2><div class=\"dialog\">“最近哪种题让你最不想做？是开始就不知道怎么下手，还是做一半就卡住？我们先选一道你觉得有可能学会的题，你愿意告诉我卡在哪一步吗？”<\/div><p>孩子如果说“都不想做”，可以降低谈话任务：让他在两项任务中选择一个，观察他能否进入学习状态。不要一开始就要求他承诺以后每天认真学习。<\/p><h2>一周的小实验（示例）<\/h2><p>假设学生数学基础薄弱，周一用几道基础题定位缺口；周二至周四每天完成五分钟针对性练习，教师确认一个知识点；周五用类似但不同的题检查是否能独立完成。结果改善则继续，仍无改善则讨论任务是否适配或是否需其他支持。<\/p><aside><b>不要把短期成绩当作唯一答案<\/b><p>能够开始任务、主动提问、愿意尝试，以及在错误后继续学习，都是值得观察的变化。对持续情绪困扰或明显安全风险，要依学校流程寻求专业帮助，而不是加大作业或谈话强度。<\/p><\/aside><h2>先把“厌学”拆成具体问题<\/h2><p>学生困难可以初步区分为学习能力或基础薄弱、情绪动力不足、注意力与习惯问题等类型。班主任可以先用一周观察：哪门课最明显？是听不懂、怕失败、与同伴关系不好，还是近期家庭和健康情况有变化？不要用“懒”“不求上进”替代诊断。<\/p><p>给学生一个可完成的小目标，例如每天独立完成一项基础任务、带齐学习用品或按时开始作业。教师与任课教师确认任务难度，家长配合稳定作息和鼓励，定期看是否有变化。若长期拒学、情绪异常或身体不适，应联系学校支持人员，必要时建议专业评估。<\/p>"
+ },
+ {
+  "id": "Q046",
+  "module": "04 棘手学生问题处置",
+  "title": "发现学生可能有心理困扰，班主任能做什么？",
+  "lead": "班主任要做的是识别变化、接住求助，不是做心理诊断",
+  "body": "<p>处理学生心理困扰时，不能把它当成品德问题。一个过去能正常参加活动的学生突然频繁缺课、退缩、情绪波动，与一个一直安静的学生不是同一回事。要比较变化、持续时间和影响，而非凭性格判断。<\/p><h2>谈话时怎样问<\/h2><p>“我发现你这几天比平时更少和同学交流，想了解你最近是不是遇到了难处。” 听学生表达，不许诺绝对保密；若出现自伤、自杀或伤人表达，认真询问是否存在即时危险，保持成人陪伴，立即启动学校安全和专业支持程序，按流程联系监护人；紧急危险需立即求助急救等服务。<\/p><h2>即时风险与持续困扰<\/h2><div class=\"cards\"><div><p>即时危险：保持成人陪伴、立即报告、联系专业和紧急支持。<\/p><\/div><div><p>持续困扰：及时转介并制定课堂支持安排。<\/p><\/div><div><p>一般情绪波动：倾听、观察、提供可行帮助。<\/p><\/div><div><p>风险不清时寻求专业评估。<\/p><\/div><\/div><h2>支持不是一次谈完就结束<\/h2><p>将可观察事实、已经提供的帮助和转介情况按权限记录。普通课堂支持可调整任务、提供求助联系人和安全过渡安排，但诊断与治疗由专业人员完成。不能公开贴标签，也不能让同学承担监护责任。复学或恢复参与应与支持团队持续协调。<\/p><h2>班主任能做的是发现、支持和转介，不是诊断<\/h2><p>关注持续变化：长期低落、明显退缩、突然成绩下滑、反复缺课、频繁身体不适、与同伴关系急剧变化等。用开放问题了解：“最近哪件事让你最难受？”“你希望学校怎样帮你？”不要用“你是不是抑郁了”这样的诊断式提问。<\/p><p>若学生提到自伤、自杀想法、受到虐待或存在即时危险，必须立即按学校危机预案联系负责人和专业人员，确保学生处于安全的成人陪伴下，不能让同学单独承担看护责任，也不能承诺绝对保密。普通支持也应只向必要人员分享必要信息。<\/p>"
+ },
+ {
+  "id": "Q047",
+  "module": "04 棘手学生问题处置",
+  "title": "“玻璃心”学生容易受挫，怎么批评才有效？",
+  "lead": "学生哭了，不意味着规则错了，也不意味着老师必须继续加压",
+  "body": "<p>面对容易受挫的学生，老师要区分平静沟通与情绪爆发。哭可能来自羞愧、害怕、委屈或压力；重要的是不要把哭理解为故意操控，也不要因为哭就取消所有合理要求。<\/p><h2>把批评拆成两个时段<\/h2><p>情绪激烈时先保证安全，降低围观和刺激，暂停非紧急谈话。情绪稳定后再说行为、影响和下一步。例如“你刚才打断同学发言，别人没说完。下次先等对方讲完再表达。” 允许学生解释是否存在误解。<\/p><h2>恢复关系才是后半场<\/h2><p>下一次他按规则发言，及时给予正常反馈。老师如果曾公开说了伤人的话，可以道歉，但合理要求仍有效。若学生反复出现强烈情绪或功能明显受影响，应寻求学校心理支持。严格的标准和温和的表达可以同时存在。<\/p><h2>一次反馈的修复<\/h2><div class=\"dialog\"><p>如果你当众说“你怎么连这个也不会”，事后可说：“我刚才那句话不合适，应该讲题目哪里出了问题。我们重新看看这一步。” 道歉修复表达，不等于取消学习要求。<\/p><\/div><h2>敏感学生的批评，先保护关系再谈改进<\/h2><p>学生可能因为自尊心强、担心被同伴评价而对公开批评反应强烈。可以将提醒放在课后或不被围观的场合，先描述事实，再说影响和下一步，不用“你怎么总是这样”概括人格。<\/p><div class=\"dialog\"><p>“刚才你在同学回答时连续插话，其他人没法把想法说完。我知道你可能很着急表达。下次先把想法记下来，等同学说完再补充。我们下节课观察一下。”<\/p><\/div><p>如果教师判断错了，要敢于纠正。道歉针对的是事实错误或不当表达，不等于放弃合理要求。学生情绪强烈时，先给一点冷静空间，之后再完成沟通。<\/p>"
+ },
+ {
+  "id": "Q048",
+  "module": "04 棘手学生问题处置",
+  "title": "调皮捣蛋或反复违纪的学生，怎样分类支持？",
+  "lead": "同样是调皮，背后的需求可能完全不同",
+  "body": "<p>面对反复违纪，先接受改变需要时间，再抓住最重要的行为目标。对一个总插话的学生，若原因是想获得关注，每次当众长谈可能正好满足他；若是任务太难，只提高处罚力度则无法解决学习困难。先从行为发生前后寻找线索。<\/p><h2>四种假设对应不同动作<\/h2><p>求关注：减少围观奖励，增加合适参与机会。任务困难：缩小任务并检查理解。冲动或过渡困难：提前提示、练习转场。伤害他人或威胁：立即制止、保护、报告，不能当成普通调皮。假设必须用观察验证，不作诊断。<\/p><h2>别被一次好转骗了<\/h2><p>和学生约定一个可观察目标，如讨论时等别人说完，记录一周而非要求从此完全改变。出现反复看是否特定场景再次触发。可以认可他的特长，但不以班级岗位换取不再违纪；岗位是责任，不是奖励违规行为的交易。<\/p><aside><b>记录一条行为链<\/b><p>前因：从个人练习转入小组讨论。行为：连续插话并引起笑声。结果：老师暂停讨论与其争论。可尝试改变过渡提示和同伴反馈，再比较相同场景是否改善。<\/p><\/aside><h2>反复违纪，先抓“影响最大的一件事”<\/h2><p>管理中可以采用“抓大放小”：上课持续影响他人学习、危险追逐和攻击行为要优先处理；桌面暂时凌乱、个别小动作可以先作为后续目标。对学生给出能执行的指令，如“先完成第一题，再举手问”，不要只说“你要自觉”。<\/p><p>把反复行为按场景记录，找出触发点：任务太难、等待时间太长、同伴起哄、缺少运动或希望获得关注。选择一个替代行为并持续反馈。家长沟通先说真实进步，再说明具体问题和可配合动作；不要承诺短期“彻底改好”。<\/p>"
+ },
+ {
+  "id": "Q049",
+  "module": "04 棘手学生问题处置",
+  "title": "学生早恋或出现亲密关系，怎么引导？",
+  "lead": "处理学生恋爱问题，先区分情感本身与行为边界",
+  "body": "<p>处理青春期亲密关系，先了解情况再划边界。青春期出现好感不等于学生一定偏离正轨；真正需要教师介入的是学习生活明显受影响，或者出现胁迫、骚扰、隐私传播等风险。把关系公开化往往只会让学生更不敢求助。<\/p><h2>不要把谈话变成审讯<\/h2><p>私下了解双方是否自愿、是否感到压力、有没有影响日常学习。讨论合理作息、尊重拒绝、身体和网络隐私。对需要保护的情形及时报告学校，按程序与监护人及专业支持人员协同。不要擅自检查私人聊天或公开传播。<\/p><h2>用具体问题代替道德评价<\/h2><p>“你可以有自己的感受。我更关心的是你有没有受到压力、有没有影响正常生活，是否知道怎样保护自己。” 教育目标是让学生理解边界、能作选择并知道求助渠道，而不是通过强迫分手获得一个短期看似成功的结果。<\/p><aside><b>谈话重点<\/b><p>不问“你们到底什么时候开始的”来满足好奇，而问“对方是否尊重你的拒绝？有没有人传播你的私人信息？你需要谁的帮助？” 只收集必要信息，避免给学生制造新的羞耻。<\/p><\/aside><h2>把重点放在尊重、同意和安全边界<\/h2><p>学生有好感并不自动构成违纪。谈话应私下进行，了解是否双方自愿、是否存在压力、骚扰、威胁、隐私传播或明显影响生活学习。强调可以表达喜欢，也必须尊重对方拒绝；不允许以关系为由控制、跟踪、传播照片或要求对方交出账号密码。<\/p><p>不要当众点名、强迫公开关系、要求写保证书或简单宣布“禁止谈恋爱”。若涉及性骚扰、胁迫、未成年人保护或其他安全风险，及时按学校程序报告并寻求专业支持。家长沟通以保护学生为先，不把私密细节传播给无关人员。<\/p>"
+ },
+ {
+  "id": "Q050",
+  "module": "04 棘手学生问题处置",
+  "title": "学生带手机进校，怎么按规则处理？",
+  "lead": "手机管理最容易出问题的地方，是老师自己临时改变规则",
+  "body": "<p>手机管理应当事前约定，发现违规后平静处理并按学校流程联系家长。这个思路重要，因为学生在老师面前是否服从，不能成为物品处置的唯一依据。不同老师的口径也不宜相互冲突。<\/p><h2>从发现到交接<\/h2><p>开学说明学校现行携带、申请、保管和违规处理规定。发现学生使用手机，先让行为停止，按规定登记、交指定人员保管，告知学生与监护人取回流程。特殊联系或健康需求通过学校正式通道处理。<\/p><h2>面对拒绝交手机<\/h2><div class=\"dialog\"><p>“我不会抢你的东西。现在请停止使用，学校对这件事有明确流程，我会请相关老师来一起处理。如果你有特殊需要，也可以说明。” 既不回避规则，也避免当众拉扯。<\/p><\/div><h2>学生拒绝交出怎么办<\/h2><p>不抢夺、不翻看内容、不要求密码，说明依据和下一步并寻求学校支持。网络风险如威胁或隐私传播另按正式流程报告。管理手机是为了课堂与安全，不是获得访问学生私人生活的权力。处理之后也要教学生怎样管理使用，而不只看设备是否被收走。<\/p><h2>手机管理，先确认学校规则和设备用途<\/h2><p>学生手机、智能手表、学习设备可能涉及家校联系、定位或特殊健康需要。开学前向家长说明学校对携带、存放、使用和紧急联系的规定；学生违反规则时按制度处理并做好交接，不临时发明“永久没收”或公开翻看私人聊天的办法。<\/p><p>若设备涉及安全风险、欺凌证据或不当内容，不擅自传播、下载或在班级展示，交由学校按程序处理。家长需要联系孩子时，明确学校的正规联系方式，避免学生把私人设备当成课堂必需品。<\/p>"
+ },
+ {
+  "id": "Q051",
+  "module": "04 棘手学生问题处置",
+  "title": "学生抄作业屡禁不止，怎么处理？",
+  "lead": "抄作业最麻烦的不是作业本出现相同答案，而是老师失去了真实反馈",
+  "body": "<p>处理抄作业问题，既要了解背后的原因，也要建立清晰规则和长期机制。抄写者可能怕挨批、做不出来或习惯用最低成本交差；提供答案的学生也可能只是想维持同伴关系。要分别了解，不把两人简单认定为同一种问题。<\/p><h2>用一道题验证掌握程度<\/h2><p>私下让学生解释关键步骤并独立做一道同类题。若不会，先提供基础示范；若会但图省事，明确诚信要求与适当补救。对提供答案者教会如何讲思路而非交答案。任课教师对收交、订正和反馈保持一致。<\/p><h2>规则之外还需要任务设计<\/h2><p>如果很多学生都在抄同一份高难作业，检查难度与时间是否合理。用适量分层任务、独立完成检查和及时反馈，减少“本子交了就算过关”的机会。教育后果按规定执行，不加量罚抄、不公开示众。真正改善是学生开始独立完成并敢于承认不会。<\/p><h2>真实掌握测试<\/h2><div class=\"cards\"><div><p>同类题独立做对：检查是否仅为了省时而抄，谈诚信与责任。<\/p><\/div><div><p>仍不会做：补基础与反馈。<\/p><\/div><div><p>其他人提供答案：教会对方通过提示帮助，而不是直接代做。<\/p><\/div><\/div><h2>第一次发现抄作业，先核实“会不会”<\/h2><p>请学生不看同伴答案独立完成一道同类题，并解释关键步骤。若确实不会，安排示范、分层练习和补基础；若会做但为省事照抄，则明确诚信要求，要求独立完成并订正。提供答案的同学也要说明帮助与代做的区别。<\/p><p>建立明确处理流程并开展家校协同，但其中公开检讨、惩罚性加量、停课反思等做法不能由班主任自行照搬。学校有统一的教育惩戒规定时按程序执行。班级要把作业设计、收交检查和反馈做扎实，不能只靠处罚增加“抄作业成本”。<\/p>"
+ },
+ {
+  "id": "Q052",
+  "module": "04 棘手学生问题处置",
+  "title": "班级大面积不交作业，班主任该从哪里查起？",
+  "lead": "大面积不交作业，优先怀疑系统而不是全班学生",
+  "body": "<p>面对大面积缺交，先分析共性原因，再分层处理。一个班突然有十几名学生未交同一科作业，先检查是否布置过晚、要求不清、难度超出基础或收交流程有漏洞。个体问题和共性问题不能用同一种办法。<\/p><h2>用一张缺交分布表找线索<\/h2><p>按日期、学科、任务和实际缺交原因归类，与任课教师核对。若缺交集中在某次任务，优先修正布置方式；若固定几名学生跨科缺交，分别了解基础、时间安排或生活困难。不要公开个人排名。<\/p><h2>把收交流程做到最后一步<\/h2><p>课代表只记录收到与未收到，不负责处罚。教师确认原因、安排合理补做或支持，并回看次日完成质量。家长能提供作息支持，但专业教学问题不能直接转包。两周后看缺交减少是否同时伴随真实理解改善，避免只是为了数字好看。<\/p><aside><b>数据的使用<\/b><p>如果周一缺交多而周三少，先查布置时间和课表；如果某一学科集中缺交，先查该学科任务。如果同一学生各科都缺交，再个别支持。不要用一个班级整体完成率掩盖不同问题。<\/p><\/aside><h2>大面积不交作业，先做一次“原因排查”<\/h2><table><thead><tr><th>看到的现象<\/th><th>先检查什么<\/th><\/tr><\/thead><tbody><tr><td>同一学科集中不交<\/td><td>任务难度、作业量、讲解是否到位、截止时间。<\/td><\/tr><tr><td>多个学科都缺交<\/td><td>班级作业流程、学生时间安排、家庭作息和学习习惯。<\/td><\/tr><tr><td>部分学生长期缺交<\/td><td>基础、情绪、家庭支持和是否存在学习困难。<\/td><\/tr><\/tbody><\/table><p>和任课教师对齐作业要求，避免同一天任务叠加；对学生提供明确的补交计划，不用全班加罚。连续一周记录交齐率和订正质量，比单次催交更能看出机制是否改善。<\/p>"
+ },
+ {
+  "id": "Q053",
+  "module": "04 棘手学生问题处置",
+  "title": "学生上课翻白眼、做鬼脸，怎么处理？",
+  "lead": "学生翻白眼时，不必每一次都追究他心里怎么想",
+  "body": "<p>学生不配合时，需要综合判断原因、课堂节奏，并考虑简短提醒或课后沟通。表情是线索，不是完整证据。如果没有干扰教学、没有针对性伤害，老师不必立即打断全班课程追问“你什么态度”。<\/p><h2>看三种情况<\/h2><p>短暂表情：继续教学，必要时课后了解。反复做鬼脸吸引观众：简短提示回到任务，课后讨论影响。伴随辱骂、威胁或持续骚扰：按行为事实明确边界并按需报告。不要把不同严重程度混成一次权威较量。<\/p><h2>也检查自己的课堂<\/h2><p>是否学生跟不上、任务太单调，或此前发生过误解？这些可能解释但不自动正当化不当行为。私下可以说：“我看到你刚才似乎有不满，哪里需要说明？” 给学生正常表达的入口，有时比要求他立刻露出恭敬表情更能恢复关系。<\/p><h2>一句当场回应<\/h2><div class=\"dialog\"><p>“现在请先回到任务。你对安排有不同意见，课后可以告诉我。” 不要求学生马上解释自己为何翻白眼，先保证其他学生的学习时间。<\/p><\/div><h2>翻白眼不一定等于挑战权威<\/h2><p>先观察是个别学生偶发动作，还是全班普遍疲惫；是教师批评后出现，还是课堂讲解过长、学生听不懂时出现。可以适当调整节奏：讲解一段后安排短练习、讨论或回忆，让学生有机会动脑和表达。不要当众用讽刺话术回击，避免把一个表情变成师生对抗。<\/p><p>如果学生反复做鬼脸、影响课堂，课后问清原因并明确课堂要求。学生可以不赞同老师，但不能通过持续干扰影响他人学习。教师也可以把学生反馈当作教学改进信息，而不是全盘否定自己。<\/p>"
+ },
+ {
+  "id": "Q054",
+  "module": "04 棘手学生问题处置",
+  "title": "学生在朋友圈或网络上讽刺老师，怎么回应？",
+  "lead": "学生私下抱怨老师，并不必然需要一次正式处理",
+  "body": "<p>要区分学生在社交平台表达不满与持续骚扰、传播隐私等严重行为，也要把工作与私人账号适当分开。对新老师而言，最难的是忍住马上截图发家长的冲动，先判断究竟发生了什么。<\/p><h2>看影响，而不是只看自己有多生气<\/h2><p>一般不满：可选择不追究，观察是否需要改进沟通。涉及虚假指控、隐私传播、威胁或持续骚扰：保存必要信息并报告学校，保护相关学生和教师。不能要求学生交密码或持续监视私人账号。<\/p><h2>第二天照常教课<\/h2><p>若学生仍正常参与，不因网络抱怨降低教学评价。若确有误会，私下讨论具体事件和合适的表达方式。教师与学生的关系并不是要求对方每时每刻喜欢自己；专业性恰恰体现在能够把个人情绪与履职行为分开。<\/p><h2>何时值得正式处理<\/h2><div class=\"cards\"><div><p>私人抱怨但无伤害：不必自动追究。<\/p><\/div><div><p>传播个人隐私、威胁或持续骚扰：保存必要证据并报告。<\/p><\/div><div><p>对事实不清的截图：先核实来源和上下文。<\/p><\/div><\/div><h2>网络讽刺，先判断是否涉及威胁、隐私或持续攻击<\/h2><p>如果内容只是表达不满，不必用私人账号与学生在线争辩，也不要在班级群公开点名回击。若涉及威胁、造谣、个人信息传播、持续网络欺凌或现实安全风险，保存必要公开证据并及时向学校报告。不要擅自登录学生账号、索要密码或让同学帮忙监视。<\/p><p>后续沟通可以围绕“表达意见的方式”和“造成的影响”展开。学生有权表达对教学的不同看法，教师也可以要求不侮辱、不威胁、不泄露他人隐私。若问题涉及正式投诉，应走学校沟通渠道。<\/p>"
+ },
+ {
+  "id": "Q055",
+  "module": "04 棘手学生问题处置",
+  "title": "学生开黄腔、传播性暗示内容，怎么处理？",
+  "lead": "一句“开玩笑”，不能自动消除性暗示带来的伤害",
+  "body": "<p>处理性暗示言语时，需要吸收的是及时划边界、了解情境、进行适龄教育，而非让学生在全班面前复述不当内容。老师尤其要留意被针对学生是否不敢拒绝。<\/p><h2>现场先停止，再分别了解<\/h2><p>明确针对身体、性别或隐私的羞辱不可接受，不要求被冒犯者当众解释感受。私下核实对象、频次、传播范围以及是否有胁迫或网络扩散。存在骚扰或安全风险时按学校规定报告并保护学生。<\/p><h2>教育要具体<\/h2><p>讨论哪些表达尊重别人，怎样回应不舒服的玩笑，怎样停止传播与求助。不能用更粗俗的语言训话，也不能把受影响学生的隐私变成班会素材。跟进重点是行为是否停止、学生是否安全、是否有人报复，而不是强迫双方公开和解。<\/p><aside><b>处理后仍要关注<\/b><p>被冒犯的学生可能表面说没事，但不敢参加小组活动。需要私下提供安全表达和求助渠道，不要求当众证明自己受到伤害；若发现报复或持续传播，及时报告。<\/p><\/aside><h2>开黄腔要制止，但先区分好奇、玩笑与针对性骚扰<\/h2><p>当场可以简短明确：“这个表达涉及性暗示/侮辱，不适合在课堂使用。先停止，我们课后按学校要求处理。”不需要在全班讲露骨细节，也不要把学生推到众人面前重复原话。之后了解是否有特定受害者、是否反复针对、是否涉及图片或网络传播、学生是否感到被迫或害怕。<\/p><p>可以考虑单独谈话和必要的家长沟通；实施时要保护学生隐私，不能通过公开投票选出“最爱开黄腔的人”。涉及性骚扰、胁迫或未成年人保护风险，立即报告学校并按程序处理。普通不当玩笑也要讲清边界、尊重和后果。<\/p>"
+ },
+ {
+  "id": "Q056",
+  "module": "04 棘手学生问题处置",
+  "title": "学生频繁请假、不愿到校，怎么处理？",
+  "lead": "频繁请假最值得关注的，不是请假条有没有交齐",
+  "body": "<p>表面手续合规并不能解决学习进度、家校沟通和长期拒学问题。学生频繁不来可能是身体不适，也可能与焦虑、欺凌、学习挫败有关。请假流程与个案支持需要并行。<\/p><h2>把出勤变化画成时间线<\/h2><p>记录哪天、哪节课、持续多久，和近期事件有无关联。私下问学生最担心哪部分，向监护人了解必要信息，与心理或校医等支持人员协同。若学生去向不明或有即时危险，直接按安全预案处理。<\/p><h2>回到学校只是第一步<\/h2><p>对于暂时难以稳定返校的学生，按学校和专业人员建议制定安全联系人、学习衔接、逐步恢复参与等安排。不要用补作业堆成新的返校障碍，也不要为了出勤数据忽略真实风险。每次沟通确认下一步和复查节点，避免学生在手续正常与支持缺位之间消失。<\/p><aside><b>返校支持例子<\/b><p>第一天明确谁是安全联系人；学习任务从最必要部分开始；与任课教师商量如何补上核心内容；按专业建议和实际情况复查参与状态。不是要求所有缺课作业当天补完。<\/p><\/aside><h2>频繁请假不能只看手续，也不能简单归咎于家长<\/h2><p>记录请假频率、时段、原因和缺课后的学习衔接。与学生和监护人分别沟通，了解是身体健康、焦虑、同伴关系、家庭安排还是对某些课程的持续回避。长期缺课可能造成知识断层，也可能是其他困难的信号；班主任不能只把它当成“家长请假就与我无关”。<\/p><p>可以与家长和学校制定阶段性返校支持计划：明确到校目标、缺课内容补齐方式、每天反馈人和复查时间。若学生持续拒学或出现心理健康风险，联系校内心理教师、社工或相关专业人员；教师不自行判断病因。<\/p>"
+ },
+ {
+  "id": "Q057",
+  "module": "04 棘手学生问题处置",
+  "title": "学生给老师送礼，怎么处理才不伤感情？",
+  "lead": "拒收礼物，不必让学生觉得自己的心意也被拒绝",
+  "body": "<p>礼品礼金与特殊照顾会带来职业边界和公平风险。教师与学生之间有评价和资源分配关系，所以即便对方表示没有其他要求，也不宜忽视学校规定。礼物的风险不取决于你是不是好人。<\/p><h2>分开回应心意与物品<\/h2><p>“谢谢你惦记老师，祝福我收到了。这个物品学校有规定，我不能收。” 对涉及现金、卡券、贵重物品的情形按校规退回或登记，已收到的及时说明，必要时由学校协助。不自行设定金额红线。<\/p><h2>家长随后提出特殊要求时<\/h2><p>例如送礼后要求换到前排，仍按公开座位原则核实实际需求，不交换条件。即使拒收，也不因此对学生冷淡。规则的价值是使所有家庭知道，老师的关心与教育机会不会被礼物改变。<\/p><h2>退礼时的表达<\/h2><div class=\"dialog\"><p>“您对老师的认可我非常感谢。不过按照学校规定，这份礼物不能收，我们按要求退回。孩子在学校有任何困难，您都可以正常和我沟通。” 不让家长以为拒礼就是拒绝合作。<\/p><\/div><h2>拒绝礼物，要让学生感到被尊重，而不是被嫌弃<\/h2><p>学生送手工卡片或表达感谢，可以真诚感谢其心意；涉及现金、贵重物品或可能影响公平的礼物，应按学校规定婉拒或上交处理。不要私下收下后承诺保密，也不要因为学生送礼而在评价、座位或机会分配上给予特殊照顾。<\/p><div class=\"dialog\"><p>“谢谢你记得老师，也谢谢你的心意。不过老师不能收贵重礼物。你把这份心意写在卡片里，或者把它变成课堂上的认真表现，我就很开心了。”<\/p><\/div><p>如果家长送礼，回应同样保持礼貌、明确和一致。涉及学校规定的情况，及时向相关负责人确认。<\/p>"
+ },
+ {
+  "id": "Q058",
+  "module": "04 棘手学生问题处置",
+  "title": "学生丢钱了，怎么处理？",
+  "lead": "丢钱问题最棘手的是家长希望老师立刻给出一个责任人",
+  "body": "<p>学生丢钱后，钱的金额、用途、保管方式都需核实，不能因为家长焦虑就承诺赔偿或立刻调查全班。先把事实范围弄清楚，必要时由学校相关人员接手。<\/p><h2>第一次沟通说什么<\/h2><p>“孩子告诉我钱不见了，金额与最后见到的时间我们正在核实。目前没有证据说明是谁拿的，我已向学校反馈，会把后续情况告诉您。” 不公开家长或学生财务信息，不让孩子自行指认。<\/p><h2>从调查到预防<\/h2><div class=\"flowline\"><span>钱不见了：按程序核实<\/span><\/div><p>调查结束：说明已知与未知。日常预防：提醒学生按学校要求保管贵重物品，避免携带不必要的现金。三个环节分别处理，不以教育提醒替代调查。<\/p><h2>如果找不到怎么办<\/h2><p>说明已经进行的合理核查、哪些仍无法确认以及学校后续渠道；对疑似违法或较贵重财物按学校程序处置。班级只做普遍财物安全教育，不用集体罚款或让其他学生赔偿。将财物问题转化为透明流程，而不是全班互相猜疑。<\/p><h2>丢钱事件，调查权限尤其要谨慎<\/h2><p>先向学生和监护人核实是否确实带钱到校、金额、最后出现时间和存放位置；再了解当时活动路线、周围人员和是否有学校监控。与相关学生谈话应分别进行，提问中性，不直接说“是不是你拿的”。如有明确线索，交学校有权限人员处理。<\/p><p>尤其要注意，不要搜身、搜包或当众指认；即使家长要求，也不能擅自侵犯学生人身和隐私权。没有证据时不能为了给家长交代而找一个“责任人”。向家长说明已经核查的内容和局限，后续用班会强调财物管理和诚实边界，但不透露涉事学生身份。<\/p>"
+ },
+ {
+  "id": "Q059",
+  "module": "04 棘手学生问题处置",
+  "title": "后进生转化，怎样做才不是空喊鼓励？",
+  "lead": "给学习基础薄弱的学生一个成功经验，比再讲一遍大道理更重要",
+  "body": "<p>基础不足、反复受挫与学习动力不足，需要不同的支持方式。学生如果连续十次认真做题仍然失败，他对努力的预期自然会降低。此时鼓励必须附着在能完成的具体任务上，否则只是另一种压力。<\/p><h2>做一个一周小实验<\/h2><p>选择一项最基础的知识和一个可观察习惯，例如每天独立完成三道基础题并订正。教师先示范、再让学生尝试，及时指出进步之处；完成稳定后才增加难度。和任课教师确认任务是否适合，不擅自给学生定能力上限。<\/p><h2>让进步能被本人感知<\/h2><p>记录起点、当前完成情况与下一步；可以让学生自己说哪种方法有效。对反复失败重新检查任务，不使用“你只要努力就会成功”的承诺。目标是逐步恢复参与和掌握，而非短时间追赶所有人。也要让学生在学业之外有被认可的机会。<\/p><aside><b>目标如何升级<\/b><p>假设学生最初连三道基础题都无法独立完成，先示范并允许适当支持；能连续完成后，改为独立作答，再安排一道变式。每次升级依据实际表现，不用一次测验给学生设定永久上限。<\/p><\/aside><h2>差生转化，先找到学生“能做到的下一步”<\/h2><p>可以采用分组与分层任务：基础薄弱的学生先抓书写、识记、基础练习；中间层补易错知识；有能力的学生做拓展。可以保留任务差异，但不要把A/B/C/D变成公开身份标签。分组是为了匹配支持，学生的层次应随着学习表现动态变化。<\/p><p>每天安排一项短任务并及时反馈，例如完成几道基础题、读背一段、订正一道典型错题。教师记录的是进步证据，而不是“态度差”这类主观评价。两周复盘一次：任务是否完成、是否独立、是否能迁移；若没有进步，先调整任务难度和支持方式。<\/p>"
+ },
+ {
+  "id": "Q060",
+  "module": "04 棘手学生问题处置",
+  "title": "批评学生时，怎样做到有力度又不伤害人格？",
+  "lead": "批评不是宣判一个学生是什么样的人，而是帮助他下一次做对",
+  "body": "<p>批评学生应当对事不对人，给出清楚选择，并在事后跟进。最常见的失误是把事实和推论说在一起：“你又没交作业，你就是不想学。” 前半句可能属实，后半句却让学生只能通过反驳人格评价保护自己。<\/p><h2>一个完整反馈的例子<\/h2><p>“今天的作业有两题没完成（事实），我需要知道你在哪一步卡住（核实）。如果不会，我们先补一题；如果是忘记记录，下次请写清任务（行动）。” 处理违规时同样明确对他人的影响和学校允许的教育后果。<\/p><h2>什么时候不宜马上批评<\/h2><p>学生情绪失控、事实未核实、老师自己正在气头上时，先保证安全，择合适时间继续。批评之后学生做到约定动作就正常反馈，不翻旧账。老师可以有力度，但力度体现于标准和跟进，不体现于语言杀伤力。<\/p><h2>批评前后的关键区别<\/h2><div class=\"contrast\"><div><p>错误表达：“你真是没救了。” 有效表达：“你今天未经同意拿了同学的东西，这影响对方使用。我们先核实经过，归还并讨论下次怎样借用。” 后者让学生知道行为、影响和修复方向。<\/p><\/div><\/div><h2>有效批评的四句话<\/h2><ol><li><b>事实：<\/b>“刚才讨论时你连续打断了两位同学。”<\/li><li><b>影响：<\/b>“他们没法把观点讲完，讨论也中断了。”<\/li><li><b>要求：<\/b>“别人发言时先听完，想补充可以举手。”<\/li><li><b>下一步：<\/b>“下一轮讨论我会观察你能否做到，做到了我会及时告诉你。”<\/li><\/ol><p>批评针对行为，不评价智力、家庭和人格；尽量私下谈，给学生解释和修正机会。教师情绪上来时先暂停，避免讽刺、威胁和当众羞辱。学生改正后，及时恢复正常互动，不让一次批评变成长期冷处理。<\/p>"
+ },
+ {
+  "id": "Q061",
+  "module": "05 学习管理与教学提质",
+  "title": "新教师备课，怎样从教材走到课堂？",
+  "lead": "新教师备课，最怕忙着做PPT却没有想清楚学生要学会什么",
+  "body": "<p>备课应从教材、课程要求和练习入手，同时考虑学生基础与课堂中可能出现的情况。这是很实在的顺序：课件是呈现工具，不是教学逻辑。<\/p><h2>倒推一节课<\/h2><p>先写下课后学生能独立完成的一件事，再选择能检验它的题目或活动，倒推需要讲解的前置知识和示范。亲自做练习，标出可能误解的词或步骤。设计板书和课件，预留实际练习时间，不要为了讲完所有页面压缩反馈。<\/p><h2>课后真正有价值的记录<\/h2><p>写下哪道题暴露了什么理解困难，下一次在哪个环节调整；不能只写“课堂气氛活跃”。如果学生会跟着做，却不会独立做，说明还需要迁移练习。备课能力不是做出越来越精致的课件，而是越来越准确地预测与回应学生的学习。<\/p><h2>备课的倒推流程<\/h2><div class=\"flowline\"><span>学习目标<\/span><i>→<\/i><span>掌握证据<\/span><i>→<\/i><span>关键练习<\/span><i>→<\/i><span>教师示范<\/span><i>→<\/i><span>课后复盘<\/span><\/div><p>课件只负责支持其中某些环节，不是整个备课流程。<\/p><h2>备课顺序：先教材，后课件<\/h2><p>课程标准是备课依据，建议新教师先熟悉教材、教参、前后单元和学生已有基础，再制作PPT。第一轮教案可以写详细，尤其是提问、过渡语、板书和可能出现的错误；随着熟练度提高再逐步简化。不要先下载一份漂亮课件，再倒推自己要讲什么。<\/p><p>每节课至少写清：目标、重难点、学生需要完成的任务、关键问题、练习与反馈。把PPT当辅助材料，预想设备故障或课件打不开时，自己是否仍能完成核心教学。课后及时记录学生反应和未解决的问题，作为二次备课依据。<\/p>"
+ },
+ {
+  "id": "Q062",
+  "module": "05 学习管理与教学提质",
+  "title": "公开课怎么准备，才能真正提升教学能力？",
+  "lead": "公开课不是复制名师，而是借一次外部观察提升自己的教学能力",
+  "body": "<p>公开课准备需要把观摩、学情适配、整体规划与细节演练连起来。模仿一节优质课的外部动作容易，真正难的是理解那些动作为什么适合那群学生。<\/p><h2>观摩时不要只抄流程<\/h2><p>标注环节时间、教师提问、学生如何回答、错误如何被利用。回到自己班级检查基础、表达习惯和课堂常规是否支持同样设计。若不支持，就调整任务难度、问题顺序或分组方式。<\/p><h2>试讲与复盘<\/h2><p>预先试讲并请同事专门观察一个环节，例如学生是否有充分思考时间。课后比较原先预期和学生真实反应，将有效方法迁移到普通课堂。不要安排学生背答案制造顺利场面；一节能暴露真实问题的公开课，可能比一节精美表演更有成长价值。<\/p><aside><b>听课记录的四栏<\/b><p>教师做了什么；学生实际做了什么；我认为该环节为何有效；如果换到我的班，需要改变什么。这样的记录比把优质课的每句话都抄下来更能形成独立能力。<\/p><\/aside><h2>观摩公开课，要拆到每个环节的目的<\/h2><p>观看课堂实录时，可以记录：每个环节用了几分钟、教师做了什么、学生做了什么、提问和追问是什么、这一环节达成了什么目标。比如同样是朗读，齐读、跟读、分角色读的作用并不相同；同样一道题，也可以有不同的讲解路径。<\/p><p>不要照搬“全员优秀、纪律完美”的示范课堂。先分析自己的学生基础，再调整案例、活动形式和问题梯度。公开课结束后主动向听课教师请教，带着具体问题问“哪个环节最需要改”，比只问“我讲得好不好”更有收获。<\/p>"
+ },
+ {
+  "id": "Q063",
+  "module": "05 学习管理与教学提质",
+  "title": "第一次课讲得很糟，怎么快速调整？",
+  "lead": "一节课讲砸了，不代表教师能力就此定型",
+  "body": "<p>新教师第一次课讲不顺时，最有用的不是下结论说自己没天赋，而是把问题拆开：内容没讲明白、节奏拖沓、学生没跟上，还是组织环节失控？<\/p><h2>把失败定位到分钟<\/h2><p>例如第15分钟提出一个过难问题，学生无人回应，你不断补充解释直到没时间练习。下次先设计两道过渡问题、留出独立书写时间，再请学生回答。只改变一个关键环节，才容易判断效果。<\/p><h2>请教时带上证据<\/h2><p>用教案、学生作业或适当记录向同学科教师请教：“我想知道这一环节是不是难度跳得太大。” 比泛泛问怎么提高教学水平有效得多。课后看学生是否真正掌握，而不只是自己讲得顺不顺。教学基本功就是一次次有针对性的修正。<\/p><h2>一次失败课的复盘<\/h2><div class=\"contrast\"><div><p>原判断：“学生不配合。” 重新定位：“我让学生直接解释复杂概念，没有先确认基础知识，结果只有两人回答。” 下次增加一道前置诊断题，才有可验证的改进。<\/p><\/div><\/div><h2>第一次课讲砸了，先复盘一个具体环节<\/h2><p>新教师需要允许自己犯错，课件依赖、表达卡顿和时间失控都可能发生。不要因为一次课讲得不顺就否定自己。课后回看教案：目标是否过多？导入是否太长？学生有没有足够练习？关键概念是否解释清楚？PPT是否牵着教学走？<\/p><p>下一节课只优先改一两处，例如把教师讲解压缩、增加学生独立练习、预先准备关键追问。可以找同事听一节课并给具体反馈，也可以在空教室试讲。真正的进步来自一轮轮小调整，而不是熬夜把课件做得更花哨。<\/p>"
+ },
+ {
+  "id": "Q064",
+  "module": "05 学习管理与教学提质",
+  "title": "讲知识点，怎样让学生学会思考而不是背答案？",
+  "lead": "把答案讲出来与把思考过程教会，是两种完全不同的教学",
+  "body": "<p>知识点讲解应从问题出发，学生记得正确答案，换个条件却不知道怎么办，通常说明他只学会了结果，没有学会辨认条件和选择方法。<\/p><h2>把思考过程拆给学生看<\/h2><p>先读任务、标条件，再问“你为什么用这个方法？依据在哪里？”示范完整推理，不跳过学生最容易卡住的一步。讲完让学生用自己的话解释，再独立做一个结构相似但表面不同的题目。<\/p><h2>别被课堂上的齐声回答迷惑<\/h2><p>学生说懂了不代表真的懂。让不同基础的学生先写再说，检查能否迁移。对于错误回答，追问是哪条依据没找到，而不是马上替他回答。课堂讲解的价值不在于老师表达多漂亮，而在于学生离开示范后仍能解决问题。<\/p><aside><b>一次迁移检测<\/b><p>学生能背定义，先请他举一个符合定义的例子，再举一个看似符合但实际不符合的反例。如果无法解释差别，说明还需要理解训练，而非继续背诵。<\/p><\/aside><h2>从“答案播报”转向“把思考过程教出来”<\/h2><p>例如语文阅读题中：学生能背出“志存高远”，却不知道答案如何从原文得出。教师可以先让学生圈关键词，再追问词语给人的感受、描写对象的特点、作者为什么这样写，最后才归纳答案。把“是什么、为什么、怎么想到的”连起来，学生才有机会迁移到新题。<\/p><p>备课时预想学生可能卡在哪一步，并准备一层层提示，而不是一开始就把标准答案说完。学生回答偏离时，先肯定其中有价值的观察，再追问回到文本或证据。课堂目标不是让学生复述老师的话，而是逐步学会独立推理。<\/p>"
+ },
+ {
+  "id": "Q065",
+  "module": "05 学习管理与教学提质",
+  "title": "学生审题能力差，怎么训练？",
+  "lead": "审题错误不要统统叫“粗心”",
+  "body": "<p>审题能力不足可能来自基础词汇、理解能力、读写困难或阅读习惯，关键词标注、复述题意等方法可用于诊断和训练。把所有错误归为粗心，只会让教师重复提醒“认真点”，学生却不知道怎样认真。<\/p><h2>先用错题做诊断<\/h2><p>不会认关键词：先补词义。能读字但误解要求：用自己的话重述题意。漏条件：圈动词、标数据、划最终要求。疑似持续读写困难：按学校流程寻求适当支持，不自行诊断。<\/p><h2>示例题的训练顺序<\/h2><div class=\"flowline\"><span>读题<\/span><i>→<\/i><span>标要求和条件<\/span><i>→<\/i><span>用自己的话复述<\/span><i>→<\/i><span>独立作答<\/span><i>→<\/i><span>对照错因<\/span><\/div><p>遇到读写困难，先调整支持方式，不机械要求所有学生使用同一套彩笔或重复次数。<\/p><h2>设计低负担训练<\/h2><p>每天选少量典型题，先标出条件和要求，再作答、比较实际题意与原理解。不要照搬大量抄写和强制重复朗读；训练应该针对困难且适量。两周后统计同类审题错误是否减少，而不是只检查题目上有没有彩色标记。<\/p><h2>审题训练，按错误原因匹配方法<\/h2><p>审题问题可以分为基础薄弱、理解困难、阅读能力差异和粗心跳读等类型。可以每天选3—5道典型题，让学生标出关键动词、条件和最终要求，再用自己的话复述题意。若不认识关键词，先补词汇；若理解偏差，练习把题目改写成简单语言；若总漏条件，建立二次检查清单。<\/p><p>不建议机械抄题十遍、朗读二十遍作为所有学生的统一方案。训练应少量、针对、可反馈。两周后统计同类错误是否减少，判断方法是否有效。<\/p>"
+ },
+ {
+  "id": "Q066",
+  "module": "05 学习管理与教学提质",
+  "title": "复习课怎样提问，才能照顾大多数学生？",
+  "lead": "复习课最容易出现一种假象：少数学生会了，老师以为全班都懂了",
+  "body": "<p>复习课提问不能只让举手积极者参与，问题要有梯度，并让全体学生留下书写或思考证据。这意味着复习课既要讲知识，也要获取全班掌握情况的证据。<\/p><h2>把提问设计成三层<\/h2><p>先让所有学生独立写出基础结论，再让不同学生解释依据，最后给一道迁移题。优等生可以回答有挑战的追问，但不能每次由他们救场；对基础薄弱者给足思考时间和适当提示。<\/p><h2>设计三个层次的问题<\/h2><div class=\"cards\"><div><p>基础：“这个概念是什么？” 理解：“你为什么这样判断？” 迁移：“如果条件改变，原方法还成立吗？” 三层问题要结合具体学科，并尽量获取全班学生的学习证据。<\/p><\/div><\/div><h2>如何利用答错<\/h2><p>如果很多学生在第二层解释失败，下一节课应该补理解，而不是继续刷第三层难题。可以使用匿名汇总或小白板等方式查看更多答案。提问不是为了证明教师讲得好，而是为了知道接下来该教什么。<\/p><h2>复习课不要让“举手党”垄断<\/h2><p>复习课最需要关注的往往不是最积极的学生，而是沉默、走神或可能没掌握的学生。可以先让全班独立写下答案，再随机邀请不同层次学生解释；问题按识记、理解、迁移逐层增加难度。提问后给足思考时间，不要学生还没想好就由老师公布答案。<\/p><p>口头回答之外，要留出书写时间。学生能说出答案不代表能在试卷上写完整、规范。每节复习课都应留下一点可检查的学习证据，帮助教师知道下一次该复习什么。<\/p>"
+ },
+ {
+  "id": "Q067",
+  "module": "05 学习管理与教学提质",
+  "title": "期末冲刺怎么提分，避免盲目刷题？",
+  "lead": "期末冲刺时间有限，真正的竞争是选择什么不做",
+  "body": "<p>期末复习应精选有代表性、有层次、针对性的题目，并根据错误类型安排练习。与其把全班拖进同一套题海，不如先看哪些错误最常见、哪些基础点能通过短期教学得到改善。<\/p><h2>安排一次诊断再复习<\/h2><p>从近期作业和试卷归纳错误类型，优先处理基础概念与高频错误；按学生实际安排基础巩固、变式和拓展任务。每次练习都留出批改、讲解、订正及间隔复练的时间。<\/p><h2>例：三天小循环<\/h2><p>第一天检查关键知识，第二天针对主要错误练习，第三天做相似题看能否独立完成。根据结果调整，而不是把计划写死。作业量与考试安排遵守现行学校和政策要求，不以疲劳换取短期分数。复习的产出是能做对的知识，不是做过的页数。<\/p><aside><b>题目筛选三问<\/b><p>这道题代表哪种关键知识？它能暴露学生什么错误？讲解后有没有相似题验证掌握？若一组题无法回答这些问题，盲目增加题量不一定有收益。<\/p><\/aside><h2>期末复习先把基础账算清楚<\/h2><p>不要被难题和题海带偏：先明确必考知识、常见失分点和每名学生的薄弱环节。基础知识、公式、词语、古诗默写和基本运算要通过短频快的练习巩固；练习题按基础、变式和拓展分层，做完后必须讲解、订正、再练。<\/p><p>可采用“做题—批改—讲解—订正—再练”的循环。背诵任务分块完成，利用碎片时间但不无限加量。期末冲刺的关键不是把学生时间塞满，而是减少重复错误，让学生知道自己每天要掌握什么。<\/p>"
+ },
+ {
+  "id": "Q068",
+  "module": "05 学习管理与教学提质",
+  "title": "低年级不布置书面作业，怎样巩固基础？",
+  "lead": "低年级书面作业受限，老师需要把反馈带回课堂",
+  "body": "<p>低年级教学应压缩过长讲授，把更多时间交给学生练习。值得借鉴的是教学时间重新分配，而不是通过家长打卡或变相书面任务绕过要求。<\/p><h2>一节课重新分配<\/h2><p>短时间示范一个关键动作，安排学生读、说、操作或当堂练习，教师走动观察错误并及时纠正。对未掌握学生用短时个别指导，不等回家由家长补教。课外活动仅按现行规定适龄、适量安排。<\/p><h2>家长需要知道的不是新任务<\/h2><p>告诉家长孩子当前学习目标、如何通过日常阅读或交流支持即可，不要求上传大量视频或代做作业。具体学段规则以学校现行要求为准。衡量改进，看学生能否在下一课独立表现出掌握，而不是家庭提交材料是否整齐。<\/p><h2>课堂时间示例<\/h2><div class=\"flowline\"><span>短讲解与示范<\/span><i>→<\/i><span>学生当堂练习<\/span><i>→<\/i><span>教师观察并纠正<\/span><i>→<\/i><span>结束前小检测<\/span><\/div><p>各环节根据学生年龄和学科调整；不要把示例时长当成统一规定。<\/p><h2>低年级基础巩固，可以把“写”换成“读、说、做”<\/h2><p>可以采用朗读、背诵、口算、复述课文、空书练笔顺和课堂即时练习。教师可压缩重复讲解，把更多时间用于学生操作、上台展示和即时纠错。家长配合时，给出简短可执行的指导，不把所有学习责任转移到家庭。<\/p><p>使用APP或线上资源前先确认内容准确、操作简单、无不良广告，并遵守学校对作业和电子设备的规定。不能布置书面作业的学段，不能通过家长群打卡变相加重书面负担。<\/p>"
+ },
+ {
+  "id": "Q069",
+  "module": "05 学习管理与教学提质",
+  "title": "学生不重视你的学科，怎么提高参与度？",
+  "lead": "学生不重视一门学科，往往是因为他没有从中体验到价值或成功",
+  "body": "<p>让学生重视学科，需要从任务设计、备课质量与反馈方式入手。教师当然要有合理要求，但不断强调考试重要性无法替代实际的学习体验。<\/p><h2>给学生一个能进入的任务<\/h2><p>比如每课先安排一个所有人都能尝试的具体问题，再逐步增加难度；用真实情境说明知识有什么用。作业明确重点，及时批改，表扬具体努力和理解。<\/p><h2>检查是不是教学结构在劝退学生<\/h2><p>如果总由少数同学回答、任务太难或批改只剩红叉，基础薄弱学生很难形成投入意愿。先调整参与入口和反馈方式，再观察一两周的任务完成与主动提问。不要把不重视学科直接归结为学生没上进心，也不必贬低其他学科来争夺时间。<\/p><aside><b>别用难度制造服从<\/b><p>如果学生只能完成任务的一小部分，教师可以先提供入口，让他真实完成一个有价值的动作；随后增加挑战。反过来长期布置完全没有成功可能的任务，只会扩大无力感。<\/p><\/aside><h2>让学生重视学科，先给他们“做得到、看得见”的成功体验<\/h2><p>有一种可借鉴的作业设计：题目分为课本可查、课堂笔记可查、需要迁移思考三类。不同基础的学生都有可能完成其中一类，教师在课前用几分钟反馈并具体表扬对应习惯。作业量适中、批改及时，比一味增加题量更容易形成持续参与。<\/p><p>可以记录学生在不同类型任务中的进步，但不要把作业正确率变成公开排名。对基础薄弱学生提供入口，对学有余力者增加挑战；每两周观察参与率、主动提问和作业质量是否改善。<\/p>"
+ },
+ {
+  "id": "Q070",
+  "module": "05 学习管理与教学提质",
+  "title": "带倒数班级，怎样制定分层提升计划？",
+  "lead": "倒数班级的第一步不是追赶名次，而是找到真正的增长空间",
+  "body": "<p>科学分组和分层支持，既要照顾基础薄弱学生，也要看见不同学生的提升空间。但平均分的数学关系很简单：任何学生提高同样一分，对班级平均分的贡献相同。真正的差异在于可实现的提升空间、学习信心及资源投入。<\/p><h2>建立三类任务而非三类身份<\/h2><p>按当前知识掌握分为基础巩固、方法突破、拓展挑战，学生可以随着变化切换。先抓大多数尚未掌握的基础点，再为不同学生安排个别目标。与任课教师共同检查效果，不能用班主任的纪律要求替代学科教学。<\/p><h2>一轮提升看什么<\/h2><p>两周后比较同类题的独立完成、作业质量、参与变化，而不是只看一次排名。若进步只出现在少数学生，重新检查支持覆盖。班级提升是系统工程，不是给全班加作业或发一次激励宣言。<\/p><aside><b>增长空间例子<\/b><p>全班同样提高1分与某一名学生提高1分是不同统计口径。不要用错误数学关系论证资源倾斜。资源优先投入哪些知识点，应由掌握情况、可改善程度和教育公平共同决定。<\/p><\/aside><h2>带基础薄弱班级，先把目标分层而不是把学生贴标签<\/h2><p>可以按基础与学习习惯分层安排任务：基础较好者做强化和拓展，中间层补薄弱点，基础薄弱者先抓书写、识记和基本技能。这个思路的价值在于让每个学生都知道下一步做什么，不是把学生永久分成优劣等级。分组名单不宜公开展示，任务要根据阶段表现动态调整。<\/p><p>课堂上尽量减少无效讲解，把时间留给学生练习和教师巡视；积累性任务当天批改、当天订正。与家长沟通时提前说明目标和家庭支持方式，不承诺短期追平尖子班，也不把成绩提升完全归因于学生“懒不懒”。<\/p>"
+ },
+ {
+  "id": "Q071",
+  "module": "05 学习管理与教学提质",
+  "title": "培优补差如何兼顾尖子生和后进生？",
+  "lead": "培优补差不是二选一，而是教师有限时间的合理配置",
+  "body": "<p>培优补差需要同时安排分层练习、尖子生拓展和基础支持。新手容易在两种极端间摇摆：集中辅导几个最有希望的学生，或把所有时间放在最困难的学生身上。班级中间层的具体困难同样需要看见。<\/p><h2>不同需求匹配不同任务<\/h2><p>基础薄弱：短任务、示范、及时检查；中间层：针对易错知识和方法进行变式练习；掌握较好：探究、表达或迁移任务。不是给学生固定身份，而是根据学习证据调整。<\/p><h2>把课后资源用在关键卡点<\/h2><p>共性问题回课堂讲，个别问题安排针对支持，同伴互助须自愿且不替代教师。每两周观察不同学生是否有真实进步，如果某一层长期停滞，检查目标是否合理。公平不意味着所有人做同一张卷，而是每个人获得适合自己的学习机会。<\/p><h2>教学资源分层<\/h2><div class=\"cards\"><div><p>共性薄弱：课堂统一再教学。<\/p><\/div><div><p>少数学生卡点：短时个别支持。<\/p><\/div><div><p>已有掌握：独立拓展或迁移。<\/p><\/div><div><p>先用低成本覆盖共性需求，再安排个别支持，避免课后辅导变成重复讲整节课。<\/p><\/div><\/div><h2>培优补差不是“把老师的时间平均分给每个人”<\/h2><p>共性知识漏洞适合在课堂统一讲解；少数学生的具体卡点适合短时个别支持；已掌握的学生则安排独立拓展、探究或表达任务。既要补基础，也要让尖子生有提升空间。可以每两周检查一次不同层次学生的任务完成证据，再调整难度。<\/p><p>同伴互助可以用，但不能让优等生长期承担“免费小老师”的责任，也不能把后进生固定安排给某位同学照顾。教师仍要负责诊断、示范和反馈，学生互助只是补充。<\/p>"
+ },
+ {
+  "id": "Q072",
+  "module": "05 学习管理与教学提质",
+  "title": "作业批改和错题怎样形成闭环？",
+  "lead": "错题本做得很漂亮，为什么同类题还是错？",
+  "body": "<p>作业管理需要及时批改、订正、课后跟进和精选练习。常见漏洞是学生把正确答案抄进本子，老师便将订正标为完成；但真正错误的概念和推理并没有被修正。<\/p><h2>一次错题的完整循环<\/h2><p>先区分知识不懂、审题误解、方法选择或操作失误；学生解释错因，必要时由教师示范；订正后独立做一道同类题，隔几天再抽查。共性错误反馈给教学安排，而不是让全班各自抄一遍。<\/p><h2>减少记录负担<\/h2><p>不必每道题都装订成册，选具有代表性、反复出现的错误记录即可。可用“错因—正确方法—复练结果”三栏，避免过量抄写。错题的闭环标准是换一种问法还能独立做对，不是本子是否写满。<\/p><aside><b>错题记录示例<\/b><p>错因：把“至少”理解为“恰好”。修正：明确范围及其含义。验证：独立完成一道换条件的题，隔几天再次抽查。只写正确答案不能证明理解已改变。<\/p><\/aside><h2>作业批改要让错误回到学生手里<\/h2><p>作业闭环至少包括：布置时讲清目的和完成标准；收交时记录缺交；批改时区分知识错误、审题错误和习惯问题；讲评时选典型错误；订正后抽查是否真正掌握。当堂练、当堂改，以及对积累性知识进行周期复习。可以按第3、7、15天做回顾性巩固，但要根据学科和学生负担调整。<\/p><p>批改不是给一个分数就结束。学生需要知道错在哪里、正确思路是什么、下一次怎样识别类似问题。对反复错的知识点，教师也要反思是否讲解或练习设计不够清楚。<\/p>"
+ },
+ {
+  "id": "Q073",
+  "module": "06 家校沟通与家委协作",
+  "title": "家长群应该怎样立规则？",
+  "lead": "家长群最重要的规则，是让公共信息和个人问题分开",
+  "body": "<p>班主任经常被全天候消息占用，因此需要明确沟通边界；重要沟通也要保留必要记录。家长群如果没有用途边界，任何座位、作业或同伴矛盾都可能在几十个家庭面前发酵。<\/p><h2>开学时先建立沟通预期<\/h2><p>群里发统一通知、共性学习建议和班级动态；个人困难用私聊或预约面谈。明确普通消息回复时段，以及紧急安全事项按学校规定使用的渠道。通知写清对象、动作、截止时间、反馈方式，不需要每个家长重复“收到”才算完成。<\/p><h2>遇到家长在群里质疑<\/h2><p>先简短回应“我会核实具体情况，涉及孩子个人信息我们单独沟通”，不在群里逐条辩论。如果是共性规则疑问，可以核实后向全班统一解释，不公开个人成绩、家庭情况或其他学生信息。设置边界不是拒绝沟通，而是让沟通更有效、更安全。<\/p><h2>班群公告范例<\/h2><div class=\"dialog\"><p>“本群用于学校通知与班级共性事项，孩子个人情况请私信或预约。一般信息会在工作时段集中回复；紧急安全事项请按学校公布的渠道联系。” 具体时间与渠道按本校规定补齐。<\/p><\/div><h2>家长群的第一条规则，是让大家知道“什么事在哪儿说”<\/h2><p>群公告说明用途、通知发布方式、请假渠道、重要事项的确认方式和个别问题的私聊原则。群里适合发布全班共性信息、时间安排和集体活动；学生成绩、行为问题、健康和家庭情况应单独沟通。群消息要写清对象、时间、地点、动作和截止时间，减少反复追问。<\/p><p>可以说明非紧急消息的常规回复时段，并提供紧急安全事项的正规联系渠道。不要承诺全天候在线，也不要把群聊当成正式投诉或处分决定的唯一记录。家长群不是讨论学生隐私和互相评价家庭的地方。<\/p>"
+ },
+ {
+  "id": "Q074",
+  "module": "06 家校沟通与家委协作",
+  "title": "第一次和家长沟通，怎样建立信任？",
+  "lead": "第一次和家长接触，别急着证明自己一定能把孩子教好",
+  "body": "<p>第一次沟通应建立信任，说明管理理念和沟通方式。家长真正需要的不是一串教育理念，而是能判断老师是否了解孩子、能否可靠回应问题、对所有学生是否公平。<\/p><h2>三个可以兑现的承诺<\/h2><p>说明班级日常要求、遇到具体困难如何反馈、重要事情由谁协调。可以介绍一个真实观察到的学生进步，但不要把孩子未来成绩作为保证。告诉家长学校与家庭各自能做什么，也解释何时需要任课教师或学校部门参与。<\/p><h2>信任是后续行为的累积<\/h2><p>如果第一次联系后答应周五反馈，就按约定回复，哪怕暂时没有结果也说清楚进展。家长得到的不只是态度，而是可预测的合作体验。不要用频繁套近乎代替专业反馈；学生出现问题时，平时已经建立的正常沟通基础往往更有价值。<\/p><aside><b>信任不是先拉关系<\/b><p>新班主任第一次私聊家长时，可以分享孩子真实的一项课堂表现和一个观察重点，不必先收集家长职业等无关信息。后续兑现反馈约定，自然比套近乎更可靠。<\/p><\/aside><h2>第一次沟通，家长真正想确认的通常是三件事<\/h2><p>你是否了解孩子？遇到问题是否会及时反馈？你对全班是否公平？所以第一次沟通不必急着展示成绩或建立私人关系，可以分享一个真实的课堂观察、说明班级沟通机制、讲清楚遇到不同事项会联系谁。<\/p><p>如果承诺一周后反馈，就按时反馈；暂时没有结论，也要说明正在核实。不要用“我一定把孩子带好”做无法保证的承诺。家长信任来自长期稳定的专业表现，不是第一次见面说了多少漂亮话。<\/p>"
+ },
+ {
+  "id": "Q075",
+  "module": "06 家校沟通与家委协作",
+  "title": "向家长反映问题，为什么建议先说事实和进步？",
+  "lead": "有效沟通不是话术包装。你需要让家长感受到：老师认识的是我的孩子，而不只是一个待处理的问题。",
+  "body": "<p>家长接到班主任电话，第一反应可能是“孩子又出什么事了”。如果你平时从不联系，一开口就是“你家孩子其实很聪明，就是不努力”，家长也许马上听出后半句才是重点。机械的先夸后批，会让表扬变成一种预警信号。<\/p><h2>真正有效的是关系的存量<\/h2><p>平时有机会就反馈具体、真实的变化，不必等孩子犯错才找家长。比如他以前小组发言少，这次主动承担了汇报；或者最近三次作业都按时交了。这样的反馈让家长知道你持续在观察孩子，而不是临时找一个优点作为批评的铺垫。<\/p><h2>同一件事，换三种说法<\/h2><div class=\"contrast\"><div><b>容易激化<\/b><p>“您孩子最近太不自觉了，作业老不写，您回家好好管管。”<\/p><\/div><div><b>信息仍不足<\/b><p>“孩子很聪明，但学习态度有问题，希望家长多配合。”<\/p><\/div><div><b>可以推进<\/b><p>“这周数学有三次作业未完成，其中两次孩子说不会做。上周他在课堂基础练习中能独立完成前两题，我想先核实是不是新内容跟不上。学校这边会检查关键题，您方便的话帮忙了解晚上开始作业的时间，我们周五再对一下。”<\/p><\/div><\/div>\n<h2>家长说：“他在家可听话了，怎么可能？”<\/h2><div class=\"dialog\">“他在家能配合，这是很好的信息。学校和家庭环境不同，表现有时也会不同。我把学校这几次具体情况告诉您，您也说说家里的观察，我们一起判断哪种支持更有效。”<\/div><p>不要着急证明家长不懂自己的孩子。家长提供的是家庭场景，老师提供的是学校场景，二者可以同时真实。如果行为有争议，就核实记录，而不是争谁更有资格判断孩子。<\/p><h2>不同问题，选择不同沟通载体<\/h2><p>普通通知用简短文字；需要理解情绪和澄清复杂情况时，可以预约电话或面谈，之后整理要点。涉及安全、重大纪律和投诉的事项走学校规定渠道，重要事实与决定依法依规留存。紧急情况不等待家长空闲。<\/p><aside><b>人情味不是给家长面子就够了<\/b><p>不让家长在群里难堪，是尊重；能让他清楚知道孩子的问题、自己可以做什么，是专业。二者都不能缺席。<\/p><\/aside><h2>先报喜不是“先夸两句再告状”，而是完整呈现孩子<\/h2><p>先肯定学生的真实优点，再谈具体问题和家校配合。比如先说“这周他主动帮忙整理材料”，再说“数学练习有三次未完成”，最后提出“我们先试一周每天完成两道基础题，周五再看”。如果没有观察到明显进步，就不要为了让家长舒服而编造表扬。<\/p><div class=\"dialog\"><p>“我想和您同步一个具体情况：孩子最近在小组活动中愿意承担任务，这是进步；同时本周有两次作业没有完成，原因还需要了解。我们先从每天检查作业清单开始，一周后再一起看变化。”<\/p><\/div><p>说事实、给建议、约时间，比“您回家多管管”更容易落地。<\/p>"
+ },
+ {
+  "id": "Q076",
+  "module": "06 家校沟通与家委协作",
+  "title": "不同类型家长，沟通策略怎样调整？",
+  "lead": "不是给家长贴标签，而是判断他现在需要什么信息",
+  "body": "<p>面对不同诉求和沟通状态，需要调整沟通方式。我们不必把这些当成固定人格，更不应根据学历或家庭情况判断谁好对付。一个平时理性的家长，在孩子受伤后也可能情绪激动。<\/p><h2>同一件事的四种回应<\/h2><p>家长担心孩子跟不上：给出已掌握情况和短期支持计划。家长说“不可能是我孩子”：承认学校和家庭看到的场景不同，提供具体事实并一起核实。家长时间很少：给一个低负担可执行动作。家长要求解释制度：说明依据、权限和复查渠道。<\/p><h2>回应不同诉求的共同结构<\/h2><div class=\"flowline\"><span>听清担忧<\/span><i>→<\/i><span>说明已经确认的事实<\/span><i>→<\/i><span>给出可行措施<\/span><i>→<\/i><span>约定反馈时间<\/span><\/div><p>区别在于每个家长最需要的信息，而不是为不同家长编造不同口径。<\/p><h2>听见情绪不等于答应要求<\/h2><p>可以说“我理解您最担心的是孩子受委屈，我会把情况核实清楚”，不代表已经接受对方对责任的判断。普通分歧先沟通，辱骂或威胁则暂停并报告。沟通方法可以变化，但事实、公平和制度底线不能因家长的表达风格改变。<\/p><h2>家长类型是沟通线索，不是给家长贴标签<\/h2><div class=\"cards\"><div><b>焦虑型<\/b><p>先回应具体担忧，给出可观察的进度和下一次反馈时间。<\/p><\/div><div><b>质疑型<\/b><p>用事实、记录和学校制度说明，不陷入情绪争辩。<\/p><\/div><div><b>忙碌或参与少<\/b><p>把家庭配合动作压缩到一两项具体、可执行的事项。<\/p><\/div><div><b>过度介入型<\/b><p>理解关心，同时明确教师职责、学校流程和公平边界。<\/p><\/div><\/div><p>同一位家长在不同事情上可能表现不同，不要先入为主。沟通时多问“您最担心的具体是什么”“家里目前能配合哪一步”，而不是用“溺爱型”“难缠型”给对方定性。<\/p>"
+ },
+ {
+  "id": "Q077",
+  "module": "06 家校沟通与家委协作",
+  "title": "家长投诉老师，第一步应该做什么？",
+  "lead": "投诉带来的压力真实存在，但不管理和过度管理都不是答案。要判断哪一部分是管理目标、哪一部分是执行方式、哪一部分是沟通争议。",
+  "body": "<h2>不要被推到两个极端<\/h2><p>刚被投诉的老师常常有两种想法：以后我不管了，或者我一定要证明自己没有错。前者让班里其他孩子的正常学习受到影响；后者容易把每一次沟通都变成辩论。实际上，投诉是一个需要核实的问题，不是对老师职业价值的最终判决。<\/p><div class=\"cards three\"><div><b>家长<\/b><p>可能担心孩子被针对、受伤或失去学习机会，也可能对事实掌握不完整。<\/p><\/div><div><b>老师<\/b><p>希望维持公平与秩序，担心自己的正常履职被误读，也需要支持。<\/p><\/div><div><b>学校<\/b><p>需要核查事实、保障学生权益、支持教师依规履职，并处理制度层面的争议。<\/p><\/div><\/div><h2>把投诉拆开，你会看到三类不同的问题<\/h2><table><thead><tr><th>争议<\/th><th>下一步<\/th><\/tr><\/thead><tbody><tr><td>事实不一致：孩子说被罚，老师说只是提醒<\/td><td>回看时间线、在场人员、原始记录，不先评价动机。<\/td><\/tr><tr><td>措施争议：规则有依据，但执行可能过度<\/td><td>核对学校制度与实际过程。确有问题就及时纠正。<\/td><\/tr><tr><td>沟通争议：家长认为老师不尊重孩子<\/td><td>听具体表述和影响，必要时修复沟通方式，仍保留合理管理要求。<\/td><\/tr><\/tbody><\/table>\n<h2>向学校汇报时，不要只说“我被投诉了”<\/h2><div class=\"dialog\">“家长反映周二课堂处理不公平。目前我核实到的事实是……当时采取的措施是……争议点主要有两项，其中一项我还需要核实。希望年级组协助确认处理依据与后续沟通安排。”<\/div><p>如果核实后确实存在不妥，承认具体问题并修正，不等于否定全部管理。若相关指控缺少事实依据，也不需要通过自我贬低来息事宁人。由学校按程序提供说明与处理渠道。<\/p><aside><b>投诉之后的带班<\/b><p>不要因为家长投诉而对学生冷淡、降低评价或不再提供正常教育。继续执行清晰、适度、一致的规则。教师需要保护自己的正当权益，但不能让孩子承担成人争议的后果。<\/p><\/aside><h2>被投诉后，先把事实、程序和沟通分开<\/h2><p>不要急着在群里回应，也不要私下要求家长撤诉。整理时间线、原始记录、相关人员和已经采取的措施，标出哪些事实已经确认、哪些仍待核实。及时向年级组或学校负责人报告，按学校渠道回应。<\/p><p>如果发现自己的表达或措施确实不妥，针对具体问题纠正并说明后续安排；如果事实存在争议，就配合学校核查。投诉处理期间仍要正常、公平地对待学生，不能冷落、报复或降低支持。<\/p>"
+ },
+ {
+  "id": "Q078",
+  "module": "06 家校沟通与家委协作",
+  "title": "约谈违纪学生家长，怎样准备才不被带偏？",
+  "lead": "复杂约谈不是班主任独自面对家长的辩论赛。提前对齐学校流程和各方权限，能避免会议失去共同目标。",
+  "body": "<h2>会议之前，先想清楚要解决什么<\/h2><p>如果你手里只有一句“孩子最近很不听话”，家长很可能追问：哪里不听话？你管过吗？为什么别人也这样？谈话会被不断拉回事实争议。会前准备不是为了把家长驳倒，而是让双方能讨论同一件事。<\/p><div class=\"checkpanel\"><b>会前的一页纸<\/b><p>① 约谈目的：是安全风险、持续行为还是学习支持？<br>② 已核实事实：时间、场景、行为、影响；另列待核实事项。<br>③ 之前采取过什么措施，学生怎么回应？<br>④ 哪些决定是自己可以作出的，哪些需要学校审批？<br>⑤ 这次希望达成哪两三项具体行动？<\/p><\/div><p>对严重违纪、复杂投诉等情形，事先向年级组或德育部门汇报，请学校确认是否安排共同参会。领导在场的价值是组织支持和明确权限，不是找一个级别更高的人压住家长。<\/p><h2>30分钟会议议程（参考）<\/h2><div class=\"timeline\"><div><b>0—5分钟<\/b><p>说明会谈目的、当前已知情况和参与人员职责。<\/p><\/div><div><b>5—12分钟<\/b><p>陈述事实、对应规则、已经提供的教育支持，邀请家长和学生适当补充。<\/p><\/div><div><b>12—22分钟<\/b><p>讨论原因和双方可执行的支持；有争议的事实单独标记，不逼迫当场接受全部判断。<\/p><\/div><div><b>22—30分钟<\/b><p>确认行动、负责人、时间和复查节点；涉及重大措施由学校依程序决定。<\/p><\/div><\/div>\n<h2>如果家长情绪激动，会议被带偏了呢？<\/h2><div class=\"dialog\"><p>“我听到您最担心的是孩子被区别对待。我们先把这个问题记下来，逐一核实。今天还有一个需要共同确认的事项：怎样避免类似情况继续发生。”<\/p><p>“关于处分或其他学校层面的决定，我现在不能个人承诺，需由相关负责人按流程确认。”<\/p><\/div><p>出现人身威胁或持续辱骂时，不必为了完成议程继续会谈，应暂停并寻求校内安全支持。<\/p><aside><b>会议纪要不是认罪书<\/b><p>记下共识，也记下仍有分歧的事项。会后确认下一步，而不是用要求家长签署一切结论的方式替代后续核查。<\/p><\/aside><h2>约谈前，准备事实而不是准备“压住家长的话术”<\/h2><p>把事件发生时间、地点、行为、影响、已采取措施和学生反馈按时间顺序整理；照片、视频或学生陈述仅在学校允许的范围内保存和使用。重大违纪、疑似欺凌、伤害事件或已发生投诉的，提前向学校负责人汇报，确认谁参加、谁主持、哪些决定需要学校审批。<\/p><p>会谈中让家长完整表达担忧，再回到事实、规则和可执行的支持方案。用“咱们的孩子”“共同努力”等合作性表达，这有助于降低对立；但不能为了客气而模糊责任，也不能让家长签署自己无法兑现的承诺。<\/p>"
+ },
+ {
+  "id": "Q079",
+  "module": "06 家校沟通与家委协作",
+  "title": "第一次家长会怎么开，才能不变成成绩通报会？",
+  "lead": "第一次家长会最有价值的，是把未来一学期的合作方式提前说清楚",
+  "body": "<p>一次有效的家长会，应围绕信任、管理理念和沟通模式展开，并给会后个别交流留出时间。新班主任不妨把这三个目标变成会议议程，而非用PPT念完整学期计划。<\/p><h2>一场约45分钟的示例<\/h2><p>5分钟介绍班级与任课团队；10分钟说明本学段的学习和身心变化；10分钟讲安全、日常常规与学习支持；10分钟说明家长如何配合、普通和紧急沟通渠道；10分钟处理共性问题。会后另行预约个别沟通，不当众留人批评。<\/p><aside><b>会议后的个别沟通<\/b><p>可以提前设置短时预约窗口，让有具体需求的家长知道何时来谈。涉及孩子隐私的内容不在集体会议处理；若问题需学校共同决定，说明下一步渠道，不现场承诺。<\/p><\/aside><h2>家长离开时应该带走什么<\/h2><p>知道为什么孩子可能在新阶段遇到困难，明白学校会怎么支持，也有一两项家庭可以做到的行动。比如保持作息、问孩子当天哪里没学懂，而非代写作业。会议中尊重任课教师的专业分工，不夸大资历、保证成绩或公开比较孩子。成功不等于掌声多，而是家长对后续合作的预期更清楚。<\/p><h2>第一次家长会，建议控制在四个部分<\/h2><ol><li><b>班级基本情况：<\/b>人数、任课教师、日常安排和必要说明。<\/li><li><b>学段特点：<\/b>学生在学习难度、独立意识、同伴关系和身心发展上的变化。<\/li><li><b>班级管理与教学安排：<\/b>安全要求、班级公约、作业与反馈机制、家校沟通渠道。<\/li><li><b>家庭配合：<\/b>作息、学习习惯、电子设备使用、出现问题时如何联系。<\/li><\/ol><p>给科任教师留出发言机会，也强调家长会不宜过长。个别学生问题不在大会上点名；会后另约家长沟通。避免用夸张承诺、贬低学生或制造家长焦虑来换取短期配合。<\/p>"
+ },
+ {
+  "id": "Q080",
+  "module": "06 家校沟通与家委协作",
+  "title": "家长要求换老师，怎么回应？",
+  "lead": "家长要求换老师，别把一个具体投诉变成教师之间的对立",
+  "body": "<p>家长对教师提出质疑时，需要先判断家长到底希望孩子不再受到某种伤害、改善教学体验，还是确实提出人员调整诉求。班主任既不能替同事作未经核实的辩护，也不能迎合家长承诺换人。<\/p><h2>把问题拆成两个层次<\/h2><p>先问具体时间、场景、行为和影响，核对事实，听取任课教师说明；若存在安全或师德风险，按程序立即报告。能在教学和沟通上修正的事项，明确动作和复查；人员任免则由学校有权限部门处理。<\/p><h2>一种可用的回应<\/h2><p>“我听到了您对孩子课堂体验的担心。我们先核实您提到的两件事，涉及教学安排的诉求我会转交学校，不能现在给您承诺换老师。” 不在家长面前贬低同事，不为维护内部关系掩盖问题。后续按约定反馈进度，让家长看到诉求确实进入处理渠道。<\/p><h2>对同事的沟通<\/h2><div class=\"dialog\"><p>“有家长反映孩子在×课堂遇到一个问题，我先把具体情况和您核对，看看是否有误解、我们分别可以做什么。” 先核实再协作，比直接把家长指责转述给同事更容易解决问题。<\/p><\/div><h2>家长提出换老师，先听具体不满是什么<\/h2><p>可能是教学方式不适应、沟通不及时、一次处理不公平，也可能是家长对成绩有期待。先问具体事件和希望改变的部分，不要马上解释自己多辛苦，也不要承诺“以后绝不会再发生”。把可以调整的事项写下来，明确改进时间；涉及教师安排的决定交学校按程序处理。<\/p><div class=\"dialog\"><p>“我想先了解您希望调整的具体原因。若是沟通和课堂反馈方面的问题，我可以先核对并改进；若涉及教师安排，我会把您的意见按学校流程反馈，不能由我个人口头决定。”<\/p><\/div>"
+ },
+ {
+  "id": "Q081",
+  "module": "06 家校沟通与家委协作",
+  "title": "家长要求孩子必须坐前排，怎么处理？",
+  "lead": "家长要求坐前排时，老师的难题是如何回应个体需求，又不破坏集体规则",
+  "body": "<p>频繁因个别家长施压而调整座位会损害公平；但真实视听、身体与安全需求值得认真对待。不能把所有要求都判为无理，也不能为了省事一概答应。<\/p><h2>先辨别请求的性质<\/h2><p>“孩子看不清”需要按学校流程核实并及时提供合理支持；“朋友坐前面，他也想去”属于普通偏好，可进入下次轮换；“我认识某领导，希望特殊安排”仍按公开原则处理。涉及同伴骚扰则另作安全处理。<\/p><h2>处理标准三栏<\/h2><table><thead><tr><th>情境 / 判断<\/th><th>处理方向<\/th><\/tr><\/thead><tbody><tr><td>必要的学习/健康需求<\/td><td>优先核实与支持。<\/td><\/tr><tr><td>个人偏好<\/td><td>按轮换或现有机制。<\/td><\/tr><tr><td>施压或特殊关系<\/td><td>不改变统一标准。<\/td><\/tr><\/tbody><\/table><h2>表达时不用证明谁更有道理<\/h2><p>“我先确认孩子具体在哪些位置看不清，再根据实际需要调整。普通座位安排按全班统一规则进行。” 对其他家庭解释原则即可，不公开该学生的健康信息。只有每次调整都有一致的判断依据，下一次沟通才不用重新争夺资源。<\/p><h2>座位安排要兼顾轮换公平与合理便利<\/h2><p>可以按身高合理安排，并建立固定轮换周期、特殊视听需要单独考虑。实际执行时可公布轮换原则和大致周期，但不公开学生诊断或家庭情况。若学生有视力、听力或身体方面的真实需求，应按学校流程核实并及时支持，不必等到轮换周期。<\/p><p>不要把“前排”当成奖励，也不要把后排当成问题学生区。教师要走动、调整提问和互动，让不同位置的学生都能获得关注。家长只提出偏好时，按统一规则说明；遇到施压不做私下交易。<\/p>"
+ },
+ {
+  "id": "Q082",
+  "module": "06 家校沟通与家委协作",
+  "title": "家长询问班级平均分，怎样回应更稳妥？",
+  "lead": "家长问平均分，真正想知道的可能是孩子有没有掉队",
+  "body": "<p>家长询问平均分时，家长可能想理解孩子当前水平、试卷难度或教师教学效果。若只回答不能公布，虽然守了边界，却没回应家长的核心疑问。<\/p><h2>把排名问题转回学习证据<\/h2><p>先核对学校和现行规定允许发布哪些数据，不擅自公布个人或班级排名、其他学生成绩。然后提供孩子本人的知识掌握、错误类型和阶段变化。例如“这次主要问题不是计算，而是应用题漏掉条件，下一周会针对这个点训练。”<\/p><h2>当家长追问是不是全班都考得差<\/h2><p>可以说明已核实的、允许分享的共性学习情况，并约定个别沟通或由学校说明统一统计口径。不要编造平均分，也不要将考试结果简单归咎于家庭。家长真正得到的价值，应是知道下一步怎样帮助孩子，而不只是多知道一个数字。<\/p><h2>有用的成绩反馈<\/h2><div class=\"dialog\"><p>家长：“平均分多少？” 老师：“统计发布要按学校规定。不过孩子这次在基础知识部分掌握较稳定，主要困难是×类题，我可以具体跟您说明下一步训练方式。”<\/p><\/div><h2>回应平均分，先确认数据用途和公开边界<\/h2><p>班级整体数据可以帮助家长了解教学情况，但平均分不能代替个体诊断，也可能掩盖不同学生的学习需要。若学校允许公开班级汇总数据，可以同时说明考试范围、题目难度、与上次相比的变化和下一步教学安排；若学校有统一口径，则按学校规定回复。<\/p><p>不要在群里发布学生个人排名、未授权的成绩截图或可反推出个体成绩的数据。家长真正关心自己孩子时，建议单独沟通具体掌握情况、优势和下一步支持。<\/p>"
+ },
+ {
+  "id": "Q083",
+  "module": "06 家校沟通与家委协作",
+  "title": "家委会什么时候组建，怎样避免一开始就选错人？",
+  "lead": "家委会不要急着选一个最热情的人当负责人",
+  "body": "<p>家委会招募与分工应先明确协助事项、人员匹配与组织稳定性。最值得保留的是先考虑协助事项、人员匹配与组织稳定性，而不是用家长职业、学生成绩或家庭条件筛选。热情不一定意味着能持续履责，也不一定意味着能代表所有家庭。<\/p><h2>先确定需求，再招募<\/h2><p>按学校家委会制度确认成立流程、岗位和任期。先列实际需要，如活动沟通、意见汇总和经审批的协助事项，再邀请家长自愿报名。观察是否可靠、尊重隐私、愿意协商，避免急于把个别家长变成班主任的私人代理人。<\/p><h2>家委会组建之后<\/h2><p>公开职责和退出机制，明确家委不决定座位、评价、纪律或教学。重要信息通过正式渠道发布，其他家庭仍有直接沟通入口。一个运行稳定的家委会，应让班级事务更透明，而不是产生一个家长必须加入才能获取资源的小圈子。<\/p><h2>家委招募信息<\/h2><div class=\"dialog\"><p>“根据学校家委会安排，现邀请愿意参与班级活动协助、信息沟通等事项的家长自愿报名。具体职责与任期将统一说明，不涉及学生评价和纪律管理。”<\/p><\/div><h2>家委会可以先观察，再正式组建<\/h2><p>可以在开学一两周后再招募，先从信息收集、表格整理等小任务观察家长是否愿意、是否可靠、是否理解学校要求。正式组建前说明家委会是协助班级活动和沟通的志愿团队，不是管理其他学生和家长的组织。<\/p><p>成员选择不要只看家长职业、时间或与老师关系亲疏，也要考虑不同家庭的参与机会。会长需要有协调能力和合作意识，但不应被要求成为班主任的“代言人”。招募和分工尽量公开透明。<\/p>"
+ },
+ {
+  "id": "Q084",
+  "module": "06 家校沟通与家委协作",
+  "title": "家委会如何分工，才能帮忙而不越权？",
+  "lead": "家委会既能减负，也可能让班主任承担新的风险",
+  "body": "<p>家委会可以协助联络、宣传和活动组织，但涉及钱物、采购和学生个案时必须守住学校规定与权限边界。家委会的价值是协助，而不是替代学校管理。<\/p><h2>把事项分成三类<\/h2><p>可协助：活动建议、一般信息联络和经授权的组织工作。需学校审批：费用、采购、外出活动及照片使用。不能授权：学生纪律处置、个案档案、成绩和教学决策。不能因为家委主动提出“我来负责”就跳过流程。<\/p><h2>家委工作边界<\/h2><table><thead><tr><th>情境 / 判断<\/th><th>处理方向<\/th><\/tr><\/thead><tbody><tr><td>可承担<\/td><td>一般沟通和授权协助。<\/td><\/tr><tr><td>须审批<\/td><td>采购费用、活动与照片使用。<\/td><\/tr><tr><td>不可承担<\/td><td>个案处理、学生评价和纪律调查。<\/td><\/tr><\/tbody><\/table><h2>遇到家委想自行收费<\/h2><p>先暂停，向学校核实是否允许及具体审批和公开要求；不能让个人代收不合规费用，也不允许以自愿名义制造参与压力。重要事项书面确认，反馈面向全体家长。保持友善和适当距离，才能避免家委会从协作者变成特殊利益通道。<\/p><h2>家委会可以协助的事与不能越过的边界<\/h2><p>可以协助活动意见征集、物资建议、照片整理、通知转达和自愿志愿服务；学生评价、纪律处理、家庭隐私、个别学生情况和教师专业判断应由学校与教师负责。涉及收费、采购和班费的事项，严格按学校制度和公开透明原则执行，教师不私下经手或安排不合规收款。<\/p><p>家委会可设置会长、宣传、活动协助、财务监督、信息收集等岗位，可根据班级实际合并，不必为凑齐岗位而设置复杂架构。每项任务写清负责人、截止时间、费用审批和结果公开方式。家委会成员的孩子也按同样规则评价和管理。<\/p>"
+ },
+ {
+  "id": "Q085",
+  "module": "06 家校沟通与家委协作",
+  "title": "家校合作怎样避免变成互相甩责任？",
+  "lead": "家校合作最容易失败的时候，是双方都在说“你应该管好”",
+  "body": "<p>学校和家庭有共同目标，但双方的职责与利益并不总是天然一致。共同关心孩子，不代表任何一方能够独立解决所有问题。把责任拆成各自可控制的动作，比强调配合更有效。<\/p><h2>用一个作业问题说明<\/h2><p>孩子连续缺交，学校核实任务难度、布置和反馈，家庭帮助建立合适作息，学生练习记录任务并独立完成。若家长无法每天陪同，商量低负担替代方案。老师不能要求家长承担专业补课，也不能承诺自己替代家庭全部支持。<\/p><h2>下一次沟通只看三件事<\/h2><p>学校约定做了没有？家庭约定是否可行？孩子有没有变化？方法无效就修改，不用更响亮的指责重复旧办法。如果涉及需要专业支持或正式制度的事项，明确由学校协同处理。家校共育是共同工作，不是互相签署责任转移书。<\/p><aside><b>一次协作复查<\/b><p>一周后不要只问家长是否严格监督，先检查学校是否按约定提供了反馈、学生任务是否可完成，再听家长遇到的困难。共识只有落到双方动作上才算成立。<\/p><\/aside><h2>家校合作，先把责任边界说清楚<\/h2><p>学校负责课程教学、校园安全、班级管理和必要的学生支持；家庭负责日常作息、生活照护、家庭学习环境和监护责任；双方共同关注学生的身心变化、学习困难和重要行为问题。班主任不能替家长承担全部家庭教育，也不能把学校应处理的事情推给家长。<\/p><p>每次沟通尽量形成具体约定：教师负责什么、家长能配合什么、学生要练习什么、何时复查。若家长暂时无法完成某项要求，讨论可行替代方案，而不是简单归因为“不重视”。<\/p>"
+ },
+ {
+  "id": "Q086",
+  "module": "07 安全、法规与风险留痕",
+  "title": "学生在校受伤，班主任第一时间怎么做？",
+  "lead": "学生受伤时，最不该做的事是先讨论谁承担责任",
+  "body": "<p>学生安全事件的处理，必须把救助、报告、通知和记录放在前面。真正发生意外时，教师的首要任务是保护学生，而非先向家长证明自己无责。真正发生意外时，教师的首要任务是保护学生，而非先向家长证明自己无责。<\/p><h2>第一时间：救助与报告并行<\/h2><p>确保现场安全，联系校医或急救人员，按学校应急预案处理；严重或不明伤情及时寻求医疗支持，不因等待审批延误。安排其他学生有成人监管，同步报告学校负责人并通知监护人。<\/p><h2>紧急事件提醒<\/h2><div class=\"flowline\"><span>现场安全与救助<\/span><i>→<\/i><span>同步报告及通知监护人<\/span><i>→<\/i><span>按权限保存事实记录<\/span><i>→<\/i><span>配合后续调查与学生支持<\/span><\/div><p>严重伤害及时求助，不先组织责任协商。<\/p><h2>沟通与后续：只说已经确认的事实<\/h2><p>“孩子在×地点发生碰撞，目前我们已联系医疗支持，具体伤情需进一步确认。” 不自行保证没有大碍，不先承诺赔偿。记录时间、地点、现场表现、处置和通知，申请学校保存相关监控。配合后续调查、关心学生恢复并整改隐患。记录是为了可追溯，不意味着履职者自动免责。<\/p><h2>受伤事件处理，救助和报告不能互相等待<\/h2><p>先确保现场安全，按学校应急预案联系校医或急救人员；严重或伤情不明时及时寻求医疗帮助。同步报告学校负责人，按流程联系监护人，说明已经确认的情况和下一步安排。不要为了先查清谁的责任而延误救助，也不要对家长承诺“肯定没事”。<\/p><p>事件稳定后记录时间、地点、活动内容、现场情况、救助过程、通知对象和后续安排，申请学校按规定保存相关资料。事后复盘环境、值守和活动组织是否有可改进之处。记录支持事实核查，但不能替代及时履职。<\/p>"
+ },
+ {
+  "id": "Q087",
+  "module": "07 安全、法规与风险留痕",
+  "title": "日常安全隐患怎样排查和记录？",
+  "lead": "安全教育不能只留下照片，还要改变危险发生的条件",
+  "body": "<p>安全管理既要关注环境隐患，也要做好日常教育和必要记录。班主任最容易陷入形式主义：班会记录齐全，却没有发现走廊转角长时间拥堵，或者发现门槛松动后没有报修。<\/p><h2>事前做三件事<\/h2><p>排查经常使用的场所与活动流程，发现隐患及时报告并采取必要防护；用真实场景教学生识别风险和求助；集体活动前明确人员分工、人数清点和应急联系。涉及校外活动遵循学校审批和安全方案。<\/p><h2>留痕需要能对应行动<\/h2><p>例如“周二发现教室门口地面湿滑，已提醒避让并向总务报修，周三确认处理结果”，比拍十张安全班会照片更有用。发现同类隐患反复出现，要求负责部门协同改善。事故发生后先救助与上报，不为补齐记录而改变事实。<\/p><aside><b>一条可追踪的记录<\/b><p>发现隐患、报告对象、临时防护、责任部门回复、复查结果。缺任何一项都不一定代表没有履职，但这种结构更容易发现整改是否真正完成。<\/p><\/aside><h2>把安全排查嵌入日常，而不是只在事故后检查<\/h2><p>每天留意门窗、电器、地面湿滑、桌椅破损、通道堵塞和体育器材；课间重点关注楼梯、走廊、转角和拥挤区域；活动前确认场地、人员、路线、天气和紧急联系人。可以每周聚焦一个安全主题，例如课间不追逐、上下楼不推挤，比每天泛泛讲“注意安全”更容易让学生记住。<\/p><p>发现隐患后及时报告有权限部门，能立即排除的按职责处理，不能自行维修或冒险处置。安全检查表要简洁，记录发现、报告对象、处理结果和复查日期，不为填表而填表。<\/p>"
+ },
+ {
+  "id": "Q088",
+  "module": "07 安全、法规与风险留痕",
+  "title": "教师教育惩戒的边界在哪里？",
+  "lead": "教育惩戒不是越严越有效，关键是有依据、有教育目的、有适当程序",
+  "body": "<p>教育惩戒需要明确标准、稳定执行，同时避免过量罚抄、剥夺休息、公开羞辱或擅自停课等不当做法。规则的有效性不应建立在损害学生权益之上。<\/p><h2>做决定前问四个问题<\/h2><p>事实确认了吗？措施有现行规定和校规依据吗？程度与行为及学生情况相称吗？这项措施在我的权限内吗？如果任何一项不清楚，先核实并向有权限人员请示。即时危险先制止和保护，不为追究责任延误安全措施。<\/p><h2>合理后果与不当处罚的区别<\/h2><div class=\"contrast\"><div><p>打断课堂后练习正确发言方式，属于直接指向行为改进的教育支持；因老师生气而要求大量抄写无关内容，则容易变成泄愤。具体措施均须依据现行规定与学校权限。<\/p><\/div><\/div><h2>教育后果应当指向修复<\/h2><p>例如学生损坏共同物品，可在学校制度下进行事实核实、教育与合理修复安排，而不是布置与行为无关的大量作业。对学生解释要求与改进路径，允许其正常表达意见。本文不列具体惩戒时长或处分条款，执行以现行官方规定和学校制度为准。<\/p><h2>教育惩戒要看依据、权限、程度和程序<\/h2><p>管理中常见的误区，是把“严格”简单等同于“惩罚”，但涉及罚站、罚抄、体罚、公开羞辱、集体连坐、剥夺正常休息或自行停课等做法，不能因为曾有人这样做就直接采用。教师处理学生行为，应先核实事实，再对照现行国家规定和学校制度，确认措施是否在本人权限内、是否与行为相称。<\/p><p>可优先采用提醒、解释规则、重新练习、修复受影响关系、合理补做任务和家校协同等方式。严重情况及时请示学校，不自行创设处分。对学生的合理申辩要听取，教师判断有误也要纠正。<\/p>"
+ },
+ {
+  "id": "Q089",
+  "module": "07 安全、法规与风险留痕",
+  "title": "工作留痕应该留什么，怎样不增加无效负担？",
+  "lead": "留痕的真正价值，是让关键事实、履职过程和下一步安排可以被还原，而不是证明自己永远没有责任。",
+  "body": "<h2>记录不足和管理不足是两件事<\/h2><p>有些班主任每天都在学生面前做安全提醒，发生事件后却说不清楚什么时候提醒、发现了什么隐患、报告给谁。反过来，也有人有很多照片与表格，但实际发现危险时没有及时处理。<strong>记录必须对应真实行动，不能替代行动。<\/strong><\/p><h2>什么事情值得记录？<\/h2><table><thead><tr><th>事项<\/th><th>建议记录<\/th><th>注意<\/th><\/tr><\/thead><tbody><tr><td>普通班级常规<\/td><td>关键安排、例外、改进动作<\/td><td>不必每件小事留截图<\/td><\/tr><tr><td>持续学生支持<\/td><td>观察事实、采取措施、复查情况<\/td><td>不自行诊断，不写侮辱性评价<\/td><\/tr><tr><td>重要家校约定<\/td><td>时间、议题、双方意见、下一步<\/td><td>用学校认可的渠道确认<\/td><\/tr><tr><td>安全事件与重大风险<\/td><td>报告、救助、通知、相关证据和后续安排<\/td><td>立即处置并报告，不等补齐表格<\/td><\/tr><\/tbody><\/table>\n<h2>同一件事，两种记录<\/h2><div class=\"contrast\"><div><b>情绪化记录<\/b><p>“某某又不听话，家长也不配合，已经沟通很多次。”<\/p><\/div><div><b>能够推进工作的记录<\/b><p>“周一第三节、周三第二节均出现未经允许离座，任课教师已提醒。周三16:20与监护人通话，家长反馈近期睡眠较晚，双方约定观察一周；周五由班主任核对两科课堂反馈。”<\/p><\/div><\/div><p>第二种记录不是因为文字更多，而是后来接手的人能据此知道下一步应该做什么。真实、客观、有限度的记录，既支持学生，也支持教师正当履职。<\/p><aside><b>上报不等于责任自动消失<\/b><p>报告不是责任转移。报告是启动组织支持的动作，教师仍应按职责配合后续处置。记录应符合学校隐私与档案要求，不能把随意偷拍、秘密收集隐私或公开传播学生资料当作自保。<\/p><\/aside><h2>一条有效记录，至少能回答六个问题<\/h2><ol><li>什么时候发生？<\/li><li>在哪里发生？<\/li><li>看到或听到的具体行为是什么？<\/li><li>有哪些相关人员或证据？<\/li><li>当时采取了什么措施、向谁报告？<\/li><li>下一步由谁在什么时候跟进？<\/li><\/ol><p>把事实和推测分开，避免写“故意捣乱”“家长不讲理”等情绪化标签。普通小事不必全部截图留档；涉及安全、持续个案、重要家校约定和重大冲突的事项按学校要求记录。资料应妥善保存、限制访问，不把学生个案发到无关群聊。<\/p>"
+ },
+ {
+  "id": "Q090",
+  "module": "07 安全、法规与风险留痕",
+  "title": "家长辱骂、威胁老师，怎么保护自己？",
+  "lead": "家长辱骂老师时，停止失控对话比争辩对错更专业",
+  "body": "<p>遇到家长沟通冲突时，可以暂停对抗、保存必要材料并及时报告学校。要区分家长提出严厉质疑和人身攻击、威胁；前者需要认真回应，后者需要保护安全。老师不是必须无条件承受辱骂的客服。<\/p><h2>现场与线上分别处理<\/h2><p>电话或文字辱骂：说明边界并暂停，保存必要原始记录，报告学校。现场威胁：保持安全距离，立即寻求同事、安保或警方等支持，不单独继续冲突。若学生在场，安排成人保护，避免围观扩大。<\/p><h2>后续通过正式渠道解决<\/h2><p>“您提出的问题可以继续讨论，但现在的言辞不适合沟通。后续我们通过学校指定渠道核实处理。” 不把截图公开曝光，不因对家长不满而影响孩子。严重威胁依法寻求帮助；一般投诉则按程序配合调查。保持立场，不把冲突扩大成对所有家长的不信任。<\/p><aside><b>书面报告不等于解除职责<\/b><p>报告中说明家长提出的实际问题、何时出现辱骂或威胁、自己已采取的安全措施，以及需要学校协调什么。不要只发一句“这个家长我管不了”，也不能因为已报告就忽视学生相关支持。<\/p><\/aside><h2>遇到辱骂或威胁，先退出对抗场景<\/h2><p>保持语气平稳，说明可以继续沟通，但不能接受人身威胁或持续辱骂；必要时暂停谈话并请学校负责人或同事在场。尽量使用学校正式沟通渠道，不单独在校外与情绪激动的家长见面。保存与事件相关的必要信息，及时向学校报告。<\/p><p>不要在家长群公开争吵、回骂或转发聊天记录，也不要自行承诺赔偿或处分结果。若出现现实人身安全威胁，按学校安全程序寻求保护，必要时联系相关公共安全部门。保护教师权益与保障学生正常受教育并不矛盾。<\/p>"
+ },
+ {
+  "id": "Q091",
+  "module": "07 安全、法规与风险留痕",
+  "title": "学生停课、离校或在家反思，班主任能自行决定吗？",
+  "lead": "让学生停课或回家，并不是班主任可以随手使用的管理工具",
+  "body": "<p>处理严重违纪时，尤其要注意惩戒权限与程序。学生被排除出学习环境会涉及教育机会、监护与安全，因此不能只因为老师已经没有耐心就自行决定。<\/p><h2>先解决现场，再讨论重大措施<\/h2><p>存在危险时立即制止并寻求学校支持，保证学生处于适当成人监管下。整理已核实事实、此前教育和风险，交有权限部门研判。若学校依法依规决定相关措施，确认通知、监护交接、教育安排及返校支持。<\/p><h2>先核对决定权<\/h2><div class=\"cards\"><div><p>班主任记录事实、保护安全、提出建议<\/p><\/div><div><p>学校有权限部门按规定作出决定<\/p><\/div><div><p>监护人按流程知情和配合<\/p><\/div><div><p>相关教师安排学习衔接。<\/p><\/div><div><p>每一方职责不同，不能互相替代。<\/p><\/div><\/div><h2>当家长问“是不是您不想教了”<\/h2><p>说明该事项由学校按程序处理，班主任会配合事实核查与学习支持；不在未作决定前威胁学生或承诺处分。即使采取正式措施，也不意味着教育责任终止。后续仍要有明确的学习衔接、复查和正常回归安排。具体权限与程序请以现行正式规定为准。<\/p><h2>停课、离校或在家反思，不是班主任个人可以随意决定的事<\/h2><p>需要特别明确：停课不是教师个人说了算；涉及严重违纪时，应先整理事实和此前教育措施，向学校有权限部门报告，按现行规定和学校程序研判。不同学段、不同情形的权限和处理方式可能不同，不要套用某个案例中的天数或经验结论。<\/p><p>任何正式安排都要考虑监护人通知、学生安全、学习衔接和返校支持。不能让学生自行离校、无人监管或长期失去学习机会。班主任负责客观记录、教育支持和后续跟进，不越权作出重大处分决定。<\/p>"
+ },
+ {
+  "id": "Q092",
+  "module": "07 安全、法规与风险留痕",
+  "title": "遇到特殊学生，什么时候必须升级求助？",
+  "lead": "一个班主任是否成熟，要看他知道什么时候不该独自处理",
+  "body": "<p>心理困扰和行为异常需要及时识别，并明确班主任的职责边界。但上报不能等同于自动转移责任，也不能因为事情难就直接丢给别人。应把风险交给有能力、有权限的团队，同时继续完成自己的职责。<\/p><h2>不同风险的升级路径<\/h2><p>疑似欺凌、暴力、失联或人身伤害：立即按学校安全与报告流程处理；自伤、伤人等即时危险：保持成人陪伴，启动紧急支持；持续拒学、情绪异常或明显功能受损：及时联系校内专业人员与监护人，协同评估。<\/p><h2>上报后还有什么工作<\/h2><p>记录事实、已采取措施、接收人和下一步分工，按权限持续跟进。比如心理教师负责专业评估，班主任负责课堂中的合理支持和观察。不得擅自诊断、许诺保密或让同学监护高风险学生。是否已处理不能只看消息发出去没有，而要确认风险有人承接。<\/p><aside><b>确认上报是否闭环<\/b><p>“我已向年级和心理教师报告，目前由×负责专业评估，我负责课堂观察，下次反馈安排为×。” 记录接收与分工，避免所有人都以为其他人正在处理。<\/p><\/aside><h2>出现这些信号，不要独自扛<\/h2><p>持续自伤或自杀表达、明确伤害他人的计划、严重欺凌或性骚扰线索、疑似虐待、长期拒学伴随明显情绪或身体变化、严重学习与行为困难持续影响生活等，都需要及时启动学校支持机制。先确保学生当下安全，再联系学校负责人、心理教师、校医、社工或相关专业人员，并按规定通知监护人。<\/p><p>班主任可以观察和陪伴，但不自行诊断、不擅自承诺保密、不让同学充当监护人或心理咨询师。需要专业评估时，明确告诉家长学校观察到的事实和建议的求助渠道。<\/p>"
+ },
+ {
+  "id": "Q093",
+  "module": "07 安全、法规与风险留痕",
+  "title": "新教师怎样快速摸清学校考核和日常制度？",
+  "lead": "新人最该弄清楚的不是校长喜欢什么，而是学校如何运行",
+  "body": "<p>新班主任需要尽快弄清教务、德育、总务、安全等部门的职责与检查节点。新班主任对学校制度不熟，容易在多个部门之间被动响应，甚至辛苦做了一件事却没按正确流程交付。<\/p><h2>做一张属于本校的工作地图<\/h2><p>教务：教学、作息及相关要求；德育：学生常规、家校和纪律流程；总务：设施与物品；安全：风险与应急报告；其他部门按本校分工确认。每项记录正式文件、负责人、时间、交付方式和异常渠道。<\/p><h2>有分歧时回到正式依据<\/h2><p>如果班级突然扣分，先问检查时间、标准与记录，不当众抱怨检查人员；有不同意见按学校渠道反馈。新要求及时更新日程与流程，不拿网上学校的考核例子当本校规定。了解运行规则，是为了把精力从反复补救转向教学与学生支持。<\/p><h2>一张制度日历<\/h2><div class=\"cards\"><div><p>日常：考勤、课堂与安全。<\/p><\/div><div><p>每周：卫生、集体活动与常规反馈。<\/p><\/div><div><p>阶段：考核、会议、教学检查。<\/p><\/div><div><p>紧急：风险报告。<\/p><\/div><div><p>根据本校实际填写负责人和时间，不能照搬他校考核表。<\/p><\/div><\/div><h2>入职第一个月，建立一张“制度联系人地图”<\/h2><p>至少确认：考勤与请假、教学常规、教研安排、学生安全、心理支持、家校投诉、教育惩戒、考试评价、信息系统和突发事件报告分别由谁负责。保存学校正式文件和最新通知，区分“学校统一制度”“年级组操作要求”和“同事个人经验”。<\/p><p>不清楚的事项及时问清，不用猜测代替规定。尤其涉及学生离校、停课、收费、隐私、伤害事故和心理危机时，必须确认权限和流程。每学期开始复核联系人和流程是否变化。<\/p>"
+ },
+ {
+  "id": "Q094",
+  "module": "08 协作与职业发展",
+  "title": "怎样和任课教师协作，而不是把问题都推给班主任？",
+  "lead": "班主任不是任课教师的纪律外包部门",
+  "body": "<p>任课教师长期依赖班主任救场，既增加班主任负担，也不利于教师各自建立课堂管理能力。任课教师需要管理自己的课堂，班主任需要统筹跨学科与个案问题，双方不能互相代替，也不应互相推责。<\/p><h2>同事说“你班这几个孩子太难管”<\/h2><p>先问具体哪节课、什么行为、试过什么方法，区分全班共性问题与某门课的课堂流程问题。如果跨多个学科发生，班主任牵头共同设计支持；若集中于某一课堂，任课教师主导调整，班主任提供信息和协助。<\/p><h2>协同问题分流<\/h2><div class=\"cards\"><div><p>单一课堂反复发生：任课教师主导分析和调整。<\/p><\/div><div><p>跨学科普遍发生：班主任牵头协调共性机制。<\/p><\/div><div><p>严重安全风险：立即启动学校支持。<\/p><\/div><div><p>这样才能避免小事层层转交、大事无人负责。<\/p><\/div><\/div><h2>统一的是关键标准，而不是所有教学方法<\/h2><p>例如统一对人身攻击的处理和必要报告渠道，但不同学科可以有不同课堂互动方式。重大风险立即协同，普通问题通过定期反馈解决。不在学生或家长面前拆同事的台，也不无条件替对方处理每次轻微违纪。协作的结果应是各自的能力增强，而不是所有事情集中到一个人身上。<\/p><h2>协作时，用事实把问题从“谁来管”转成“怎么解决”<\/h2><p>与任课教师每周用短时间交换三个信息：本周哪些学生有明显进步；哪些共性问题影响课堂；下周需要统一提醒或协同支持什么。若问题只在某一门课出现，先由任课教师分析课堂任务和流程；若多个学科都出现，班主任牵头协调共性规则；涉及安全或严重个案，及时启动学校支持。<\/p><p>不要在学生面前否定其他老师，也不要默认所有纪律问题都由班主任处理。关键标准可以统一，教学风格不必完全一致。协作的目标是每位教师都更容易把自己的课上好。<\/p>"
+ },
+ {
+  "id": "Q095",
+  "module": "08 协作与职业发展",
+  "title": "怎样向领导汇报，既不闷头干也不过度打扰？",
+  "lead": "汇报不是向领导证明自己忙，而是让组织能及时做决定",
+  "body": "<p>新教师需要主动沟通，并在关键节点及时汇报。新人容易有两种误区：事事请示让领导替自己判断，或者闷头干到无法挽回才报告。真正的专业沟通要分清常规自主工作与组织必须知情的风险。<\/p><h2>日常汇报与风险报告分开<\/h2><p>普通工作可定期用短文字说明进展、困难与下一步。安全、投诉、疑似欺凌等重大事项按正式要求及时报告，不能等周报。说明事实、已行动作、当前风险和具体需要，不只说“我实在没办法”。<\/p><aside><b>汇报模板示例<\/b><p>“事实：……；已处理：……；目前风险：……；需要支持：……；下一步：……” 日常汇报可缩短，重大事项按学校正式流程进行，不能为了格式完整延误通知。<\/p><\/aside><h2>一个具体示例<\/h2><p>“近三天该学生两次未经批准离开课堂，已按流程核实去向并联系家长，仍需排查是否存在同伴冲突。我建议由年级与心理教师参与，想确认后续分工。” 重要安排及时确认并跟进。汇报并非甩锅，领导知情后也不代表你的后续职责结束。<\/p><h2>汇报不是抱怨，也不是只报喜<\/h2><p>一份有效汇报包含五项：事实、影响、已经采取的动作、当前卡点、需要的支持或建议。比如：“本周三次出现午休后迟到，涉及6名学生；已调整集合流程并提醒，仍有两人持续迟到；希望年级组协助确认午休结束铃和楼层值守安排。”<\/p><p>重要事项及时报告，不等到问题扩大；普通事项可以在例会集中汇报。涉及学生安全和重大投诉时，不因担心打扰领导而延迟。汇报时区分已确认和待核实内容，不夸大、不隐瞒，也不把责任简单推给别人。<\/p>"
+ },
+ {
+  "id": "Q096",
+  "module": "08 协作与职业发展",
+  "title": "教师职业发展，怎样避免忙了很多却没有积累？",
+  "lead": "教师的忙碌要能沉淀成能力，而不只是堆积工作量",
+  "body": "<p>教师职业发展既有教学专业方向，也有行政管理方向，需要结合个人优势和学校实际提前规划。对新人而言，真正需要思考的是一件工作完成后留下什么：专业能力、可验证成果、协作经验，还是下一次仍得重新做的琐事。<\/p><h2>把每学期投入分成两类<\/h2><p>必须完成的职责做到位；有选择空间的发展投入则结合自己的方向。教学路线可重点积累课堂设计、学情分析、教研成果；班主任路线可积累真实班级案例、协作机制和育人实践；行政方向关注组织和项目能力。<\/p><h2>先核实评价条件，再决定是否投入<\/h2><p>本地职称、评优和岗位条件可能不同，应以当地和学校现行要求为准。建立一份正式条件清单，选择一到两个能形成真实成果的项目，保留过程证据并复盘。不要为了证书购买代写或虚假成果。职业积累的核心不是把履历填满，而是逐渐形成别人能够识别、自己能够复用的专业价值。<\/p><aside><b>学期成果的检验<\/b><p>一份课堂改进报告应有真实学情、实施动作、学生表现和局限；一个班级管理案例应有事实、判断与复盘。不要只保存最终照片或证书，否则下次仍然不知道自己为什么做得好。<\/p><\/aside><h2>把忙碌变成专业积累，需要留下“可复用的证据”<\/h2><p>每学期选择两三项重点积累：一套真正有效的教学设计、一个持续改善的班级流程、一次家校协作案例或一份学生支持复盘。记录问题背景、采取动作、学生反应和下一次改进，而不是只保存活动照片和获奖截图。<\/p><p>参加培训和公开课时，带着问题去学；回到课堂后试用一个方法并记录结果。不要为了“看起来积极”接下所有临时任务。专业成长既需要承担，也需要选择：能提升教学、班级管理或协作能力的工作优先沉淀。<\/p>"
+ },
+ {
+  "id": "Q097",
+  "module": "08 协作与职业发展",
+  "title": "教学路线和行政路线，怎样选择？",
+  "lead": "教学路线和行政路线，不能只看哪个更容易晋升",
+  "body": "<p>选择职业路径时，要同时考虑个人优势、学校机会和长期发展。两条路线都存在复杂性：教学需要长期磨学科专业与课堂，行政需要处理组织协调、资源和公共事务，并不天然更轻松。<\/p><h2>先观察岗位的真实一周<\/h2><p>向在岗教师了解工作构成、固定时间、临时任务、考核与正式发展要求。问自己更愿意处理学生学习问题、教研问题，还是组织、流程和跨部门协调问题。若接受额外行政任务，要明确会占用哪些教学时间。<\/p><h2>给选择留出试错空间<\/h2><p>可先承接边界清楚的项目，观察自己是否擅长、是否获得可持续反馈，同时保留教学基本功。不要把一句口头的晋升承诺当作职业计划，也不必因一次公开课失败就认定自己不适合教学。判断方向要结合真实岗位信息、个人优势与生活负荷，而非比较两个理想化头衔。<\/p><h2>路线比较<\/h2><div class=\"cards\"><div><p>教学：课程研究、课堂改进、学科积累<\/p><\/div><div><p>行政：协调、流程、项目与组织能力。<\/p><\/div><div><p>共同基础：履职质量、沟通信用、正式评价要求。<\/p><\/div><div><p>先用真实岗位经历验证，不凭传闻选路线。<\/p><\/div><\/div><h2>先看自己擅长什么，再看岗位实际是什么<\/h2><p>教学路线通常更强调学科深度、课堂质量、课程建设和教研成果；行政或管理路线更强调组织协调、制度执行、项目推进和跨部门沟通。两条路径都需要教学实践基础，也都可能承担额外工作。不要只看职务名称、头衔或短期荣誉。<\/p><p>可以从三个问题判断：哪些工作让你愿意长期投入？学校未来有哪些真实岗位机会？现阶段你最需要补齐哪项能力？先用一至两年积累可验证的成果，再结合学校安排和个人状态选择，不必刚入职就急着确定终身路线。<\/p>"
+ },
+ {
+  "id": "Q098",
+  "module": "09 班主任自我管理与复盘",
+  "title": "班主任怎样管理时间，避免每天都在救火？",
+  "lead": "如果你每天都在解决同一种问题，说明需要改变的可能不是你的效率",
+  "body": "<p>合理安排优先级、做好必要记录，并熟悉学校的日常时间表。班主任的疲惫常来自不可预期的反复中断：每天提醒同一项作业、解释同一个通知、追问同一种缺勤。先找重复问题，再决定是否建立流程。<\/p><h2>把一天分成固定节点与弹性时段<\/h2><p>按校内要求确认考勤、集合、检查等固定节点；为备课和个案跟进留出连续时间；普通家长咨询集中回复，紧急安全事项保留即时渠道。对于可重复的通知、交接和记录使用轻量模板。<\/p><h2>每周消除一个重复问题<\/h2><p>例如同一份通知家长反复询问，就把对象、时间、动作、截止日期写清楚；作业总漏收，则检查交接流程。不因想早点下班而延误风险，也不把非紧急消息都当作必须立即解决。能稳定运行的系统，应该让老师有精力处理真正需要专业判断的工作。<\/p><aside><b>重复问题清单<\/b><p>每周统计最常出现的三类提醒，并从中挑一个建立更好的流程。比如把反复催报表改成明确截止时间和异常提醒，把零散咨询整理为一次统一说明。不是所有工作都需要新系统。<\/p><\/aside><h2>每周计划，不要把所有时间排满<\/h2><p>周日或周一列出本周固定任务、重要教学准备、学生个案跟进和需要协作的事项；每天早上确认当天最重要的三件事。把常规通知和普通家长咨询集中处理，给备课、批改和深度沟通留出连续时间。突发安全事项始终保留优先级。<\/p><p>可以尝试每周与几名学生进行深度沟通，并在周初明确任务、周末做总结，可以根据班级规模和学段调整，不必机械完成指标。每周找一个反复发生的琐事，改进流程或模板，让下周少做一次重复劳动。<\/p>"
+ },
+ {
+  "id": "Q099",
+  "module": "09 班主任自我管理与复盘",
+  "title": "被学生或家长激怒时，怎样防止情绪失控？",
+  "lead": "你可以认真对待一个学生的问题，却不需要把对方每一次不配合都解释为对自己的否定。",
+  "body": "<p>新老师有时最难受的不是事情本身，而是下课后不断回想：“刚才是不是没处理好？他是不是看不起我？其他学生会不会觉得我没有能力？”一件发生在五分钟里的事情，最后占据了整个晚上的时间。<\/p><h2>把三个问题分开<\/h2><p><b>发生了什么？<\/b>记录可核实的事件，而不是“全班都不尊重我”。<b>我能做什么？<\/b>检查自己是否需要纠正表达、恢复规则、寻求同事或学校支持。<b>还有什么不是我能控制的？<\/b>学生的情绪、家庭环境、所有人的评价和最终变化速度，并不由班主任单方面决定。<\/p><h2>假设有这样的一天<\/h2><p>你因为学生当众顶撞而非常生气，课后很想发一条严厉的班级群消息。此时最有用的动作往往不是写一段更有杀伤力的训话，而是把群消息留到情绪稳定后再决定是否有必要发送。<\/p><div class=\"checkpanel\"><b>下班前10分钟的整理<\/b><p>写下事实与需要完成的后续事项；检查有无必须立即报告的风险；确定明天要做的一件具体动作；把没有必要今晚解决的事情交回工作时间。<\/p><\/div><h2>第二天怎样面对学生？<\/h2><p>不需要装作事情没发生，也不需要靠冷战让学生明白你有多生气。按约定完成谈话和必要处理；处理之后恢复正常课堂反馈。如果自己确实表达失当，可以为具体表达道歉，同时说明合理的课堂要求仍然有效。<\/p><aside><b>长期负荷也需要组织支持<\/b><p>如果持续失眠、焦虑、情绪低落或身体不适，已经影响正常生活，应考虑及时寻求医疗或心理专业支持，并与学校讨论工作负荷。班主任的责任心不应通过不断透支身心来证明。<\/p><\/aside><h2>情绪上来时，先分清“必须马上处理”和“可以晚点处理”<\/h2><p>安全风险、学生去向不明、受伤和疑似欺凌要立即处理；普通顶嘴、群消息争议、非紧急家长投诉，可以先暂停几分钟，核对事实和学校流程后再回应。不要在情绪最高点发长篇训话、群公告或处分通知。<\/p><p>可以把事情写成三栏：发生的事实、我当时的感受、下一步需要完成的动作。必要时请同事帮忙复核措辞。若教师表达不当，可以为具体部分道歉；若学生行为确实越界，仍要按规则处理。情绪恢复后，关系也要恢复正常互动。<\/p>"
+ },
+ {
+  "id": "Q100",
+  "module": "09 班主任自我管理与复盘",
+  "title": "班主任怎样保护嗓子、睡眠和身体状态？",
+  "lead": "嗓子、睡眠和身体状态不是班主任的私人小事，它们直接影响履职质量",
+  "body": "<p>教师职业健康与情绪负荷需要长期关注。长期靠喊、晚睡和随时待命换取课堂秩序，短期可能看似负责，长期会降低教学与判断能力。健康管理不能只靠课余自律，也需要合理的工作安排。<\/p><h2>先减少工作中的消耗源<\/h2><p>使用稳定课堂信号、走近提示和适当扩音设备，减少持续提高音量；安排必要饮水、规律进食与休息；处理普通消息时设置合理工作时段。对于反复超负荷的任务，用实际时间记录与学校协商。<\/p><h2>出现持续异常不要只靠忍<\/h2><p>持续声音异常、睡眠困难、明显情绪低落或身体不适时，及时寻求医疗或心理专业支持。遇到冲突可请同事协助，不在情绪和体力耗尽时作高风险决定。健康不是完成全部工作之后才有资格享受的奖励，而是长期稳定教育工作的必要条件。<\/p><aside><b>工作中的恢复策略<\/b><p>连续上课后安排必要休息、把普通信息放在固定时段、用低干扰方式管理课堂。若身体状态已持续影响工作，及时寻求专业支持并与学校讨论可行调整，而不是把忍耐当成考核标准。<\/p><\/aside><h2>保护身体，不是降低责任心<\/h2><p>教师长期说话多、站立多、作息被打断，容易忽略嗓子、颈肩、睡眠和情绪负荷。尽量使用扩音设备，合理安排饮水和短暂休息；备课与批改分段完成，减少深夜处理非紧急消息。身体持续不适时及时寻求医疗建议，不要把忍耐当作职业素养。<\/p><p>学期末做一次复盘：哪些工作真的产生了教育效果？哪些只是重复消耗？哪些事情需要学校协同？把能改进的流程调整，把超出个人能力的事项及时求助。班主任不是全天候客服，也不是永远不犯错的圣人。稳定、专业、能持续地陪伴学生，比短期透支更有价值。<\/p>"
+ }
+];
+const $ = s => document.querySelector(s);
+let current = 0;
+let favorites = [];
+let collapsed = new Set();
+try { favorites = JSON.parse(localStorage.getItem('teacher_playbook_v5_fav') || '[]'); } catch(e) {}
+const modules = [...new Set(QUESTIONS.map(q => q.module))];
+let filtered = QUESTIONS.map((_,i)=>i);
+
+
+function downloadToolbox(){
+  const raw=atob(TOOLBOX_DOCX_BASE64);
+  const bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+  const blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="班主任实用工具箱_V2.0.docx";
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function init(){
+  const sel = $('#moduleFilter');
+  modules.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;sel.append(o)});
+  $('#search').addEventListener('input',applyFilter);
+  $('#moduleFilter').addEventListener('change',applyFilter);
+  $('#viewFilter').addEventListener('change',applyFilter);
+  $('#clearBtn').addEventListener('click',()=>{
+    $('#search').value='';$('#moduleFilter').value='';$('#viewFilter').value='all';applyFilter();
+  });
+  $('#startBtn').addEventListener('click',()=>{
+    document.querySelector('[data-tab="reading"]').click();
+    document.querySelector('.workspace').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+  renderList();
+  renderArticle();
+}
+function applyFilter(){
+  const kw=$('#search').value.trim().toLowerCase();
+  const mod=$('#moduleFilter').value;
+  const onlyFav=$('#viewFilter').value==='fav';
+  filtered=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>{
+    const text=(q.id+q.title+q.lead+q.module+q.body.replace(/<[^>]*>/g,' ')).toLowerCase();
+    return (!kw||text.includes(kw))&&(!mod||q.module===mod)&&(!onlyFav||favorites.includes(q.id));
+  }).map(x=>x.i);
+  if(!filtered.includes(current) && filtered.length) current=filtered[0];
+  renderList();renderArticle();
+}
+function renderList(){
+  const root=$('#list');root.innerHTML='';
+  modules.forEach(mod=>{
+    const ids=filtered.filter(i=>QUESTIONS[i].module===mod);
+    if(!ids.length)return;
+    const wrap=document.createElement('section');wrap.className='group';
+    const btn=document.createElement('button');btn.className='group-head';
+    const isOpen=!collapsed.has(mod);
+    btn.setAttribute('aria-expanded',String(isOpen));
+    btn.innerHTML=`<span>${escapeHtml(mod)} · ${ids.length}题</span><span class="chev">›</span>`;
+    btn.onclick=()=>{if(collapsed.has(mod))collapsed.delete(mod);else collapsed.add(mod);renderList()};
+    wrap.append(btn);
+    if(isOpen){
+      const items=document.createElement('div');items.className='group-items';
+      ids.forEach(i=>{
+        const q=QUESTIONS[i];const b=document.createElement('button');
+        b.className='q-link'+(i===current?' active':'');
+        b.innerHTML=`<span class="qid">${q.id}</span><span class="qname">${escapeHtml(q.title)}${favorites.includes(q.id)?'　★':''}</span>`;
+        b.onclick=()=>{current=i;renderList();renderArticle();if(window.innerWidth<650)$('#reader').scrollIntoView({behavior:'smooth',block:'start'})};
+        items.append(b);
+      });
+      wrap.append(items);
+    }
+    root.append(wrap);
+  });
+  $('#resultCount').textContent=`${filtered.length}篇`;
+}
+function renderArticle(){
+  const root=$('#articleContent');
+  if(!filtered.length){root.innerHTML='<div class="empty">没有找到匹配的问题，试试其他关键词。</div>';return}
+  const q=QUESTIONS[current];
+  const fav=favorites.includes(q.id);
+  root.innerHTML=`
+    <header class="article-head">
+      <div class="article-meta"><span class="article-id">${q.id}</span><span class="module-pill">${escapeHtml(q.module)}</span><span>实战拆解 · 建议结合班级实际使用</span></div>
+      <h2>${escapeHtml(q.title)}</h2>
+      <p class="lead">${escapeHtml(q.lead)}</p>
+      <div class="actions">
+        <button class="fav ${fav?'on':''}" id="favBtn">${fav?'★ 已收藏':'☆ 收藏本题'}</button>
+        <button id="copyBtn">复制本题要点</button>
+        <button id="printBtn">打印本篇</button>
+      </div>
+    </header>
+    <div class="article-body">${q.body}</div>
+    <div class="article-foot">
+      <button id="prevBtn" ${filtered.indexOf(current)<=0?'disabled':''}>← 上一篇</button>
+      <span style="font-size:11px;color:#8798a8">${filtered.indexOf(current)+1} / ${filtered.length}</span>
+      <button class="next" id="nextBtn" ${filtered.indexOf(current)>=filtered.length-1?'disabled':''}>下一篇 →</button>
+    </div>`;
+  $('#favBtn').onclick=()=>toggleFav(q.id);
+  $('#copyBtn').onclick=()=>copyCurrent(q);
+  $('#printBtn').onclick=()=>window.print();
+  $('#prevBtn').onclick=()=>move(-1);
+  $('#nextBtn').onclick=()=>move(1);
+}
+function toggleFav(id){
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  try{localStorage.setItem('teacher_playbook_v5_fav',JSON.stringify(favorites))}catch(e){}
+  renderList();renderArticle();
+}
+function move(delta){
+  const pos=filtered.indexOf(current),next=filtered[pos+delta];
+  if(next===undefined)return;
+  current=next;renderList();renderArticle();
+  $('#reader').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function copyCurrent(q){
+  const tmp=document.createElement('div');tmp.innerHTML=q.body;
+  const text=`${q.id}｜${q.title}\n${q.lead}\n\n${tmp.innerText}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('本题内容已复制')).catch(()=>fallbackCopy(text));}else{fallbackCopy(text);}
+}
+function fallbackCopy(text){
+  const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();alert('本题内容已复制');
+}
+function switchTab(tab){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('#readingView').style.display=tab==='reading'?'grid':'none';
+  $('#toolbar').style.display=tab==='reading'?'flex':'none';
+  $('#hero').style.display=tab==='reading'?'grid':'none';
+  $('#toolboxPanel').classList.toggle('active',tab==='toolbox');
+  $('#guidePanel').classList.toggle('active',tab==='guide');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+init();
+</script>
+</body></html>
